@@ -1,14 +1,12 @@
 # fiesta plugin inventory
 
-On 2026-11-27, all five live Oracle and Luna plugin directories were rehashed; all 58 root-level JARs matched the live files at that check. After the queue bridge rollout, its Oracle and Luna proxy JAR hashes below were checked again against the deployed artifact. At 09:30 IST, Oracle's SpawnGuard JAR was updated with the merged OP-default and trust-menu permission fixes; the hash below is the deployed file. At 22:57 IST on 2026-11-29, the Oracle SpawnGuard JAR was rehashed after its update to 1.0.5. A JAR in a plugins folder may not have loaded. Versions come from JAR metadata; SHA-256 identifies the inspected file. Some are custom Fiesta plugins.
-
-On 2026-11-29, all 14 root-level JARs in Luna's proxy and queue plugin directories were rehashed. Their names, versions, and SHA-256 values match the two Luna tables below.
+At 00:59 IST on 2026-11-30, SHA-256 checks of the 58 root-level plugin JARs across the five Oracle and Luna directories and all 13 PlaceholderAPI expansions matched this inventory. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below. A JAR on disk may not have loaded.
 
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
 
-These 13 expansion JARs were rehashed on the Oracle game server at 18:24 IST on 2026-11-26. They are separate from the 58 root-level plugin JARs below, and their hashes match the live files. Their JARs do not declare a version in the metadata inspected, so the table records the installed filename and SHA-256 instead. Expansion JARs and their configuration are not included here.
+These 13 expansion JARs are listed separately from the 58 root-level plugin JARs below. Their JAR metadata does not declare a version, so the table records the installed filename and SHA-256. The repository does not include expansion JARs or their configuration.
 
 | Jar | Expansion | Version | SHA-256 |
 | --- | --- | --- | --- |
