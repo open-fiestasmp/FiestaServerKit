@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-At 07:13 IST on 2026-11-30, SHA-256 checks of the 58 root-level plugin JARs across the five Oracle and Luna directories and all 13 PlaceholderAPI expansions matched this inventory. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below. A JAR on disk may not have loaded.
+At 07:13 IST on 2026-11-30, SHA-256 checks of the 58 root-level plugin JARs across the five Oracle and Luna directories and all 13 PlaceholderAPI expansions matched the inventory at that time. At 08:47 IST, the Oracle game server's FiestaSpawnGuard JAR was rechecked after its update to 1.0.6; its source change is in [PR #4](https://github.com/open-fiestasmp/FiestaSpawnGuard/pull/4). The other entries have not been rechecked since 07:13. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below. A JAR on disk may not have loaded.
 
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
@@ -42,7 +42,7 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `FiestaChatArchive.jar` | FiestaChatArchive | `1.2.0` | `57e6e2c0749bfdf0894fcc9f6ae3dcd1af7882764372199bab214af511b34e36` |
 | `FiestaFlightGuard.jar` | FiestaFlightGuard | `1.0.0` | `786b0182ba031f4dc4742eb859aa7d976c8af9eeeea25ecfb4556e3d68080c53` |
 | `FiestaPhysicalMarket.jar` | FiestaPhysicalMarket | `0.2.0` | `9ccc67062f424b04109b6b357337a6a27d01cb06c928066dfc7fb20eb7a17f8e` |
-| `FiestaSpawnGuard.jar` | FiestaSpawnGuard | `1.0.5` | `74a8237d4775caf42ec52316eba7409c486122f55817f15da1d063dc146e19da` |
+| `FiestaSpawnGuard.jar` | FiestaSpawnGuard | `1.0.6` | `2f6127277a1127a630303a092973fc04f36e816ab9cebd7a143903cbf431d297` |
 | `GrimAC.jar` | GrimAC | `2.3.74` | `3ac71c0b6ef8ab586c1dd3ab4c0b3254394ef39d048e4985efb2898b9fef628c` |
 | `LandClaimPlugin-3.4.0.jar` | LandClaimPlugin | `3.4.0` | `5d9c64fcd1225a0820c4b634b6a52e682e38599d90f19fbb7ee6b4f4c65ce53e` |
 | `LuckPerms-Bukkit-5.5.71.jar` | LuckPerms | `5.5.71` | `49cecb66fa1fd22a133039a490e9c1e5095a238e7cd66eb9d2a16fe6c897550d` |
