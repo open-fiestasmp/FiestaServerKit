@@ -50,45 +50,55 @@ If the proxy and backend are on different hosts, use a private network or authen
 
 ## Networks using offline accounts
 
-The example above has Velocity authenticate accounts. For offline accounts, set `online-mode = false` in Velocity, install AuthMe on the backends that handle login, and install the matching AuthMeVelocity plugin on the proxy. Keep Paper's Velocity forwarding enabled. Fiesta currently pairs Velocity `online-mode = false` with modern forwarding to Paper 1.21.11; check the AuthMe guide for the exact forwarding setup supported by your versions before copying that combination.
+The example above has Velocity authenticate accounts. AuthMe's documented Velocity offline-mode setup uses legacy forwarding, or BungeeGuard on a shared or otherwise untrusted host. It does not use Velocity modern forwarding. Set `online-mode = false`, install AuthMe on the backend that handles login, and install the matching AuthMeVelocity plugin on Velocity. Check the generated plugin configs for the exact keys supported by your releases.
 
-For this profile, keep `server.properties` at `online-mode=false` and set Paper's Velocity `online-mode` flag to `false` too:
+Keep backend ports private. This example binds the backend servers to loopback because Velocity and Paper share a host. On separate hosts, use a private network or authenticated tunnel and firewall each backend so only trusted proxies can reach it.
+
+In `velocity.toml`:
+
+```toml
+online-mode = false
+player-info-forwarding-mode = "legacy"
+
+[servers]
+auth = "127.0.0.1:25566"
+main = "127.0.0.1:25567"
+try = ["auth"]
+```
+
+For Paper backends, set `online-mode=false` in `server.properties` and enable legacy proxy mode in `spigot.yml`:
 
 ```yaml
-proxies:
-  velocity:
-    enabled: true
-    online-mode: false
-    secret: "replace-with-your-private-velocity-forwarding-secret"
+settings:
+  bungeecord: true
 ```
+
+With BungeeGuard, follow its setup for Velocity and the backend instead of the plain legacy forwarding mode shown above.
 
 On each AuthMe backend, enable the proxy hook and turn off the database cache:
 
 ```yaml
 Hooks:
   bungeecord: true
-  proxySharedSecret: "replace-with-a-private-authme-secret"
+  sendPlayerTo: ""
+  proxySharedSecret: "replace-with-the-same-private-authme-secret"
 
 DataSource:
   caching: false
 ```
 
-In the AuthMeVelocity config, use the same AuthMe secret and keep unauthenticated players from switching to protected servers or running commands:
+In the AuthMeVelocity config, list the AuthMe server and set the destination after login:
 
 ```yaml
 authServers:
-  - main
+  - auth
+toServerAfterLogin: main
 proxySharedSecret: "replace-with-the-same-private-authme-secret"
-serverSwitch:
-  requiresAuth: true
-commands:
-  requireAuth: true
-chatRequiresAuth: true
 ```
 
-The AuthMe secret is separate from Velocity's forwarding secret. Don't reuse one value for both. `authServers` must use names from `velocity.toml` and should list servers where AuthMe handles login. `chatRequiresAuth: false` permits pre-login chat on the proxy's auth servers; it is not a queue-only switch. Use that only when you intend to allow pre-login chat, and handle queue moderation separately.
+The AuthMe secret is separate from any forwarding or BungeeGuard secret. Do not reuse one value for multiple purposes. `authServers` should list only servers that run AuthMe. Leave `sendPlayerTo` empty when AuthMeVelocity handles the post-login server switch. Use the generated AuthMeVelocity config to set pre-login command, chat, and server-switch restrictions; their exact keys can vary by release.
 
-Keep both secrets out of public repositories. Follow AuthMe's current guide for the forwarding mode and login redirects supported by your release. Test registration, login, queue entry, server switches, and reconnects with your exact versions before opening the network to players.
+Keep all secrets out of public repositories. AuthMe recommends `DataSource.caching: false` when multiple backends share login state. Test registration, login, queue entry, server switches, and reconnects with your exact versions before opening the network to players.
 
 References: [Velocity forwarding](https://docs.papermc.io/velocity/player-information-forwarding/), [Velocity server security](https://docs.papermc.io/velocity/security/), [Paper global configuration](https://docs.papermc.io/paper/reference/global-configuration/), and [AuthMe proxy setup](https://github.com/AuthMe/AuthMeReloaded/wiki/Proxy-Configuration).
 
