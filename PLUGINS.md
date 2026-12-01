@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-At 16:46 IST on 2026-12-01, SHA-256 checks of the 44 root-level Oracle plugin JARs and all 13 PlaceholderAPI expansions matched the entries below. The 14 Luna proxy and queue JARs were checked at 16:47 IST; all 71 hashes matched. At 15:57 IST, the Oracle game server loaded FiestaSpawnGuard 1.0.7; its JAR hash was verified after restart. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below. These checks confirm files on disk, and the startup log confirms FiestaSpawnGuard loaded.
+At 16:46 IST on 2026-12-01, SHA-256 checks of the 44 root-level Oracle plugin JARs and all 13 PlaceholderAPI expansions matched the entries below. The 14 Luna proxy and queue JARs were checked at 16:47 IST; all 71 hashes matched. After the queue bridge rollout, the Oracle and Luna proxy copies of `fiesta-global-queue.jar` were rechecked at 19:30 IST and both matched the updated hashes below. At 15:57 IST, the Oracle game server loaded FiestaSpawnGuard 1.0.7; its JAR hash was verified after restart. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below. These checks confirm files on disk, and the startup log confirms FiestaSpawnGuard loaded.
 
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
@@ -66,7 +66,7 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
 | `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.1-b1284 (git-master-da836ca)` | `df0e646deb0b62d3092d0f9467ea192ffcdde342401d02c9c2e45ea351ef68dd` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
-| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `d3dca8ebc8205ef501776c5b285fd252c06bee26b2654b685167454908f3541f` |
+| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `c708783894b0f40175146e3f342af71c1807923cda3751c8a457c6aa44ff7341` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
 | `minimotd-velocity.jar` | MiniMOTD | `2.2.5` | `b5d01ae7596b951f842d105d8a70552bf75761ced2bd413739d627c59b058ed5` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
@@ -90,7 +90,7 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
 | `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.1-b1284 (git-master-da836ca)` | `df0e646deb0b62d3092d0f9467ea192ffcdde342401d02c9c2e45ea351ef68dd` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
-| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `d3dca8ebc8205ef501776c5b285fd252c06bee26b2654b685167454908f3541f` |
+| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `c708783894b0f40175146e3f342af71c1807923cda3751c8a457c6aa44ff7341` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
 | `minimotd-velocity.jar` | MiniMOTD | `2.2.5` | `b5d01ae7596b951f842d105d8a70552bf75761ced2bd413739d627c59b058ed5` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
