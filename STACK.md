@@ -1,5 +1,17 @@
 # fiesta stack snapshot
 
+## Latest host checks — 2026-12-05, 04:43–04:59 IST
+
+These are server-to-server status checks. They do not measure player ping or prove a real client login or gameplay.
+
+- At 04:43, the public Java entry and Oracle loopback proxy each returned 0/20. One public TCP connection took 405.8 ms; four immediate repeat connections took 0.1–0.4 ms. The status packet RTT from Oracle was under 1 ms. The first outlier remains unexplained.
+- Oracle reached the Luna public Java proxy in 3/3 checks; median status-packet RTT was 263 ms. From Luna, status checks through the Oracle tunnel returned 0/20 for the game and 0/100 for the queue, at 248–251 ms RTT. Two direct TCP attempts from Luna to the Oracle public entry timed out at two seconds; the cause is unknown. The authoritative world remains in India.
+- Luna’s Geyser config uses TCP and UDP on port 19132. Oracle reached TCP 19132 and got a RakNet status response on UDP 19132 at 269 ms. Port 19133 has no listener and no WebRTC configuration, so it is not part of the current Geyser setup. No external Bedrock client was tested.
+- At 04:45, the Oracle game, proxy, queue, and global queue services were active with zero systemd restarts. Main settings remained a 20-player cap, offline-account mode, and 32/32 view and simulation distance. AuthMe is installed, but client authentication remains untested. TPS/MSPT were not freshly measured; RCON was disabled at the last check.
+- The queue has a separate, non-symlinked playerdata directory. Its chat-archive and queue-hold plugins have startup log entries without matching error mentions. Inventory reset, transfers, reconnects, and actual chat capture still need real-client verification.
+- Oracle root storage was 95% used with 10.4 GiB free, below the 15 GiB recovery reserve. Luna’s shared root was 94% used with 27.6 GiB free; a 04:08–04:10 audit found no enforceable Fiesta quota. Keep world offload and generation disabled.
+- The Oracle world-backup timer is active for Dec 6 at 04:02 IST, with no trigger recorded. The script will skip below its free-space threshold. WorldTier is not installed on production; eviction remains disabled. Chunky continuation after restart is false and its guard timer is active, but no current task list was verified.
+
 Live checks: 2026-12-04, 19:20–19:47 IST. Status probes confirm protocol reachability only; they do not measure player ping or prove a real client login or gameplay.
 
 - Oracle Main Server India hosts the authoritative Paper world. At 19:20, server properties showed a 20-player cap, offline-account mode, and 32-chunk view and simulation distances. AuthMe 6.0.1 is installed. A real-client authentication test is still needed.
