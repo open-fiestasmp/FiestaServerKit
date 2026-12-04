@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+Most recent check: at 04:31–04:32 IST on 2026-12-05, SHA-256 checks matched all 44 Oracle game, proxy, and queue plugin JARs, all 13 PlaceholderAPI expansion JARs, and all 14 Luna proxy and queue plugin JARs. This verifies the files on disk; it does not prove that every plugin is loaded.
+
 At 13:48 IST on 2026-12-04, SHA-256 checks matched all 44 installed Oracle game, proxy, and queue plugin JARs and all 13 PlaceholderAPI expansion JARs against this inventory.
 
 At 16:40 IST on 2026-12-04, a fresh check matched all 14 installed Luna proxy and queue plugin JARs. Together, these checks cover the 58 installed plugin JARs listed below. They verify files on disk, not that every plugin is loaded. The Oracle startup log recorded FiestaSpawnGuard 1.0.7 loading on 2026-12-01, and its JAR hash matches the entry below. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
