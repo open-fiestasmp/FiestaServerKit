@@ -8,6 +8,7 @@ A starting point for a Java Paper server, plus an inventory of what Fiesta was r
 - [MiniMOTD example](examples/minimotd/main.conf.example): a sanitized MOTD and displayed-count setup for MiniMOTD 2.2.5.
 - [Velocity and Paper forwarding](examples/velocity-paper/README.md): a modern-forwarding example, backend firewall rules, and notes for networks that use offline accounts.
 - [Geyser and firewall ports](examples/geyser-firewall/README.md): OCI ingress and UFW rules for the current Geyser transport.
+- [systemd world-backup units](examples/systemd-backup/README.md): a timer and a sandboxed one-shot service for a backup script.
 - [Fiesta stack](STACK.md): what the hosts were running when checked.
 - [Performance notes](PERFORMANCE.md): a few things to watch when tuning.
 
