@@ -2,14 +2,14 @@
 
 This is a dated operational snapshot, not a promise that every feature has passed a real-player test. Private addresses, credentials, and host configuration are intentionally left out.
 
-Last checked: 2026-12-05, 12:36–12:43 IST.
+Last checked: 2026-12-05, 12:36–13:02 IST.
 
 ## Service and connection checks
 
 - At 12:36 IST, the game, proxy, queue, and global-queue systemd units were active with zero recorded systemd restarts. The WorldTier service remained inactive. The game had been running since 03:20 IST; the proxy and queue since 06:25 IST, and the global queue since 06:24 IST. An active unit is not proof of a healthy workload.
 - At 12:42 IST, an Oracle-origin Java status request to the public hostname returned `0/20` players in 3.9 ms. Oracle-local status requests returned `0/20` through the proxy and `0/100` through the queue. A Bedrock RakNet status request to the public hostname returned `0/20` in 1.0 ms. These are host-origin status checks, not client login, authentication, queue-admission, reconnect, gameplay, or player-latency tests.
 - The Oracle Velocity proxy is running Geyser `2.12.1-b1284` with both RakNet and WebRTC transports configured on UDP ports 19132 and 19133. The RakNet status response confirms the endpoint answers a status ping; a real Bedrock client login and WebRTC gameplay session remain unverified.
-- The latest available Oracle-to-Luna host-to-host sample is historical: at 11:30 IST, Java status responses took 465–544 ms (median 489 ms), and a Bedrock RakNet status response took 307 ms. No new Luna route probe was made for this update. These measurements are not player ping or gameplay results. The world is hosted in India, so putting a US proxy in front of it cannot remove the long-distance gameplay round trip.
+- At 13:01 IST, Oracle-to-Luna host-to-host probes returned Java `0/20` in 488.7 ms and Bedrock RakNet `0/20` in 252.3 ms. The Geyser signaling endpoint returned HTTP 200 in 486.2 ms. These are server-to-server checks, not player ping or gameplay results. A US proxy cannot remove the long-distance gameplay round trip to a world hosted in India.
 - The last DNS check was at 11:12 IST: the public hostname resolved to Oracle, and the separate US alias did not resolve then. DNS was not rechecked for this update.
 - Real-client Java and Bedrock login, queue admission, reconnect, and latency checks remain open. A RakNet status response alone does not verify the full Bedrock connection path.
 
