@@ -22,7 +22,7 @@ Last checked: 2026-12-05, 19:07–19:30 IST. This is a dated operating snapshot,
 
 - At 19:21 IST, the Overworld, Nether, End, and maintenance repositories were public and each had `snapshot-2026-12-04-11` as its latest release. The older archive and the dated pre-restore repository were public too.
 - Release availability does not prove ZIP integrity. The latest snapshot ZIPs have not passed full CRC or restore validation; retained full-CRC evidence from the older checks is two passes out of eight.
-- [PLUGINS.md](PLUGINS.md) lists plugin files and hashes. Its latest inventory checks are dated Dec 5 at 14:45 IST; the Oracle proxy and queue plugin directories were not readable then, so their older hash results remain historical.
+- [PLUGINS.md](PLUGINS.md) lists plugin files and hashes. The Oracle game-server JAR hashes were rechecked at 19:51 IST on Dec 5 and match the table. PlaceholderAPI and Luna proxy/queue hashes remain from 14:45 IST; Oracle proxy/queue hashes remain historical from about 06:00 IST because those directories were not readable.
 
 ## Public references
 
