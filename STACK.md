@@ -1,24 +1,28 @@
-# Fiesta server snapshot
+# FiestaSMP stack snapshot
 
-This is a dated operational snapshot, not a promise that every feature has passed a real-player test. Private addresses, credentials, and host configuration are intentionally left out.
+Last checked: 2026-12-05, 19:07–19:30 IST. This is a dated operating snapshot, not an installation recipe or a guarantee that every player-facing feature passed a real-client test.
 
-Last checked: 2026-12-05, 12:36–13:02 IST.
+## Services and routing
 
-## Service and connection checks
+- At 19:29 IST, Oracle's game, proxy, queue, and global-queue units were active with zero recorded systemd restarts. The WorldTier unit was absent. The Chunky guard timer was active with its state set to `target`; the live Chunky task list could not be queried. RCON is disabled and the game service has no console TTY, so current TPS/MSPT are unverified.
+- At 19:29:17 IST, Java and Bedrock RakNet status checks to the public hostname both returned 1/20. Their roughly 1 ms response times were measured from Oracle; they are not player latency measurements or real-client login tests.
+- At 19:21 IST, two public DNS resolvers returned no Minecraft Java SRV record. A separate 19:07 IST check found the hostname's address matched Oracle's observed outbound address, so the public hostname currently points to Oracle, not Luna.
+- Luna's proxy and queue were active with zero recorded restarts; its Oracle tunnel was active with seven historical restarts. Its local Java status endpoint returned 0/20. Three Oracle-origin status probes to Luna's proxy at 19:07 IST had a 243 ms median. These are host-to-host checks, not player login or gameplay tests.
+- The game world remains on Oracle in India. Sending a player through a US proxy cannot remove the long-distance round trip to that world. Real-client Java/Bedrock login, authentication, queue admission, reconnect, and player-latency checks remain open.
+- Luna's Bedrock route is not validated: the active Geyser configuration and startup log claim both transports are configured, but the current socket check disagrees. Do not treat Luna as a tested Bedrock entry point. See [Geyser's port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/).
+- Paper's log through 19:27 IST recorded three joins, three quits, and three disconnects. None matched timeout, packet-24, decoder, watchdog, or exception patterns. The proxy journal had six disconnect-related entries but no timeout, reset, or error matches. This short log sample does not prove the earlier disconnect and high-ping reports are resolved.
 
-- At 12:36 IST, the game, proxy, queue, and global-queue systemd units were active with zero recorded systemd restarts. The WorldTier service remained inactive. The game had been running since 03:20 IST; the proxy and queue since 06:25 IST, and the global queue since 06:24 IST. An active unit is not proof of a healthy workload.
-- At 12:42 IST, an Oracle-origin Java status request to the public hostname returned `0/20` players in 3.9 ms. Oracle-local status requests returned `0/20` through the proxy and `0/100` through the queue. A Bedrock RakNet status request to the public hostname returned `0/20` in 1.0 ms. These are host-origin status checks, not client login, authentication, queue-admission, reconnect, gameplay, or player-latency tests.
-- The Oracle Velocity proxy is running Geyser `2.12.1-b1284` with both RakNet and WebRTC transports configured on UDP ports 19132 and 19133. The RakNet status response confirms the endpoint answers a status ping; a real Bedrock client login and WebRTC gameplay session remain unverified.
-- At 13:01 IST, Oracle-to-Luna host-to-host probes returned Java `0/20` in 488.7 ms and Bedrock RakNet `0/20` in 252.3 ms. The Geyser signaling endpoint returned HTTP 200 in 486.2 ms. These are server-to-server checks, not player ping or gameplay results. A US proxy cannot remove the long-distance gameplay round trip to a world hosted in India.
-- The last DNS check was at 11:12 IST: the public hostname resolved to Oracle, and the separate US alias did not resolve then. DNS was not rechecked for this update.
-- Real-client Java and Bedrock login, queue admission, reconnect, and latency checks remain open. A RakNet status response alone does not verify the full Bedrock connection path.
+## Storage and backups
 
-## World safety and backups
+- At 19:29 IST, Oracle root had about 9.5 GiB free (96% used). The backup preflight requires 17 GiB free to preserve its reserve. Its weekly timer is scheduled for Dec 6 at 04:02 IST, but no timer-triggered run is recorded; the next run should skip unless free space improves.
+- At 19:30 IST, Luna's shared filesystem had about 27.6 GiB free. No enforceable Fiesta-specific quota was verified. World staging and remote offload remain disabled.
+- WorldTier production eviction remains disabled. The Chunky target hold is set, but the actual in-process task list was not verified in this check.
 
-- Automatic world eviction and remote offload remain disabled. The Chunky guard timer is active, but a live task-list query was unavailable; the current Chunky task state is unverified.
-- At 12:36 IST, Oracle root storage had about 10.0 GiB free, below the backup's 15 GiB free-space preflight. The weekly backup timer was active for Dec 6 at 04:04 IST. No manual backup or restore was started in these checks.
-- At 12:42 IST, the Overworld, Nether, End, and maintenance archive repositories were public and each still had `snapshot-2026-12-04-11` as its latest release. The dated pre-restore preservation repository is also public. Release availability does not prove ZIP integrity; the latest ZIPs have not passed full CRC or restore validation.
-- `PLUGINS.md` lists plugin files and hashes. Its latest hash check was around 06:00 IST on Dec 5; that check verifies files on disk, not which plugins are currently loaded.
+## World archives
+
+- At 19:21 IST, the Overworld, Nether, End, and maintenance repositories were public and each had `snapshot-2026-12-04-11` as its latest release. The older archive and the dated pre-restore repository were public too.
+- Release availability does not prove ZIP integrity. The latest snapshot ZIPs have not passed full CRC or restore validation; retained full-CRC evidence from the older checks is two passes out of eight.
+- [PLUGINS.md](PLUGINS.md) lists plugin files and hashes. Its latest inventory checks are dated Dec 5 at 14:45 IST; the Oracle proxy and queue plugin directories were not readable then, so their older hash results remain historical.
 
 ## Public references
 
@@ -27,6 +31,6 @@ Last checked: 2026-12-05, 12:36–13:02 IST.
 - [End archive](https://github.com/open-fiestasmp/world-the-end)
 - [Maintenance archive](https://github.com/open-fiestasmp/world-maintaince)
 - [Dated pre-restore world snapshot](https://github.com/open-fiestasmp/world-b4-2026-12-03)
-- [Plugin inventory](PLUGINS.md) — listed files and hashes; no plugin binaries or private configuration are included.
+- [Plugin inventory](PLUGINS.md)
 
-This page omits private host addresses, firewall details, credentials, live databases, and player data. The examples in this repository are templates and must be reviewed for the target server before use.
+This repository omits host addresses, credentials, private configuration, live databases, and player data. Its examples are templates; review them for your server before use.
