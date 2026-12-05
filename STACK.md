@@ -1,10 +1,10 @@
 # FiestaSMP stack snapshot
 
-Last checked: 2026-12-05, 19:07–19:30 IST. This is a dated operating snapshot, not an installation recipe or a guarantee that every player-facing feature passed a real-client test.
+Observations checked between 19:07 and 20:04 IST on 2026-12-05. Individual checks are time-stamped below; this is a dated operating snapshot, not an installation recipe or a guarantee that every player-facing feature passed a real-client test.
 
 ## Services and routing
 
-- At 19:29 IST, Oracle's game, proxy, queue, and global-queue units were active with zero recorded systemd restarts. The WorldTier unit was absent. The Chunky guard timer was active with its state set to `target`; the live Chunky task list could not be queried. RCON is disabled and the game service has no console TTY, so current TPS/MSPT are unverified.
+- At 20:04 IST, Oracle's game, proxy, queue, and global-queue units were active with zero recorded systemd restarts. The WorldTier unit was absent. The Chunky guard timer was active with its state set to `target`; the live Chunky task list could not be queried. RCON is disabled and the game service has no console TTY, so current TPS/MSPT are unverified.
 - At 19:29:17 IST, Java and Bedrock RakNet status checks to the public hostname both returned 1/20. Their roughly 1 ms response times were measured from Oracle; they are not player latency measurements or real-client login tests.
 - At 19:21 IST, two public DNS resolvers returned no Minecraft Java SRV record. A separate 19:07 IST check found the hostname's address matched Oracle's observed outbound address, so the public hostname currently points to Oracle, not Luna.
 - Luna's proxy and queue were active with zero recorded restarts; its Oracle tunnel was active with seven historical restarts. Its local Java status endpoint returned 0/20. Three Oracle-origin status probes to Luna's proxy at 19:07 IST had a 243 ms median. These are host-to-host checks, not player login or gameplay tests.
@@ -14,15 +14,15 @@ Last checked: 2026-12-05, 19:07–19:30 IST. This is a dated operating snapshot,
 
 ## Storage and backups
 
-- At 19:29 IST, Oracle root had about 9.5 GiB free (96% used). The backup preflight requires 17 GiB free to preserve its reserve. Its weekly timer is scheduled for Dec 6 at 04:02 IST, but no timer-triggered run is recorded; the next run should skip unless free space improves.
-- At 19:30 IST, Luna's shared filesystem had about 27.6 GiB free. No enforceable Fiesta-specific quota was verified. World staging and remote offload remain disabled.
+- At 20:04 IST, Oracle free space remained below the configured backup preflight reserve. The timer is active and next due on Dec 6 at 04:02 IST; it has no timer-triggered run recorded, so the next attempt should skip unless free space improves.
+- At 19:53 IST, Luna's shared filesystem had limited headroom. The quota tool was unavailable and the unprivileged Btrfs quota query was denied, so an enforceable Fiesta-specific quota is unverified. The planned storage headroom is not available; world staging and remote offload remain disabled.
 - WorldTier production eviction remains disabled. The Chunky target hold is set, but the actual in-process task list was not verified in this check.
 
 ## World archives
 
 - At 19:21 IST, the Overworld, Nether, End, and maintenance repositories were public and each had `snapshot-2026-12-04-11` as its latest release. The older archive and the dated pre-restore repository were public too.
 - Release availability does not prove ZIP integrity. The latest snapshot ZIPs have not passed full CRC or restore validation; retained full-CRC evidence from the older checks is two passes out of eight.
-- [PLUGINS.md](PLUGINS.md) lists plugin files and hashes. The Oracle game-server JAR hashes were rechecked at 19:51 IST on Dec 5 and match the table. PlaceholderAPI and Luna proxy/queue hashes remain from 14:45 IST; Oracle proxy/queue hashes remain historical from about 06:00 IST because those directories were not readable.
+- [PLUGINS.md](PLUGINS.md) lists plugin files and hashes. The Oracle game-server JAR hashes were rechecked at 19:51 IST on Dec 5, and Luna proxy/queue JAR hashes at 20:02 IST; both match the table. PlaceholderAPI hashes remain from 14:45 IST, and Oracle proxy/queue hashes remain historical from about 06:00 IST because those directories were not readable.
 
 ## Public references
 
