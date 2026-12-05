@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-Most recent check: approximately 06:00 IST on 2026-12-05, SHA-256 checks matched all 44 Oracle game, proxy, and queue plugin JARs, all 13 PlaceholderAPI expansion JARs, and all 14 Luna proxy and queue plugin JARs. This verifies the files on disk; it does not prove that every plugin is loaded.
+Latest check: 14:45 IST on 2026-12-05. SHA-256 checks matched all 30 Oracle game-server JARs, all 13 PlaceholderAPI expansion JARs, and all 14 Luna proxy and queue JARs. The Oracle proxy and queue plugin directories were not readable to the account used for this check; their latest confirmed hashes are from about 06:00 IST that day, when all 44 Oracle game, proxy, and queue JARs matched. Hashes verify files on disk, not that every plugin is loaded.
 
 At 13:48 IST on 2026-12-04, SHA-256 checks matched all 44 installed Oracle game, proxy, and queue plugin JARs and all 13 PlaceholderAPI expansion JARs against this inventory.
 
