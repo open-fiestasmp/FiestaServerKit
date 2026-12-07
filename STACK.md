@@ -1,36 +1,38 @@
 # FiestaSMP stack snapshot
 
-Observations checked between 19:07 and 20:04 IST on 2026-12-05. Individual checks are time-stamped below; this is a dated operating snapshot, not an installation recipe or a guarantee that every player-facing feature passed a real-client test.
+Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:03–00:04 IST; Luna checks at about 00:03 IST. Older evidence is labeled with its original date. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
 ## Services and routing
 
-- At 20:04 IST, Oracle's game, proxy, queue, and global-queue units were active with zero recorded systemd restarts. The WorldTier unit was absent. The Chunky guard timer was active with its state set to `target`; the live Chunky task list could not be queried. RCON is disabled and the game service has no console TTY, so current TPS/MSPT are unverified.
-- At 19:29:17 IST, Java and Bedrock RakNet status checks to the public hostname both returned 1/20. Their roughly 1 ms response times were measured from Oracle; they are not player latency measurements or real-client login tests.
-- At 19:21 IST, two public DNS resolvers returned no Minecraft Java SRV record. A separate 19:07 IST check found the hostname's address matched Oracle's observed outbound address, so the public hostname currently points to Oracle, not Luna.
-- Luna's proxy and queue were active with zero recorded restarts; its Oracle tunnel was active with seven historical restarts. Its local Java status endpoint returned 0/20. Three Oracle-origin status probes to Luna's proxy at 19:07 IST had a 243 ms median. These are host-to-host checks, not player login or gameplay tests.
-- The game world remains on Oracle in India. Sending a player through a US proxy cannot remove the long-distance round trip to that world. Real-client Java/Bedrock login, authentication, queue admission, reconnect, and player-latency checks remain open.
-- Luna's Bedrock route is not validated: the active Geyser configuration and startup log claim both transports are configured, but the current socket check disagrees. Do not treat Luna as a tested Bedrock entry point. See [Geyser's port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/).
-- Paper's log through 19:27 IST recorded three joins, three quits, and three disconnects. None matched timeout, packet-24, decoder, watchdog, or exception patterns. The proxy journal had six disconnect-related entries but no timeout, reset, or error matches. This short log sample does not prove the earlier disconnect and high-ping reports are resolved.
+- At 00:03 IST, Oracle's game, proxy, queue, and global-queue systemd services were active with zero recorded systemd restarts. The game service had been active since Dec 5 at 13:34 IST; proxy and queue since Dec 4 at 06:25 IST; global queue since Dec 4 at 06:24 IST. The WorldTier systemd unit is not installed. Production world eviction and remote offload remain disabled.
+- The Chunky guard timer was enabled and waiting at 00:03 IST. Its guard service completed successfully at 00:04 IST. This does not establish the in-game Chunky task state; no live task list was obtained.
+- TPS/MSPT and real-client login, authentication, queue admission, reconnect, and gameplay latency were not measured in this check. RCON is disabled. A status response or a host-to-host probe is not a substitute for a player test.
+- Luna's Java proxy and queue processes were present during a strict-host-key, key-only SSH check at about 00:03 IST. Their matching systemd unit names were not found, so process presence alone does not establish restart policy or automatic recovery. The shared filesystem had 29,364,338,688 bytes free (about 27.3 GiB; 94% used). No enforceable Fiesta-specific quota was verified; do not stage or offload world data there.
+- Luna's live sockets included TCP 25565 and 19132, and UDP 19132. UDP 19133 was not listening. The prior Geyser config and startup log reported NetherNet on 19133, so the listener remains unverified and Luna is not a validated Bedrock entry point. See [Geyser's port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/).
+- The game world remains on Oracle in India. A US proxy cannot remove the long-distance round trip to the world. Real-client Java/Bedrock login and player-latency checks remain open; host-origin status checks only establish endpoint response.
 
 ## Storage and backups
 
-- At 20:04 IST, Oracle free space remained below the configured backup preflight reserve. The timer is active and next due on Dec 6 at 04:02 IST; it has no timer-triggered run recorded, so the next attempt should skip unless free space improves.
-- At 19:53 IST, Luna's shared filesystem had limited headroom. The quota tool was unavailable and the unprivileged Btrfs quota query was denied, so an enforceable Fiesta-specific quota is unverified. The planned storage headroom is not available; world staging and remote offload remain disabled.
-- WorldTier production eviction remains disabled. The Chunky target hold is set, but the actual in-process task list was not verified in this check.
+- At 00:03 IST, Oracle root had 8,702,906,368 bytes free (about 8.1 GiB; 96% used), below the backup job's configured reserve. The weekly timer was enabled and waiting for Dec 13 at 04:00:54 IST.
+- The Dec 6 backup attempt ended at 04:19 IST with a safe skip because it could not preserve the configured 15 GiB free-space reserve. No backup was created by that run. Do not lower the reserve or start a large capture while storage remains below preflight.
+- Do not delete world archives or worktree data to make room without verifying recovery copies and preserving outstanding changes.
 
 ## World archives
 
-- At 19:21 IST, the Overworld, Nether, End, and maintenance repositories were public and each had `snapshot-2026-12-04-11` as its latest release. The older archive and the dated pre-restore repository were public too.
-- Release availability does not prove ZIP integrity. The latest snapshot ZIPs have not passed full CRC or restore validation; retained full-CRC evidence from the older checks is two passes out of eight.
-- [PLUGINS.md](PLUGINS.md) lists plugin files and hashes. The Oracle game-server JAR hashes were rechecked at 19:51 IST on Dec 5, and Luna proxy/queue JAR hashes at 20:02 IST; both match the table. PlaceholderAPI hashes remain from 14:45 IST, and Oracle proxy/queue hashes remain historical from about 06:00 IST because those directories were not readable.
-
-## Public references
-
+- The latest retained release check, on Dec 7, found `snapshot-2026-12-04-11` published in the Overworld, Nether, End, and maintenance archive repositories. This is release availability, not proof that the ZIP contents are intact.
+- Retained full-CRC evidence remains two passes out of eight checks: snapshot-4 End and maintenance. Snapshot-5 ZIPs have not passed full CRC checks. No CRC scan or restore validation was run for this snapshot.
 - [Overworld archive](https://github.com/open-fiestasmp/world)
 - [Nether archive](https://github.com/open-fiestasmp/world-nether)
 - [End archive](https://github.com/open-fiestasmp/world-the-end)
 - [Maintenance archive](https://github.com/open-fiestasmp/world-maintaince)
 - [Dated pre-restore world snapshot](https://github.com/open-fiestasmp/world-b4-2026-12-03)
-- [Plugin inventory](PLUGINS.md)
 
-This repository omits host addresses, credentials, private configuration, live databases, and player data. Its examples are templates; review them for your server before use.
+## Plugin inventory and economy
+
+- [PLUGINS.md](PLUGINS.md) records the public plugin inventory. Its latest file-hash checks are dated Dec 5; they verify listed files on disk, not that every plugin loaded or works in-game.
+- On Dec 7, the production log recorded FiestaPhysicalMarket 0.2.0 with a 1% bank fee every 30 Minecraft days and 34 buy-only shop entries. Nine local core test suites passed, but no live bank deposit, withdrawal, purchase, or auction transaction was verified. Treat the economy as configured, not fully validated.
+- Community feedback captured on Dec 5 asked about claim-member limits and requested Blaze Rods and Wind Charges in the shop. The Dec 7 catalog check found neither item listed. No shop or claim settings were changed in this snapshot.
+
+## Public references and privacy
+
+This repository omits host addresses, credentials, private configuration, live databases, and player data. Examples are templates; review them for your own server before use. Third-party plugins remain subject to their publishers' licenses and redistribution terms.
