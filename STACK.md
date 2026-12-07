@@ -1,20 +1,21 @@
 # FiestaSMP stack snapshot
 
-Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21 IST; Luna checks at about 00:21 IST. Older evidence is labeled with its original date. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21–00:25 IST; Luna checks at about 00:21 IST. Older evidence is labeled with its original date. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
 ## Services and routing
 
 - At 00:21 IST, Oracle's game, proxy, queue, and global-queue systemd services were active with zero recorded systemd restarts. The game service had been active since Dec 5 at 13:34 IST; proxy and queue since Dec 4 at 06:25 IST; global queue since Dec 4 at 06:24 IST. The WorldTier systemd unit is not installed. Production world eviction and remote offload remain disabled.
-- The Chunky guard timer was enabled and waiting at 00:21 IST. Its guard service completed successfully at 00:04 IST. This does not establish the in-game Chunky task state; no live task list was obtained.
+- The Chunky guard timer was enabled and waiting at 00:21 IST. A live console query at 00:23 IST reported no Chunky tasks running.
 - A local Oracle proxy status exchange at 00:21 IST returned 4/20 players. This is a point-in-time status count, not a real-client gameplay or latency test.
-- TPS/MSPT and real-client login, authentication, queue admission, reconnect, and gameplay latency were not measured in this check. RCON is disabled. A status response or a host-to-host probe is not a substitute for a player test.
+- At 00:23 IST, `/tps` returned 20.0/19.6/19.2 for 1/5/15 minutes. Paper tick-time averages were 46.2 ms over 5 seconds, 48.6 ms over 10 seconds, and 47.0 ms over one minute; the one-minute maximum was 111.1 ms. A short host sample showed 6.5 GiB available memory and about 66–70% CPU idle; swap usage was about 6.5 GiB, with no ongoing swap-in/out in the later samples. These are brief measurements, not a load benchmark or a cause diagnosis.
+- At 00:25 IST, the public hostname resolved to Oracle's observed outbound address. Java status exchanges from Oracle returned 4/20 in 2.4 ms through the public hostname and 0/20 in about 488–496 ms through Luna's edge. This confirms the public hostname is not using Luna; these are host-origin status probes, not player ping or gameplay tests. Real-client login, authentication, queue admission, reconnect, and gameplay latency remain unverified.
 - At 00:21 IST, Luna's proxy, queue, and Oracle-tunnel user-systemd services were active with zero recorded restarts. They had been active since Dec 7 at 04:37 IST. The shared filesystem had 29,305,794,560 bytes free (about 27.3 GiB; 94% used). No enforceable Fiesta-specific quota was verified; do not stage or offload world data there.
 - Luna's live sockets included TCP 25565 and 19132, and UDP 19132. UDP 19133 was not listening. The prior Geyser config and startup log reported NetherNet on 19133, so the listener remains unverified and Luna is not a validated Bedrock entry point. See [Geyser's port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/).
 - The game world remains on Oracle in India. A US proxy cannot remove the long-distance round trip to the world. Real-client Java/Bedrock login and player-latency checks remain open; host-origin status checks only establish endpoint response.
 
 ## Storage and backups
 
-- At 00:03 IST, Oracle root had 8,702,906,368 bytes free (about 8.1 GiB; 96% used), below the backup job's configured reserve. The weekly timer was enabled and waiting for Dec 13 at 04:00:54 IST.
+- At 00:21 IST, Oracle root had 8,678,010,880 bytes free (about 8.1 GiB; 96% used), below the backup job's configured reserve. The weekly timer was enabled and waiting for Dec 13 at 04:01:57 IST.
 - The Dec 6 backup attempt ended at 04:19 IST with a safe skip because it could not preserve the configured 15 GiB free-space reserve. No backup was created by that run. Do not lower the reserve or start a large capture while storage remains below preflight.
 - Do not delete world archives or worktree data to make room without verifying recovery copies and preserving outstanding changes.
 
