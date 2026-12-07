@@ -1,0 +1,13 @@
+menu_title: '&8Shop'
+open_command:
+  - shop
+size: 27
+items:
+  projectiles:
+    material: WIND_CHARGE
+    slot: 13
+    display_name: '&dProjectiles'
+    lore:
+      - '&7Click to browse'
+    left_click_commands:
+      - '[openguimenu] shop_projectiles'
