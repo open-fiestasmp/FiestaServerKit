@@ -1,13 +1,14 @@
 # FiestaSMP stack snapshot
 
-Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:03–00:04 IST; Luna checks at about 00:03 IST. Older evidence is labeled with its original date. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21 IST; Luna checks at about 00:21 IST. Older evidence is labeled with its original date. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
 ## Services and routing
 
-- At 00:03 IST, Oracle's game, proxy, queue, and global-queue systemd services were active with zero recorded systemd restarts. The game service had been active since Dec 5 at 13:34 IST; proxy and queue since Dec 4 at 06:25 IST; global queue since Dec 4 at 06:24 IST. The WorldTier systemd unit is not installed. Production world eviction and remote offload remain disabled.
-- The Chunky guard timer was enabled and waiting at 00:03 IST. Its guard service completed successfully at 00:04 IST. This does not establish the in-game Chunky task state; no live task list was obtained.
+- At 00:21 IST, Oracle's game, proxy, queue, and global-queue systemd services were active with zero recorded systemd restarts. The game service had been active since Dec 5 at 13:34 IST; proxy and queue since Dec 4 at 06:25 IST; global queue since Dec 4 at 06:24 IST. The WorldTier systemd unit is not installed. Production world eviction and remote offload remain disabled.
+- The Chunky guard timer was enabled and waiting at 00:21 IST. Its guard service completed successfully at 00:04 IST. This does not establish the in-game Chunky task state; no live task list was obtained.
+- A local Oracle proxy status exchange at 00:21 IST returned 4/20 players. This is a point-in-time status count, not a real-client gameplay or latency test.
 - TPS/MSPT and real-client login, authentication, queue admission, reconnect, and gameplay latency were not measured in this check. RCON is disabled. A status response or a host-to-host probe is not a substitute for a player test.
-- Luna's Java proxy and queue processes were present during a strict-host-key, key-only SSH check at about 00:03 IST. Their matching systemd unit names were not found, so process presence alone does not establish restart policy or automatic recovery. The shared filesystem had 29,364,338,688 bytes free (about 27.3 GiB; 94% used). No enforceable Fiesta-specific quota was verified; do not stage or offload world data there.
+- At 00:21 IST, Luna's proxy, queue, and Oracle-tunnel user-systemd services were active with zero recorded restarts. They had been active since Dec 7 at 04:37 IST. The shared filesystem had 29,305,794,560 bytes free (about 27.3 GiB; 94% used). No enforceable Fiesta-specific quota was verified; do not stage or offload world data there.
 - Luna's live sockets included TCP 25565 and 19132, and UDP 19132. UDP 19133 was not listening. The prior Geyser config and startup log reported NetherNet on 19133, so the listener remains unverified and Luna is not a validated Bedrock entry point. See [Geyser's port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/).
 - The game world remains on Oracle in India. A US proxy cannot remove the long-distance round trip to the world. Real-client Java/Bedrock login and player-latency checks remain open; host-origin status checks only establish endpoint response.
 
