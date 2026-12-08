@@ -1,8 +1,17 @@
 # FiestaSMP stack snapshot
 
-Read-only operating snapshot. Oracle services and storage were checked on 2026-12-09 from 01:05 to 01:11 IST, with public Java and Bedrock status probes at 01:11. Oracle-origin probes to Contabo USA Server by Luna ran at 01:12; the Paper TPS/MSPT sample was at 01:07. Luna services, Geyser config, and listeners were last checked at 00:34; plugin JAR hashes were checked on Dec 8 at 23:56 IST. Older observations keep their original check times and are historical. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Time-stamped operating notes; older observations are historical. Latest Oracle check was 2026-12-09, 05:14–05:18 IST. The latest retained Luna listener check is 00:34 IST and the latest Oracle-to-Luna status probe is 01:12 IST; neither was repeated during the 05:14 game-server restart check. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
-## Latest Oracle and route sample — 2026-12-09 01:05–01:12 IST
+## Oracle game-server restart check — 2026-12-09 05:14–05:18 IST
+
+- Only the game service restarted, at 05:14 IST, to load Chunky 1.5.9. The production log confirms that Chunky loaded and enabled, and Paper reached `Done` at 05:15:18. The proxy and both queue services stayed active with zero recorded systemd restarts.
+- The console reported `No tasks running` at 05:15:19 and again at 05:15:29. Chunky's `continue-on-restart` remains `false`; no generation was started. TPS was 19.6 for the 1-, 5-, and 15-minute windows at 05:16, during the first minutes after startup. No MSPT sample was recorded.
+- A local Java status probe through the proxy reported 0/20 at 05:16. This is a host-origin status count, not a real-client login or gameplay check. Main-server settings remain at 20 player slots and 32-chunk view/simulation distances.
+- Oracle root had 6,534,004,736 bytes free (about 6.1 GiB; 97% used) at 05:18, below the backup job's 15 GiB reserve. The Dec 6 backup attempt safely stopped at preflight. Do not bypass the reserve or run large storage jobs.
+- WorldTier eviction/offload remains disabled: no WorldTier plugin JAR or service is installed. FiestaWorldTier PR #1 is merged and its Python/OpenSSH CI passed, but this is repository/test evidence, not a deployed eviction system. The Paper integration PR remains open. Do not enable offload while Luna's enforceable Fiesta-specific quota and reserve are unverified.
+- The latest retained route measurements remain the 01:12 Oracle-to-Luna host status probes. Real-client Java/Bedrock login, queue transfer, reconnect, gameplay, and player-latency checks were not performed in this update.
+
+## Earlier Oracle and route sample — 2026-12-09 01:05–01:12 IST
 
 - The game, proxy, queue, and global-queue services were active with zero recorded systemd restarts. The Chunky guard timer was active; its state was `target`. The three world folders occupied about 81.3 GB, above the 80 GB generation target. Recent guard commands found no Chunky task to pause. No generation was started.
 - A brief Paper console sample at 01:07 reported TPS of 20.0/19.8/19.9 for the 1-, 5-, and 15-minute windows. Tick times at 01:07 averaged 25.1 ms over one minute, with a 20.7 ms minimum and 75.4 ms maximum. This is a short sample, not a load test.

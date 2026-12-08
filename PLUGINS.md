@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-The Oracle file inventory and SHA-256 values were rechecked on 2026-12-08 at 23:46 IST: all 30 game-server JARs, 7 proxy JARs, 7 queue JARs, and 13 PlaceholderAPI expansions match this list. The Luna proxy and queue JARs were rechecked at 23:56 IST; all 7 in each folder match. These are files-on-disk checks; they do not prove that every plugin loaded successfully. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
+The Oracle game-server JAR inventory and SHA-256 values were rechecked on 2026-12-09 at 05:17 IST; all 30 match this list. This includes Chunky 1.5.9, which replaced 1.5.3. Oracle proxy, queue, and PlaceholderAPI expansion JARs were checked on Dec 8 at 23:46 IST; all 7 proxy JARs, 7 queue JARs, and 13 expansions matched. The Luna proxy and queue JARs were checked at 23:56 IST; all 7 in each folder matched. These are files-on-disk checks; they do not prove that every plugin loaded successfully. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
 
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
@@ -32,7 +32,7 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `AuthMe-6.0.1-Paper.jar` | AuthMe | `6.0.1-b2770` | `7704335e9e73a634d9d926344f77897f4c74f78f82453a59f5aa0f8d2722450a` |
 | `BlueMap-5.29-spigot.jar` | BlueMap | `5.29` | `8b1fa1d5b86b5db212be1812af904afee90939b57594c849f487b132d5200d29` |
 | `ChatFilter.jar` | ChatFilter | `1.0.0` | `45d2e9f6e93c754a0f5e5c7badf22562276bbac53623f81cb969732f32b8cb4e` |
-| `Chunky-Bukkit-1.5.3.jar` | Chunky | `1.5.3` | `530d2c7430a96a39957391b7088be144daa3108f7665896d1c23aa8dd4af32f3` |
+| `Chunky-Bukkit-1.5.9.jar` | Chunky | `1.5.9` | `5f9a5cc4e8f31bae81f0b2cedd0816322f893abf1d5cbc64c1a5fb5fca2ad800` |
 | `CoreProtect-24.0.jar` | CoreProtect | `24.0` | `66cd362089bb8430e5a018ee77e9b433bf0dc9e65590d5f1a043a78d60415696` |
 | `DecentHolograms-2.10.2.jar` | DecentHolograms | `2.10.2` | `99bc2b7b0af7846cc45d5800ea0acfae6846d479e048b8e5995c5afa53df27be` |
 | `DeluxeMenus.jar` | DeluxeMenus | `1.14.1-Release` | `ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20` |
