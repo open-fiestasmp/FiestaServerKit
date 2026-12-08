@@ -31,9 +31,9 @@ Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21–0
 
 ## Plugin inventory and economy
 
-- [PLUGINS.md](PLUGINS.md) records the public plugin inventory. Its latest file-hash checks are dated Dec 5; they verify listed files on disk, not that every plugin loaded or works in-game.
+- [PLUGINS.md](PLUGINS.md) records the public plugin inventory. Its latest file-hash checks ran on Dec 8 from 04:26 to 04:37 IST; they verify files on disk, not that every plugin loaded or works in-game.
 - On Dec 7, the production log recorded FiestaPhysicalMarket 0.2.0 with a 1% bank fee every 30 Minecraft days and 34 buy-only shop entries. Nine local core test suites passed, but no live bank deposit, withdrawal, purchase, or auction transaction was verified. Treat the economy as configured, not fully validated.
-- Community feedback captured on Dec 5 asked about claim-member limits and requested Blaze Rods and Wind Charges in the shop. The Dec 7 catalog check found neither item listed. No shop or claim settings were changed in this snapshot.
+- Community feedback captured on Dec 5 reported a five-chunk claim cap, trouble joining another claim list, and asked for Blaze Rods and Wind Charges. The saved older claim config had a limit of 5; a Dec 8 read-only check found the current limit at 64. The separate trusted-membership limit remains 1, but the reported join problem was not reproduced. A Dec 8 DeluxeMenus check found entries for both requested shop items; the physical-market catalog did not list them. No in-game purchase was verified.
 
 ## Public references and privacy
 
