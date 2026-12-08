@@ -1,6 +1,6 @@
 # FiestaSMP stack snapshot
 
-Read-only operating snapshot. Oracle services, settings, and storage were checked on 2026-12-09 from 00:01 to 00:05 IST, with Java and Bedrock status probes in that window. The latest Luna service, storage, listener, and plugin checks were on 2026-12-08 at 23:56 IST. The last TPS sample was on Dec 8 at 21:56 IST. Older observations keep their original check times and are historical. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Read-only operating snapshot. Oracle services, settings, and storage were checked on 2026-12-09 from 00:01 to 00:05 IST, with Java and Bedrock status probes in that window. Luna services, Geyser config, and listeners were checked at 00:34 IST; plugin JAR hashes were checked on Dec 8 at 23:56 IST. The last TPS sample was on Dec 8 at 21:56 IST. Older observations keep their original check times and are historical. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
 ## Latest Oracle and route check — 2026-12-09 00:01–00:05 IST
 
@@ -12,11 +12,12 @@ Read-only operating snapshot. Oracle services, settings, and storage were checke
 - Three Bedrock RakNet status probes each succeeded at the public entry (1/20, median 1.2 ms) and Luna edge (0/20, median 247.8 ms). These do not verify a real Bedrock login, queue transfer, or gameplay session.
 - Luna's Geyser config says `transport: both`, port 19132, and WebRTC port 19133. At the latest listener check, TCP and UDP 19132 were bound, but no 19133 listener was visible even though the startup log said NetherNet had started there. NetherNet connectivity therefore remains unverified. Geyser's [port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/) says the WebRTC port also needs UDP forwarding when using both transports.
 
-## Latest Luna check — 2026-12-08 23:56 IST
+## Latest Luna service and listener check — 2026-12-09 00:34 IST
 
-- Strict-host-key SSH confirmed the pinned host. Luna's Velocity edge, queue backend, and Oracle tunnel user services were active with zero recorded restarts. Velocity had been running since 21:02 IST; queue and tunnel since Dec 7 at 04:37 IST.
+- Strict-host-key SSH confirmed the pinned host. The Velocity edge, queue backend, and Oracle tunnel user services were active with zero recorded restarts.
+- Geyser is configured for `transport: both`, TCP signaling and RakNet on port 19132, and NetherNet on UDP 19133. The latest socket check in the Velocity service's network namespace found TCP and UDP 19132 listeners but no UDP 19133 listener. The startup log says NetherNet started on 19133, so this mismatch needs investigation; a host status ping does not verify a real Bedrock session. Geyser's [port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/) requires UDP forwarding for `webrtc-port` when both transports are enabled.
 - Luna is shared, and the read-only checks did not establish an enforceable Fiesta-specific storage cap or enough reserved capacity for world offload. Keep world offload and large staging disabled until a hard cap and safe reserve are verified.
-- The 7 Luna proxy and 7 Luna queue plugin JAR hashes matched [the inventory](PLUGINS.md). A JAR hash confirms the file on disk, not a successful player connection.
+- On Dec 8 at 23:56 IST, the 7 Luna proxy and 7 Luna queue plugin JAR hashes matched [the inventory](PLUGINS.md). A JAR hash confirms the file on disk, not a successful player connection.
 
 ## Earlier Oracle check — 2026-12-08 21:46 IST
 
