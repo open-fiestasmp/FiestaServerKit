@@ -1,8 +1,21 @@
 # FiestaSMP stack snapshot
 
-Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21–00:25 IST; Luna checks at about 00:21 IST. Older evidence is labeled with its original date. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Read-only operating snapshot. The latest checks were made on Oracle and Luna on 2026-12-08 at 18:30–18:33 IST. Older observations keep their original check times and are historical. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
-## Services and routing
+## Current check — 2026-12-08 18:30–18:33 IST
+
+- Oracle's game, proxy, queue, and global-queue services were active with zero recorded systemd restarts. The Chunky guard timer was active; the WorldTier service unit was absent. No Chunky task was reported, and production world eviction remains disabled.
+- Main Java settings remain 20 player slots with 32-chunk view and simulation distances. `fiesta.debarkak.xyz` resolves to Oracle. Velocity's configured initial server try order is the local queue, then the local game backend.
+- Five Oracle-origin Java status checks returned 0/20 from the local proxy and public hostname; the local queue backend returned 0/100. Median round trips were 0.7 ms locally and 1.6 ms through the public hostname. Five checks to Luna's separate Java proxy returned 0/20 with a 703.3 ms median round trip from Oracle.
+- Five Bedrock RakNet status pings succeeded at both endpoints: 0/20 at each, with 0.3 ms median to Oracle and 344.8 ms to Luna. These Java and Bedrock probes confirm endpoint status only; they do not confirm a real client can authenticate, enter the queue, reconnect, or play, and their timings are not player ping.
+- Oracle root had 7.2 GB free (97% used), below the backup job's 15 GiB reserve. Host memory available was about 6.2 GiB; the game cgroup used about 15.3 GB, swap use was about 6.7 GiB, and OOM counters were zero. The latest direct TPS/MSPT sample remains from 17:43/18:01 IST, not this check.
+- The Oracle backup timer was active for Dec 13 at 04:01 IST. Its last run safely stopped at preflight on Dec 6 because it could not preserve the configured free-space reserve. Do not bypass that check.
+- Luna's proxy, queue, and Oracle-tunnel user services were active with zero recorded restarts. Its shared filesystem had about 27.2 GiB free (94% used); no enforceable Fiesta-specific quota was verified. This is below the planned 80–100 GB shared-storage allowance, so keep remote staging and world offload disabled.
+- A world-size refresh at 18:22 IST reported about 81.3 GB across the three main world folders. Do not start large Chunky generation while Oracle is below its reserve.
+
+## Earlier snapshot — 2026-12-08 00:21–00:25 IST
+
+### Services and routing
 
 - At 00:21 IST, Oracle's game, proxy, queue, and global-queue systemd services were active with zero recorded systemd restarts. The game service had been active since Dec 5 at 13:34 IST; proxy and queue since Dec 4 at 06:25 IST; global queue since Dec 4 at 06:24 IST. The WorldTier systemd unit is not installed. Production world eviction and remote offload remain disabled.
 - The Chunky guard timer was enabled and waiting at 00:21 IST. A live console query at 00:23 IST reported no Chunky tasks running.
@@ -13,7 +26,7 @@ Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21–0
 - Luna's live sockets included TCP 25565 and 19132, and UDP 19132. UDP 19133 was not listening. The prior Geyser config and startup log reported NetherNet on 19133, so the listener remains unverified and Luna is not a validated Bedrock entry point. See [Geyser's port-forwarding guide](https://geysermc.org/wiki/geyser/port-forwarding/).
 - The game world remains on Oracle in India. A US proxy cannot remove the long-distance round trip to the world. Real-client Java/Bedrock login and player-latency checks remain open; host-origin status checks only establish endpoint response.
 
-## Storage and backups
+### Storage and backups
 
 - At 00:21 IST, Oracle root had 8,678,010,880 bytes free (about 8.1 GiB; 96% used), below the backup job's configured reserve. The weekly timer was enabled and waiting for Dec 13 at 04:01:57 IST.
 - The Dec 6 backup attempt ended at 04:19 IST with a safe skip because it could not preserve the configured 15 GiB free-space reserve. No backup was created by that run. Do not lower the reserve or start a large capture while storage remains below preflight.
@@ -21,7 +34,7 @@ Read-only operating snapshot. Oracle checks were made on 2026-12-08 at 00:21–0
 
 ## World archives
 
-- The latest retained release check, on Dec 7, found `snapshot-2026-12-04-11` published in the Overworld, Nether, End, and maintenance archive repositories. This is release availability, not proof that the ZIP contents are intact.
+- A GitHub API check on Dec 8 confirmed that `snapshot-2026-12-04-11` remains the latest public release in the Overworld, Nether, End, and maintenance archive repositories. This is release availability, not proof that the ZIP contents are intact.
 - Retained full-CRC evidence remains two passes out of eight checks: snapshot-4 End and maintenance. Snapshot-5 ZIPs have not passed full CRC checks. No CRC scan or restore validation was run for this snapshot.
 - [Overworld archive](https://github.com/open-fiestasmp/world)
 - [Nether archive](https://github.com/open-fiestasmp/world-nether)
