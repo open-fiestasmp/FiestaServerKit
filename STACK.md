@@ -1,6 +1,6 @@
 # FiestaSMP stack snapshot
 
-Read-only operating snapshot. The latest Oracle resource check was made on 2026-12-08 at 21:46 IST; Java status and queue-tip checks ran at 21:54 IST. The latest Luna storage check was at 20:10 IST. Older observations keep their original check times and are historical. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Read-only operating snapshot. The latest Oracle resource check was made on 2026-12-08 at 21:46 IST; Java status and queue-tip checks ran at 21:54 IST, and the Paper TPS sample ran at 21:56 IST. The latest Luna storage check was at 20:10 IST. Older observations keep their original check times and are historical. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
 
 ## Current Oracle check — 2026-12-08 21:46 IST
 
@@ -16,6 +16,10 @@ This was a read-only check from Oracle. It does not include a fresh Luna probe o
 
 - The waiting-room tips incorrectly said the main server was offline for a November world restore. With the queue empty, I replaced those four stale messages with neutral lobby, capacity, login, and separate-inventory tips, then restarted only the queue service. FiestaQueueHold enabled successfully; YAML validation passed and the rest of the queue configuration was left unchanged.
 - At 21:54, local Java status responses showed proxy 1/20, main 1/20, and queue 0/100. All four Oracle services were active; the main server and proxy were not restarted. These are host-origin status responses, not real-client transfer or command tests.
+
+### TPS sample — 2026-12-08 21:56 IST
+
+- Paper console reported 20.0 TPS for the 1-, 5-, and 15-minute windows. This is a brief server sample, not a load test. No MSPT value or real-player latency sample was captured.
 
 ## Earlier Oracle/Luna snapshot — 2026-12-08 18:30–18:33 IST
 
