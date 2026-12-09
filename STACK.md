@@ -1,6 +1,16 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. Latest Oracle and Luna check was 2026-12-09, 05:38–05:44 IST. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Time-stamped operating notes; older observations are historical. Latest Oracle check was 2026-12-09, 07:42–07:43 IST. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+
+## Latest Oracle check — 2026-12-09 07:33–07:43 IST
+
+- At 07:43, the game, proxy, queue, and global-queue services were active with zero systemd restarts. The Chunky guard and weekly backup timers were active; no WorldTier service is installed, so production eviction remains disabled. Paper reported 1/20 through the public Java endpoint.
+- Three Oracle-origin Java status checks returned 1/20 in 2.9–5.3 ms. Three Bedrock RakNet status pings returned 1/20 in 2.1–2.6 ms. These are host-side status probes, not player ping, login, queue admission, or gameplay tests.
+- DNS checked at 07:33 showed the public hostname resolving to Oracle; the US alias had no A/AAAA result and the Minecraft SRV query was empty. Public joins therefore still enter through Oracle. No DNS or firewall change was made.
+- Main settings checked at 07:33 remain a 20-player limit, offline-account support, and 32-chunk view and simulation distances. No setting changed.
+- At 07:43, Oracle root had 6,437,896,192 bytes free (about 6.0 GiB), below the backup job's 15 GiB reserve. The Dec 6 scheduled backup safely stopped before staging because it could not preserve that reserve. The next timer is scheduled for Dec 13 at 04:02 IST. Do not bypass the reserve or start large storage jobs.
+- Paper safety PR #1 now pins its combined integration job to FiestaChunky PR #3's current-master race-fix commit. The marker fixtures passed; the patched-Paper/Chunky integration job was still running at 07:43. Both changes remain in open PRs and are not deployed. No production generation or world eviction was enabled.
+- No real-client Java/Bedrock login, queue transfer, reconnect, gameplay latency, cold-world restore, or Luna quota test was performed in this check.
 
 ## Latest Oracle and Luna check — 2026-12-09 05:38–05:44 IST
 
