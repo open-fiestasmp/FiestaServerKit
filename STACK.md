@@ -1,6 +1,16 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. Latest Oracle check was 2026-12-09, 05:14–05:18 IST. The latest retained Luna listener check is 00:34 IST and the latest Oracle-to-Luna status probe is 01:12 IST; neither was repeated during the 05:14 game-server restart check. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Time-stamped operating notes; older observations are historical. Latest Oracle and Luna check was 2026-12-09, 05:38–05:44 IST. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+
+## Latest Oracle and Luna check — 2026-12-09 05:38–05:44 IST
+
+- At 05:44, the game, proxy, queue, global-queue, Chunky guard timer, and world-backup timer were active. The four Oracle services reported zero systemd restarts; the game process started at 05:14:33. Luna's proxy, queue, and Oracle tunnel user services were active with zero recorded restarts. Main settings remain a 20-player cap and 32-chunk view and simulation distances.
+- At 05:39, Paper reported 20.0 TPS across its 1-, 5-, and 15-minute windows. A `spark tps` sample at 05:40 showed tick durations (min/median/95th percentile/max) of 0.2/0.3/0.3/8.4 ms over 10 seconds and 0.2/0.3/0.3/8.7 ms over one minute. CPU use was 2/2/3% system-wide and 1/1/1% for Paper. The local proxy status probe returned 0/20 at 05:43. This is an idle snapshot, not a load test or real-player latency measurement.
+- Five Oracle-origin Java status handshakes to Contabo USA Server by Luna at 05:43 returned 0/20, with a 260.8 ms median (252.7–292.4 ms). The public hostname status probe returned 0/20 in 0.9 ms from Oracle. These host-origin status checks do not verify real-client login, queue transfer, gameplay, or player ping.
+- `/chunky progress` returned `No tasks running` at 05:40. `continue-on-restart` remains `false`; no generation was started. The guard timer is active and its idle command is still adding repeated `No tasks to pause` lines to the game log. FiestaChunky PR #4 contains a quiet-idle response change and has a passing build, but it is not deployed.
+- Oracle root had 6,502,776,832 bytes free (about 6.1 GiB; 97% used), below the backup job's 15 GiB reserve. The backup timer remains active; the last run safely stopped at preflight. Do not bypass the reserve or run large storage jobs.
+- Luna's shared filesystem had 26,132,361,216 bytes free (about 24.3 GiB; 95% used). The `quota` utility is unavailable, so an enforceable Fiesta-specific quota is still unverified. WorldTier eviction/offload remains disabled: no WorldTier plugin JAR or service is installed. Do not stage or offload world data to Luna until its shared-storage cap and safe reserve are verified.
+- The WorldTier Paper marker fixture passed locally at 05:37. Its open PR checks passed, but that is not a production deployment or proof of full-disk, real-player cold-load, and Luna outage safety. Real-client Java/Bedrock, queue/reconnect, and gameplay checks remain open.
 
 ## Oracle game-server restart check — 2026-12-09 05:14–05:18 IST
 
