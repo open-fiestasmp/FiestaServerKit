@@ -4,6 +4,8 @@ Between 15:20 and 15:39 IST on 2026-12-10, all listed JARs matched the live file
 
 Rechecked from 20:00:20 to 20:00:32 IST on 2026-12-10: all 71 listed plugin and expansion JARs across Oracle and Luna matched by filename and SHA-256. The Luna Velocity and queue services were active at check time. These hash matches verify the files on disk, not plugin health or successful loading.
 
+At 00:10 IST on 2026-12-11, all 31 root-level Oracle game-server JARs and 13 PlaceholderAPI expansion JARs matched the tables below by filename and SHA-256. This local recheck does not cover the Oracle or Luna proxy and queue files; their latest inventory check remains 20:00 IST on 2026-12-10. Hash matches verify files on disk, not plugin health or successful loading.
+
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
@@ -34,7 +36,7 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `AuthMe-6.0.1-Paper.jar` | AuthMe | `6.0.1-b2770` | `7704335e9e73a634d9d926344f77897f4c74f78f82453a59f5aa0f8d2722450a` |
 | `BlueMap-5.29-spigot.jar` | BlueMap | `5.29` | `8b1fa1d5b86b5db212be1812af904afee90939b57594c849f487b132d5200d29` |
 | `ChatFilter.jar` | ChatFilter | `1.0.0` | `45d2e9f6e93c754a0f5e5c7badf22562276bbac53623f81cb969732f32b8cb4e` |
-| `Chunky-Bukkit-1.5.9.jar` | Chunky | `1.5.9` | `5f9a5cc4e8f31bae81f0b2cedd0816322f893abf1d5cbc64c1a5fb5fca2ad800` |
+| `Chunky-Bukkit-1.5.14.jar` | Chunky | `1.5.14` | `1e90851936bacfc26fee307864db969ed5a2ab24e26c4a74a1be8b792fdfbfb9` |
 | `CoreProtect-24.0.jar` | CoreProtect | `24.0` | `66cd362089bb8430e5a018ee77e9b433bf0dc9e65590d5f1a043a78d60415696` |
 | `DecentHolograms-2.10.2.jar` | DecentHolograms | `2.10.2` | `99bc2b7b0af7846cc45d5800ea0acfae6846d479e048b8e5995c5afa53df27be` |
 | `DeluxeMenus.jar` | DeluxeMenus | `1.14.1-Release` | `ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20` |
@@ -49,7 +51,8 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `LandClaimPlugin-3.4.0.jar` | LandClaimPlugin | `3.4.0` | `5d9c64fcd1225a0820c4b634b6a52e682e38599d90f19fbb7ee6b4f4c65ce53e` |
 | `LuckPerms-Bukkit-5.5.71.jar` | LuckPerms | `5.5.71` | `49cecb66fa1fd22a133039a490e9c1e5095a238e7cd66eb9d2a16fe6c897550d` |
 | `PlaceholderAPI.jar` | PlaceholderAPI | `2.12.3` | `fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437` |
-| `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
+| `SkinsRestorer.jar` | SkinsRestorer | `15.12.7` | `d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3` |
+| `SpearAttributeSwapFixer-2.3.1.jar` | SpearAttributeSwapFixer | `2.3.1` | `7719a725c1ae3142ffeec224f7f5b61b9d5c251af0fda972ea44d0d9c2e68765` |
 | `TAB.jar` | TAB | `6.1.2` | `7ee17e6211abc025fafff0cf93ee97d1a21022cfd80aed696be32fab9f43c8bc` |
 | `VaultUnlocked-2.20.2.jar` | Vault | `2.20.2` | `bd9e7a31f1b2d31a591497174887eea7ae7e632c6b179da13e4f0ad732de2df7` |
 | `ViaBackwards-5.12.3.jar` | ViaBackwards | `5.12.3` | `181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83` |
@@ -60,6 +63,8 @@ These 13 expansion JARs are listed separately from the 58 root-level plugin JARs
 | `floodgate-spigot.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e` |
 | `minimotd-paper-2.2.5.jar` | MiniMOTD | `2.2.5` | `a1f5bff3abf4c9c90bd4417ce26612e621c83a1564f3fc7aa39848996cbea6c6` |
 | `packetevents-spigot.jar` | packetevents | `2.14.0` | `060087c58ec268eae7dd0eb1f17ac3bea1eaadda1693414141ff64e506091bd7` |
+
+SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source is [Natzxdev/SpearAttributeSwapFixer](https://github.com/Natzxdev/SpearAttributeSwapFixer), licensed LGPL-3.0-only.
 
 ## Oracle proxy
 

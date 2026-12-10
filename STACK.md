@@ -1,6 +1,14 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. Latest Oracle and Contabo USA Server by Luna check was 2026-12-10, 17:39–17:50 IST. These notes describe observed state, not a setup guide or a guarantee that every player-facing feature works.
+Time-stamped operating notes; older observations are historical. Latest local Oracle service and plugin refresh was 2026-12-11, 00:04–00:10 IST; Luna's shared-storage check was 2026-12-10, 23:59 IST. The detailed route survey below is older.
+
+## Latest read-only recheck — 2026-12-11 00:04–00:10 IST
+
+- At 23:54 IST on Dec 10, the game, proxy, queue, and global-queue services were active with zero recorded systemd restarts. A Java status request through the local public listener returned 0/20; this is an Oracle-local status probe, not a real-client login or player-latency measurement. The game service was still active with zero recorded restarts at 00:04 IST.
+- The Oracle game-server inventory was rehashed at 00:10 IST: 31 root-level plugin JARs and 13 PlaceholderAPI expansions match `PLUGINS.md`. This includes Chunky 1.5.14, SkinsRestorer 15.12.7, and SpearAttributeSwapFixer 2.3.1. Hash matches verify files on disk, not plugin health.
+- Fiesta's Chunky guard timer succeeded at 00:07 IST. Its task lock was free and no generation task was running. The guard remains in target state; no generation was started. Chunky 1.5.14 is deployed. Its lifecycle/admission changes are merged, while Paper world-tier restore PR #1 remains open with CI passing; it is not deployed and production eviction/offload remains disabled.
+- Luna's shared-storage check could not verify an enforceable per-Fiesta quota, so offload remains disabled. No newer public world snapshot has been published: all four repositories still have `snapshot-2026-12-04-11` as their latest release. No CRC verification was run.
+- No external real-client Java or Bedrock login, queue transfer, player-latency check, or cold-world restore test was performed. The local status probe must not be used as evidence for those checks.
 
 ## Latest Oracle and Luna check — 2026-12-10 17:39–17:50 IST
 
