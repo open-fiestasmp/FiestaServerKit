@@ -2,6 +2,8 @@
 
 Between 15:20 and 15:39 IST on 2026-12-10, all listed JARs matched the live files by filename and SHA-256: 30 Oracle game-server JARs, 7 Oracle proxy JARs, 7 Oracle queue JARs, 13 PlaceholderAPI expansions, 7 Luna proxy JARs, and 7 Luna queue JARs. This checks files on disk, not whether every plugin loaded successfully. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
 
+Rechecked from 20:00:20 to 20:00:32 IST on 2026-12-10: all 71 listed plugin and expansion JARs across Oracle and Luna matched by filename and SHA-256. The Luna Velocity and queue services were active at check time. These hash matches verify the files on disk, not plugin health or successful loading.
+
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
