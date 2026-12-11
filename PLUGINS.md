@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-At 19:43 IST on 2026-12-11, all 32 root-level Oracle game-server plugin JARs matched the inventory below by filename and SHA-256. The Paper startup log at 19:33 IST also records the updated plugins loading. Hashes verify files on disk; they do not prove every plugin feature works in-game. Oracle proxy/queue and Luna proxy/queue JARs were not rechecked in this pass.
+At 22:51 IST on 2026-12-11, all 32 root-level Oracle game-server plugin JARs matched this inventory by filename and SHA-256. The Paper startup log at 21:43 IST records LandClaimPlugin 4.0.0, FiestaFlightGuard 1.1.0, LuckPerms 5.5.95, TAB 6.2.1, VaultUnlocked 2.21.0, ViaRewind 4.2.0, and WorldEdit 7.4.6 loading. Hashes verify files on disk; they do not prove every plugin feature works in-game. Oracle proxy/queue and Luna proxy/queue JARs were not rechecked in this pass.
 
 Between 15:20 and 15:39 IST on 2026-12-10, all listed JARs matched the live files by filename and SHA-256: 30 Oracle game-server JARs, 7 Oracle proxy JARs, 7 Oracle queue JARs, 13 PlaceholderAPI expansions, 7 Luna proxy JARs, and 7 Luna queue JARs. This checks files on disk, not whether every plugin loaded successfully. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
 
@@ -58,16 +58,16 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `FiestaSpawnGuard.jar` | FiestaSpawnGuard | `1.0.7` | `9974f07e366ceba76623658f6cd281d45dad65cdcc0e6ed38b5c65c548154021` |
 | `GrimAC.jar` | GrimAC | `2.3.74` | `3ac71c0b6ef8ab586c1dd3ab4c0b3254394ef39d048e4985efb2898b9fef628c` |
 | `LandClaimPlugin-4.0.0.jar` | LandClaimPlugin | `4.0.0` | `1c08a178d8d1170615fe1f3de6a2add6a000af66435b3392cdedcb679eec6969` |
-| `LuckPerms-Bukkit-5.5.71.jar` | LuckPerms | `5.5.71` | `49cecb66fa1fd22a133039a490e9c1e5095a238e7cd66eb9d2a16fe6c897550d` |
+| `LuckPerms-Bukkit-5.5.95.jar` | LuckPerms | `5.5.95` | `f559bad1effa0eaa00f44191d13512dcce962f271186043ed7ee1c10f39f36cf` |
 | `PlaceholderAPI.jar` | PlaceholderAPI | `2.12.3` | `fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.7` | `d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3` |
 | `SpearAttributeSwapFixer-2.3.1.jar` | SpearAttributeSwapFixer | `2.3.1` | `7719a725c1ae3142ffeec224f7f5b61b9d5c251af0fda972ea44d0d9c2e68765` |
-| `TAB.jar` | TAB | `6.1.2` | `7ee17e6211abc025fafff0cf93ee97d1a21022cfd80aed696be32fab9f43c8bc` |
-| `VaultUnlocked-2.20.2.jar` | Vault | `2.20.2` | `bd9e7a31f1b2d31a591497174887eea7ae7e632c6b179da13e4f0ad732de2df7` |
+| `TAB v6.2.1.jar` | TAB | `6.2.1` | `0b6a21af6fd3b113c05821daaed00ff92234a84ca94b29b3aec0ef1bd313b8a9` |
+| `VaultUnlocked-2.21.0.jar` | Vault | `2.21.0` | `4e9fcae67e4fc8253d8025fe82a31ae847b27fff680dcbb29c5af1f7ec9410d3` |
 | `ViaBackwards-5.12.3.jar` | ViaBackwards | `5.12.3` | `181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83` |
-| `ViaRewind.jar` | ViaRewind | `4.1.4-SNAPSHOT` | `d8d5e721aa2875878bf0a7a8f26d95055c896191246a9e85af977130add30a7c` |
+| `ViaRewind-4.2.0.jar` | ViaRewind | `4.2.0` | `f5113ea939353fec6170e6d1b7d2326fab76fa8d0cee594f689796995fc96720` |
 | `ViaVersion-5.12.3.jar` | ViaVersion | `5.12.3` | `f7ee2e4f5bc9fd3fa93f4f5ae7e8a2292eb8adf8a0fbdbffbf880833bb4d7259` |
-| `WorldEdit.jar` | WorldEdit | `7.4.5+7590-b8dc4c1` | `e5696a6d064b9969437a8888be91b0941148a28e0c3736de1554a00254a5d142` |
+| `WorldEdit.jar` | WorldEdit | `7.4.6+7648-00664b0` | `e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
 | `floodgate-spigot.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e` |
 | `minimotd-paper-2.2.5.jar` | MiniMOTD | `2.2.5` | `a1f5bff3abf4c9c90bd4417ce26612e621c83a1564f3fc7aa39848996cbea6c6` |
