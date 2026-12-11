@@ -1,8 +1,8 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest runtime/status check is from 2026-12-12, 02:05–02:13 IST. The 32 Oracle game-server JARs were checked at 02:13 IST; proxy/queue and Luna plugin inventories were not rechecked. No enforceable Fiesta-specific Luna storage quota has been verified.
+Time-stamped operating notes; older observations are historical. The latest runtime/status and storage checks are from 2026-12-12, 02:05–02:21 IST. The 32 Oracle game-server JARs were checked at 02:13 IST; proxy/queue and Luna plugin inventories were not rechecked. No enforceable Fiesta-specific Luna storage quota has been verified.
 
-## Latest live operational check — 2026-12-12 02:05–02:13 IST
+## Latest live operational check — 2026-12-12 02:05–02:21 IST
 
 - At 02:13, the game, proxy, queue, and global-queue services were active with zero systemd restarts. Paper started at 21:43 IST on Dec 11; proxy and queue started on Dec 10. A localhost status handshake at 02:12 returned 1/20 on the proxy and main server and 0/100 on the queue. These are status counts, not real-client connection checks.
 - A read-only `server.properties` check at 01:56 showed a 20-player limit, `online-mode=false`, and 32-block view and simulation distances. AuthMe is installed; real-client authentication was not tested.
@@ -11,7 +11,7 @@ Time-stamped operating notes; older observations are historical. The latest runt
 - The Chunky guard timer is active and its state remains `target`; `/chunky progress` reported no running tasks at 02:12:08. The WorldTier service is not installed. Production world eviction and offload remain disabled.
 - At 02:12, all four public world repositories still had `snapshot-2026-12-04-11` as their latest release. No CRC check was run; HTTP availability does not verify ZIP integrity. The archives may not contain later saved world changes.
 - WorldTier PR #4 remains open and draft at `e86f0f5`; all six checks pass. FiestaChunky PR #9 remains open with its build passing; its source base is `compat/1.5.14`, while the live server has Chunky 1.5.16, and the candidate is not installed. WorldTierPaper PR #1 remains open with its marker and Paper integration checks passing. None is merged or deployed.
-- The last Luna shared-storage measurement is historical (Dec 11, 16:17 IST): about 23.3 GiB free, with no enforceable Fiesta-specific quota verified. Luna storage and host-to-host route latency were not rechecked in this pass. Real-client latency, gameplay, queue transfer, reconnect, and supported Bedrock checks remain open.
+- At 02:21, a strict host-key-pinned, read-only Luna check found 24 GiB free on its shared 450 GiB filesystem (95% used). The quota tool is absent and a privileged Btrfs qgroup query was unavailable, so no hard Fiesta-specific cap is verified. No Fiesta files were staged or transferred. This did not measure the gameplay route or player latency. Real-client latency, gameplay, queue transfer, reconnect, and supported Bedrock checks remain open.
 
 ## Latest live and route check — 2026-12-11 22:30–22:53 IST
 
