@@ -1,0 +1,15 @@
+menu_title: '&8Shop | Projectiles'
+size: 27
+items:
+  wind_charge:
+    material: WIND_CHARGE
+    slot: 13
+    display_name: '&fWind Charge'
+    lore:
+      - '&7Add your own purchase command.'
+  back:
+    material: ARROW
+    slot: 18
+    display_name: '&eBack'
+    left_click_commands:
+      - '[openguimenu] shop'

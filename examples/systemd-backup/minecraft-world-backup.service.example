@@ -1,0 +1,29 @@
+[Unit]
+Description=Weekly Minecraft world backup
+Wants=network-online.target
+After=network-online.target minecraft.service
+
+[Service]
+Type=oneshot
+User=minecraft-backup
+Group=minecraft-world-read
+WorkingDirectory=/opt/minecraft/backup
+Environment=HOME=/var/lib/minecraft-backup
+StateDirectory=minecraft-backup
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/minecraft/backup/backup-worlds.py
+TimeoutStartSec=3h
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictRealtime=yes
+LockPersonality=yes
