@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+At 02:13 IST on 2026-12-12, all 32 root-level Oracle game-server plugin JARs matched the table by filename, metadata name/version, and SHA-256. This verifies files on disk, not successful loading or feature behavior. Proxy, queue, and Luna plugin files were not rechecked in this pass.
+
 At 22:51 IST on 2026-12-11, all 32 root-level Oracle game-server plugin JARs matched this inventory by filename and SHA-256. The Paper startup log at 21:43 IST records LandClaimPlugin 4.0.0, FiestaFlightGuard 1.1.0, LuckPerms 5.5.95, TAB 6.2.1, VaultUnlocked 2.21.0, ViaRewind 4.2.0, and WorldEdit 7.4.6 loading. Hashes verify files on disk; they do not prove every plugin feature works in-game. Oracle proxy/queue and Luna proxy/queue JARs were not rechecked in this pass.
 
 Between 15:20 and 15:39 IST on 2026-12-10, all listed JARs matched the live files by filename and SHA-256: 30 Oracle game-server JARs, 7 Oracle proxy JARs, 7 Oracle queue JARs, 13 PlaceholderAPI expansions, 7 Luna proxy JARs, and 7 Luna queue JARs. This checks files on disk, not whether every plugin loaded successfully. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
