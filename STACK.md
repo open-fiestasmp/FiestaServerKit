@@ -1,6 +1,16 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. Latest local Oracle service and plugin refresh was 2026-12-11, 00:04–00:10 IST; Luna's shared-storage check was 2026-12-10, 23:59 IST. The detailed route survey below is older.
+Time-stamped operating notes; older observations are historical. The latest Oracle service check below is from 2026-12-11, 16:16 IST. Plugin file hashes were last checked between 06:01 and 08:53 IST that day. Luna's shared-storage and quota check was at 16:17 IST; no enforceable Fiesta-specific quota was verified. The detailed route survey below is older.
+
+## Latest read-only refresh — 2026-12-11 15:59–16:24 IST
+
+- At 16:16 IST, the game, proxy, queue, and global-queue services were active with zero recorded systemd restarts. A Java status probe at 16:02 returned 0/20 from Oracle; this is a host-origin status result, not a current player count, real-client login, or latency measurement.
+- Oracle storage remained below the backup job's 15 GiB free-space reserve at 16:16. The weekly backup timer is active for Dec 13; the last recorded run safely stopped at preflight on Dec 6. No backup or large generation job was started during this refresh.
+- Luna's shared filesystem was checked at 16:17 IST. The `quota` utility is absent, so a Fiesta-specific storage limit and safe reserved capacity could not be verified. No files were staged or transferred, and world offload remains disabled.
+- At 15:59 IST, the Chunky guard timer was active, its admission hold remained present, and the WorldTier scheduler/access-tracking settings were unset. Production world eviction and offload remain disabled; Chunky task progress was not verified in this check.
+- FiestaChunky PR #8 and WorldTier CLI PRs #2 and #3 merged into their source branches at about 16:22 IST. Their passing CI and local fixture results cover source code only: no plugin JAR was installed, no service was restarted, and production eviction remains disabled. WorldTier Paper PR #1 is still open and undeployed.
+- A current GitHub release-list request failed with HTTP 502. The latest retained successful archive listing check is from Dec 8 and reported `snapshot-2026-12-04-11` in all four repositories; current release state is unverified. No full ZIP CRC check or restore validation was run.
+- Real-client Java or Bedrock login, queue admission/reconnect, player latency, and cold-world restore were not tested. RCON remains disabled, so there is no fresh TPS/MSPT sample.
 
 ## Latest read-only recheck — 2026-12-11 00:04–00:10 IST
 
