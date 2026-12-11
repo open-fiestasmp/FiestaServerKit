@@ -6,16 +6,18 @@ Rechecked from 20:00:20 to 20:00:32 IST on 2026-12-10: all 71 listed plugin and 
 
 At 00:10 IST on 2026-12-11, all 31 root-level Oracle game-server JARs and 13 PlaceholderAPI expansion JARs matched the tables below by filename and SHA-256. This local recheck does not cover the Oracle or Luna proxy and queue files; their latest inventory check remains 20:00 IST on 2026-12-10. Hash matches verify files on disk, not plugin health or successful loading.
 
+At 06:01 IST on 2026-12-11, all 31 root-level Oracle game-server JARs and all 13 PlaceholderAPI expansions matched these tables by filename and SHA-256. The Oracle and Luna proxy and queue files were not rechecked in this pass; their latest inventory check remains 20:00 IST on 2026-12-10.
+
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
 
-These 13 expansion JARs are listed separately from the 58 root-level plugin JARs below. Their JAR metadata does not declare a version, so the table records the installed filename and SHA-256. The repository does not include expansion JARs or their configuration.
+These 13 expansion JARs are listed separately from the server, proxy, and queue plugin JARs below. Their JAR metadata does not declare a version, so the table records the installed filename and SHA-256. The repository does not include expansion JARs or their configuration.
 
 | Jar | Expansion | Version | SHA-256 |
 | --- | --- | --- | --- |
 | `Expansion-chunkexplore.jar` | ChunkExplore | not declared | `c0bc57aaba0c8ce3b8cd373a5d2bddb1191145c5737bef717abc5d5b260c4510` |
-| `Expansion-currency.jar` | Currency | not declared | `99985fd037741af2d65e260b59a232498696e61f4a03c6d55243998ba63351fe` |
+| `Expansion-currency.jar` | Currency | not declared | `18b56a5fbfb6ceba7c45a3a4346373ac2917e82e6135c60aceeb9d639f8dc8bc` |
 | `Expansion-fiestaemerald.jar` | FiestaEmerald | not declared | `5441186de8a01681f670a0e47f6cdcfeb2f7d14e85b875556fb57f7d0b9db8a5` |
 | `Expansion-fiestaphysical.jar` | FiestaPhysical | not declared | `585d750be2f24ca73a0b0bca682fc835c039e39ae28d86341cd468b886090242` |
 | `Expansion-fiestasell.jar` | FiestaSell | not declared | `101294616e9ee226c4b78567904b1dac8b03adf3744d6db6729ee5b0c420c795` |
