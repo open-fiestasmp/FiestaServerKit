@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+At 22:51 IST on 2026-12-11, all 32 root-level Oracle game-server plugin JARs matched this inventory by filename and SHA-256. The Paper startup log at 21:43 IST records LandClaimPlugin 4.0.0, FiestaFlightGuard 1.1.0, LuckPerms 5.5.95, TAB 6.2.1, VaultUnlocked 2.21.0, ViaRewind 4.2.0, and WorldEdit 7.4.6 loading. Hashes verify files on disk; they do not prove every plugin feature works in-game. Oracle proxy/queue and Luna proxy/queue JARs were not rechecked in this pass.
+
 Between 15:20 and 15:39 IST on 2026-12-10, all listed JARs matched the live files by filename and SHA-256: 30 Oracle game-server JARs, 7 Oracle proxy JARs, 7 Oracle queue JARs, 13 PlaceholderAPI expansions, 7 Luna proxy JARs, and 7 Luna queue JARs. This checks files on disk, not whether every plugin loaded successfully. Versions come from JAR metadata. Some entries are custom Fiesta builds; source differences are noted below.
 
 Rechecked from 20:00:20 to 20:00:32 IST on 2026-12-10: all 71 listed plugin and expansion JARs across Oracle and Luna matched by filename and SHA-256. The Luna Velocity and queue services were active at check time. These hash matches verify the files on disk, not plugin health or successful loading.
@@ -12,7 +14,7 @@ At 06:12 IST on 2026-12-11, all seven Oracle proxy JARs and all seven Oracle que
 
 At 08:53 IST on 2026-12-11, all seven Luna proxy and seven Luna queue plugin JARs matched the live files by filename and SHA-256 over a strict host-key-pinned, read-only connection. The Luna queue inventory includes SkinsRestorer 15.12.7. This verifies files on disk, not plugin health.
 
-Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
+Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaPlantTop](https://github.com/open-fiestasmp/FiestaPlantTop), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
 
@@ -42,33 +44,34 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `AuthMe-6.0.1-Paper.jar` | AuthMe | `6.0.1-b2770` | `7704335e9e73a634d9d926344f77897f4c74f78f82453a59f5aa0f8d2722450a` |
 | `BlueMap-5.29-spigot.jar` | BlueMap | `5.29` | `8b1fa1d5b86b5db212be1812af904afee90939b57594c849f487b132d5200d29` |
 | `ChatFilter.jar` | ChatFilter | `1.0.0` | `45d2e9f6e93c754a0f5e5c7badf22562276bbac53623f81cb969732f32b8cb4e` |
-| `Chunky-Bukkit-1.5.14.jar` | Chunky | `1.5.14` | `1e90851936bacfc26fee307864db969ed5a2ab24e26c4a74a1be8b792fdfbfb9` |
-| `CoreProtect-24.0.jar` | CoreProtect | `24.0` | `66cd362089bb8430e5a018ee77e9b433bf0dc9e65590d5f1a043a78d60415696` |
+| `Chunky-Bukkit-1.5.16.jar` | Chunky | `1.5.16` | `49ef49a5ffcb977fd3a7986c82c5093d1c5d477876ed53f0b64711981c64ef45` |
+| `CoreProtect-25.0.jar` | CoreProtect | `25.0` | `830ae2ed497dd9859444bc7ac675b1c23f064bfdb5edeae19a5d319279c06fed` |
 | `DecentHolograms-2.10.2.jar` | DecentHolograms | `2.10.2` | `99bc2b7b0af7846cc45d5800ea0acfae6846d479e048b8e5995c5afa53df27be` |
 | `DeluxeMenus.jar` | DeluxeMenus | `1.14.1-Release` | `ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20` |
 | `EssentialsX-2.22.0.jar` | Essentials | `2.22.0` | `bda4685105977fca2e209820a9f0ad24275bd103390a03236f38e59bfdac58e6` |
 | `EssentialsXChat-2.22.0.jar` | EssentialsChat | `2.22.0` | `e5b0211f98af1eaba712d9294997639a39209db1fc842394a0923820073ec65a` |
 | `EssentialsXSpawn-2.22.0.jar` | EssentialsSpawn | `2.22.0` | `dd5377c4c921b9b67814209f4f6646ffbb959729003e721ec5e63c47c7c010b8` |
 | `FiestaChatArchive.jar` | FiestaChatArchive | `1.2.0` | `57e6e2c0749bfdf0894fcc9f6ae3dcd1af7882764372199bab214af511b34e36` |
-| `FiestaFlightGuard.jar` | FiestaFlightGuard | `1.0.0` | `786b0182ba031f4dc4742eb859aa7d976c8af9eeeea25ecfb4556e3d68080c53` |
+| `FiestaFlightGuard.jar` | FiestaFlightGuard | `1.1.0` | `6a848f39dc18e3ceb34a6749514ec9d8ebf2ed093b96f07c1cc3e5337706c4f5` |
 | `FiestaPhysicalMarket.jar` | FiestaPhysicalMarket | `0.2.0` | `9ccc67062f424b04109b6b357337a6a27d01cb06c928066dfc7fb20eb7a17f8e` |
+| `FiestaPlantTop.jar` | FiestaPlantTop | `1.1.0` | `c0e571a341b9ad31442c69f86c55c506d1e762911ced445e1ca124d88274b533` |
 | `FiestaSpawnGuard.jar` | FiestaSpawnGuard | `1.0.7` | `9974f07e366ceba76623658f6cd281d45dad65cdcc0e6ed38b5c65c548154021` |
 | `GrimAC.jar` | GrimAC | `2.3.74` | `3ac71c0b6ef8ab586c1dd3ab4c0b3254394ef39d048e4985efb2898b9fef628c` |
-| `LandClaimPlugin-3.4.0.jar` | LandClaimPlugin | `3.4.0` | `5d9c64fcd1225a0820c4b634b6a52e682e38599d90f19fbb7ee6b4f4c65ce53e` |
-| `LuckPerms-Bukkit-5.5.71.jar` | LuckPerms | `5.5.71` | `49cecb66fa1fd22a133039a490e9c1e5095a238e7cd66eb9d2a16fe6c897550d` |
+| `LandClaimPlugin-4.0.0.jar` | LandClaimPlugin | `4.0.0` | `1c08a178d8d1170615fe1f3de6a2add6a000af66435b3392cdedcb679eec6969` |
+| `LuckPerms-Bukkit-5.5.95.jar` | LuckPerms | `5.5.95` | `f559bad1effa0eaa00f44191d13512dcce962f271186043ed7ee1c10f39f36cf` |
 | `PlaceholderAPI.jar` | PlaceholderAPI | `2.12.3` | `fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.7` | `d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3` |
 | `SpearAttributeSwapFixer-2.3.1.jar` | SpearAttributeSwapFixer | `2.3.1` | `7719a725c1ae3142ffeec224f7f5b61b9d5c251af0fda972ea44d0d9c2e68765` |
-| `TAB.jar` | TAB | `6.1.2` | `7ee17e6211abc025fafff0cf93ee97d1a21022cfd80aed696be32fab9f43c8bc` |
-| `VaultUnlocked-2.20.2.jar` | Vault | `2.20.2` | `bd9e7a31f1b2d31a591497174887eea7ae7e632c6b179da13e4f0ad732de2df7` |
+| `TAB v6.2.1.jar` | TAB | `6.2.1` | `0b6a21af6fd3b113c05821daaed00ff92234a84ca94b29b3aec0ef1bd313b8a9` |
+| `VaultUnlocked-2.21.0.jar` | Vault | `2.21.0` | `4e9fcae67e4fc8253d8025fe82a31ae847b27fff680dcbb29c5af1f7ec9410d3` |
 | `ViaBackwards-5.12.3.jar` | ViaBackwards | `5.12.3` | `181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83` |
-| `ViaRewind.jar` | ViaRewind | `4.1.4-SNAPSHOT` | `d8d5e721aa2875878bf0a7a8f26d95055c896191246a9e85af977130add30a7c` |
+| `ViaRewind-4.2.0.jar` | ViaRewind | `4.2.0` | `f5113ea939353fec6170e6d1b7d2326fab76fa8d0cee594f689796995fc96720` |
 | `ViaVersion-5.12.3.jar` | ViaVersion | `5.12.3` | `f7ee2e4f5bc9fd3fa93f4f5ae7e8a2292eb8adf8a0fbdbffbf880833bb4d7259` |
-| `WorldEdit.jar` | WorldEdit | `7.4.5+7590-b8dc4c1` | `e5696a6d064b9969437a8888be91b0941148a28e0c3736de1554a00254a5d142` |
+| `WorldEdit.jar` | WorldEdit | `7.4.6+7648-00664b0` | `e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
 | `floodgate-spigot.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e` |
 | `minimotd-paper-2.2.5.jar` | MiniMOTD | `2.2.5` | `a1f5bff3abf4c9c90bd4417ce26612e621c83a1564f3fc7aa39848996cbea6c6` |
-| `packetevents-spigot.jar` | packetevents | `2.14.0` | `060087c58ec268eae7dd0eb1f17ac3bea1eaadda1693414141ff64e506091bd7` |
+| `packetevents-spigot.jar` | packetevents | `2.15.0` | `dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295` |
 
 SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source is [Natzxdev/SpearAttributeSwapFixer](https://github.com/Natzxdev/SpearAttributeSwapFixer), licensed LGPL-3.0-only.
 

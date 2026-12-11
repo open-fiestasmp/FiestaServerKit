@@ -1,8 +1,22 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Oracle service check below is from 2026-12-11, 16:16 IST. Plugin file hashes were last checked between 06:01 and 08:53 IST that day. Luna's shared-storage and quota check was at 16:17 IST; no enforceable Fiesta-specific quota was verified. The detailed route survey below is older.
+Time-stamped operating notes; older observations are historical. The latest Oracle runtime/status check below is from 2026-12-11, 22:46 IST; the 32-game-JAR inventory was rechecked at 22:51 IST and archive releases at 22:53 IST. Oracle proxy/queue and Luna plugin inventories were not rechecked. No enforceable Fiesta-specific Luna storage quota has been verified.
 
-## Latest read-only refresh — 2026-12-11 15:59–16:24 IST
+## Latest live and route check — 2026-12-11 22:30–22:53 IST
+
+- At 22:46, the game, proxy, queue, and global-queue services were active with `NRestarts=0`. Paper started at 21:43 IST for the plugin update; proxy and queue started on Dec 10. The cap remains 20, view and simulation distance remain 32, `online-mode=false`, `allow-flight=false`, and RCON is disabled. AuthMe is installed; real-client authentication was not tested.
+- At 22:46, an Oracle-local status handshake returned 3/20 on the proxy and main server, and 0/100 on the local queue. The round trips were 4.1 ms, 1.7 ms, and 1.7 ms. These are local status timings, not player latency or gameplay tests.
+- At 22:37:51 IST, Oracle's proxy and main server each reported 2/20, and the local queue reported 0/100. Five status probes to the public Java endpoint at 22:31:55–22:31:58 returned 2/20 with a median 1.8 ms round trip (1.5–4.8 ms). Five Oracle-to-Luna Java probes returned 0/20 with a median 483.4 ms round trip (464.9–488.4 ms). These are host-origin status timings, not player latency or gameplay tests.
+- Five Bedrock status probes at 22:34:45 returned 2/20 with a median 0.8 ms round trip (0.6–1.4 ms) from Oracle. The public hostname resolves to Oracle; `us.fiesta.debarkak.xyz` did not resolve at 22:20. Real-client Java/Bedrock login, queue transfer, reconnect, and latency tests remain open.
+- A Spark sample at 22:35:10–22:35:12 reported 20 TPS across 5-second, 10-second, 1-minute, 5-minute, and 15-minute windows. Tick durations (min/median/95th/max ms) were 19.6/21.7/24.8/32.8 over 10 seconds and 19.1/21.7/25.0/86.1 over one minute. CPU usage was 15/16/17% system-wide and 13/14/15% for Paper over 10 seconds, 1 minute, and 15 minutes. This is a short host sample, not a player-load benchmark.
+- Paper's current `latest.log` had no packet-ID-24, decoder, reset, or timeout matches since startup. The proxy journal had no timeout, reset, or decoder matches in the previous hour. This quiet sample does not prove the earlier client issue is resolved.
+- At 22:46, Oracle had about 1.4 GiB available (100% used), below the backup service's 15 GiB reserve. The weekly timer is active for Dec 13; the Dec 6 run stopped safely at preflight. Do not bypass the reserve or start a large backup, CRC scan, generation job, or staging transfer.
+- At 22:53, all four public world repositories still list `snapshot-2026-12-04-11` as the latest release. The older `world-b4-2026-12-03` repository is public but has no release. No newer full CRC results were found; retained evidence remains 2 of 8 checks passed. Do not treat download availability as ZIP integrity.
+- A pinned read-only check at 22:37 found Luna's shared filesystem about 95% used with limited free space. The `quota` and `repquota` tools are unavailable, so a Fiesta-specific hard cap and protected reserve are not verified. No Fiesta data was staged or offloaded.
+- At 22:48, the Chunky guard timer was active and its state file remained `target`. The latest direct `chunky progress` response, at 22:35, reported no running task. The WorldTier service is inactive and no WorldTier plugin JAR is installed; production eviction and offload remain disabled.
+- FiestaWorldTierPaper PR #1 remains open with its marker-fixture and Paper-integration checks passing; it is not merged or deployed. FiestaChunky PR #9 remains open with its build passing and a duplicate workflow skipped; it is not installed. Source/CI checks do not verify runtime behavior or player experience.
+
+## Prior read-only refresh — 2026-12-11 15:59–16:24 IST
 
 - At 16:16 IST, the game, proxy, queue, and global-queue services were active with zero recorded systemd restarts. A Java status probe at 16:02 returned 0/20 from Oracle; this is a host-origin status result, not a current player count, real-client login, or latency measurement.
 - Oracle storage remained below the backup job's 15 GiB free-space reserve at 16:16. The weekly backup timer is active for Dec 13; the last recorded run safely stopped at preflight on Dec 6. No backup or large generation job was started during this refresh.
