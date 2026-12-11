@@ -1,6 +1,18 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Oracle service check below is from 2026-12-11, 16:16 IST. Plugin file hashes were last checked between 06:01 and 08:53 IST that day. Luna's shared-storage and quota check was at 16:17 IST; no enforceable Fiesta-specific quota was verified. The detailed route survey below is older.
+Time-stamped operating notes; older observations are historical. The latest Oracle service and route check below is from 2026-12-11, 19:44 IST. The latest Oracle game plugin inventory check is from 19:43 IST; proxy and queue inventories were not rechecked. No enforceable Fiesta-specific Luna storage quota has been verified. The detailed route survey below is older.
+
+## Latest live and route check — 2026-12-11 19:32–19:44 IST
+
+- At 19:44 IST, the game, proxy, queue, and global-queue services were active with `NRestarts=0`. Paper's current activation time is 19:32 IST, reflecting the manual restart for plugin updates; proxy and queue started on Dec 10. The player limit remains 20, view and simulation distance remain 32, offline account support remains configured with AuthMe, and RCON is disabled.
+- The public Java status endpoint returned 0/20 at 19:44 IST with a 6.4 ms round trip from this host. Three Java status probes to Contabo USA Server by Luna also returned 0/20; their median host-to-host round trip was 456.8 ms. These status probes do not verify real-client login, queue transfer, gameplay, or player latency.
+- The latest Paper startup log records Chunky 1.5.16, CoreProtect 25.0, FiestaFlightGuard 1.1.0, FiestaPlantTop 1.1.0, LandClaimPlugin 4.0.0, and PacketEvents 2.15.0 loading. The Oracle game-server JAR inventory and hashes are in [PLUGINS.md](PLUGINS.md). No real-client command or claim test was performed.
+- In the latest 434 lines of `latest.log` at 19:44, there were no matches for packet ID 24 or connection exceptions. This is a short post-startup sample, not proof the earlier client error is resolved.
+- Oracle root had about 1.6 GiB available at 19:44, below the backup service's configured 15 GiB reserve. The weekly timer is active for Dec 13; the Dec 6 run failed safely at preflight because it could not preserve the reserve. Do not bypass the check or start a large backup, CRC scan, generation job, or staging transfer while space remains low.
+- The Chunky guard timer is active in `target` state and its admission marker is present. The WorldTier service is inactive and no WorldTier plugin JAR is installed; production eviction and offload remain disabled. Current Chunky task progress was not verified because RCON is disabled.
+- At 19:44 IST, all four public world repositories reported `snapshot-2026-12-04-11` as their latest release. No CRC checks were run. The retained evidence remains 2 of 8 full CRC checks passed; HTTP availability does not establish ZIP integrity.
+- Luna's shared-storage quota remains unverified: its user quota command is unavailable, and the privileged Btrfs quota check needs an interactive sudo session. No world data was staged or offloaded there.
+- FiestaWorldTierPaper PR #1 remains open with marker-fixture and Paper-integration checks passing; it is not merged or deployed. FiestaChunky PR #3, #4, #5, and #7 remain open with build checks passing; these are source/CI results, not runtime deployment or player testing.
 
 ## Latest read-only refresh — 2026-12-11 15:59–16:24 IST
 
