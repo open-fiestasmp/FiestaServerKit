@@ -10,6 +10,8 @@ At 06:01 IST on 2026-12-11, all 31 root-level Oracle game-server JARs and all 13
 
 At 06:12 IST on 2026-12-11, all seven Oracle proxy JARs and all seven Oracle queue JARs also matched their table entries by filename and SHA-256. Luna proxy and queue hashes remain last checked at 20:00 IST on 2026-12-10.
 
+At 08:53 IST on 2026-12-11, all seven Luna proxy and seven Luna queue plugin JARs matched the live files by filename and SHA-256 over a strict host-key-pinned, read-only connection. The Luna queue inventory includes SkinsRestorer 15.12.7. This verifies files on disk, not plugin health.
+
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
@@ -112,7 +114,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | --- | --- | --- | --- |
 | `FiestaChatArchive.jar` | FiestaChatArchive | `1.2.0` | `57e6e2c0749bfdf0894fcc9f6ae3dcd1af7882764372199bab214af511b34e36` |
 | `FiestaQueueHold.jar` | FiestaQueueHold | `1.1.1` | `e3f9c07eb8424d43aec195fe38fa3d053b37c000be147a60d1e5a0bc9f99cee6` |
-| `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
+| `SkinsRestorer.jar` | SkinsRestorer | `15.12.7` | `d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3` |
 | `ViaBackwards-5.12.3.jar` | ViaBackwards | `5.12.3` | `181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83` |
 | `ViaRewind.jar` | ViaRewind | `4.1.4-SNAPSHOT` | `d8d5e721aa2875878bf0a7a8f26d95055c896191246a9e85af977130add30a7c` |
 | `ViaVersion-5.12.3.jar` | ViaVersion | `5.12.3` | `f7ee2e4f5bc9fd3fa93f4f5ae7e8a2292eb8adf8a0fbdbffbf880833bb4d7259` |
