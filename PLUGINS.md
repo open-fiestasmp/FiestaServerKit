@@ -8,6 +8,8 @@ At 00:10 IST on 2026-12-11, all 31 root-level Oracle game-server JARs and 13 Pla
 
 At 06:01 IST on 2026-12-11, all 31 root-level Oracle game-server JARs and all 13 PlaceholderAPI expansions matched these tables by filename and SHA-256. The Oracle and Luna proxy and queue files were not rechecked in this pass; their latest inventory check remains 20:00 IST on 2026-12-10.
 
+At 06:12 IST on 2026-12-11, all seven Oracle proxy JARs and all seven Oracle queue JARs also matched their table entries by filename and SHA-256. Luna proxy and queue hashes remain last checked at 20:00 IST on 2026-12-10.
+
 Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
