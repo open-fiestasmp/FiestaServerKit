@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-Current Oracle game-server cross-check at 06:47 IST on 2026-12-13: all 31 installed root-level JAR names and SHA-256 hashes match the table below. The older 32-JAR table included CoreProtect-25.0.jar, which is no longer in the plugin directory. All 13 PlaceholderAPI expansion hashes also match. Proxy and queue directories were not accessible to this check, and their inventory entries retain earlier check dates. Hashes verify files on disk, not plugin load state or feature behavior.
+Current Oracle inventory cross-check at 21:19 IST on 2026-12-13: all 31 Oracle game-server JARs, 13 PlaceholderAPI expansions, 7 Oracle proxy JARs, and 7 Oracle queue JARs match the live files by filename and SHA-256. The older 32-JAR table included CoreProtect-25.0.jar, which is no longer installed. Luna proxy and queue rows retain their earlier check dates. Hashes verify files on disk, not plugin load state or feature behavior.
 
 At 02:13 IST on 2026-12-12, all 32 root-level Oracle game-server plugin JARs matched the table by filename, metadata name/version, and SHA-256. This verifies files on disk, not successful loading or feature behavior. Proxy, queue, and Luna plugin files were not rechecked in this pass.
 
@@ -49,7 +49,7 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `AuthMe-6.0.1-Paper.jar` | AuthMe | `6.0.1-b2770` | `7704335e9e73a634d9d926344f77897f4c74f78f82453a59f5aa0f8d2722450a` |
 | `bluemap-5.31-spigot.jar` | BlueMap | `5.31` | `8a1b6b9a75a626d351f7b867b41575b8182c2d16e6676c91537c58c616bf4536` |
 | `ChatFilter.jar` | ChatFilter | `1.0.0` | `45d2e9f6e93c754a0f5e5c7badf22562276bbac53623f81cb969732f32b8cb4e` |
-| `Chunky-Bukkit-1.5.16.jar` | Chunky | `1.5.16` | `49ef49a5ffcb977fd3a7986c82c5093d1c5d477876ed53f0b64711981c64ef45` |
+| `Chunky-Bukkit-1.5.16.jar` | Chunky | `1.5.16` | `f6bd06d94f9ef9eae72b627bd7f3bc4191c3ee4f4857515f8bc79ca82dd009f1` |
 | `DecentHolograms-2.10.2.jar` | DecentHolograms | `2.10.2` | `99bc2b7b0af7846cc45d5800ea0acfae6846d479e048b8e5995c5afa53df27be` |
 | `DeluxeMenus.jar` | DeluxeMenus | `1.14.1-Release` | `ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20` |
 | `EssentialsX-2.22.0.jar` | Essentials | `2.22.0` | `bda4685105977fca2e209820a9f0ad24275bd103390a03236f38e59bfdac58e6` |
@@ -85,7 +85,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
 | `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.1-b1284 (git-master-da836ca)` | `df0e646deb0b62d3092d0f9467ea192ffcdde342401d02c9c2e45ea351ef68dd` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
-| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `c708783894b0f40175146e3f342af71c1807923cda3751c8a457c6aa44ff7341` |
+| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `77e0d6611d9409d26c76e708518b64bd3e27ffe012c9d709ccb647239bbc61ee` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
 | `minimotd-velocity.jar` | MiniMOTD | `2.2.5` | `b5d01ae7596b951f842d105d8a70552bf75761ced2bd413739d627c59b058ed5` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
@@ -96,7 +96,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | --- | --- | --- | --- |
 | `FiestaChatArchive.jar` | FiestaChatArchive | `1.2.0` | `57e6e2c0749bfdf0894fcc9f6ae3dcd1af7882764372199bab214af511b34e36` |
 | `FiestaQueueHold.jar` | FiestaQueueHold | `1.1.1` | `e3f9c07eb8424d43aec195fe38fa3d053b37c000be147a60d1e5a0bc9f99cee6` |
-| `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
+| `SkinsRestorer.jar` | SkinsRestorer | `15.12.7` | `d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3` |
 | `ViaBackwards-5.12.3.jar` | ViaBackwards | `5.12.3` | `181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83` |
 | `ViaRewind.jar` | ViaRewind | `4.1.4-SNAPSHOT` | `d8d5e721aa2875878bf0a7a8f26d95055c896191246a9e85af977130add30a7c` |
 | `ViaVersion-5.12.3.jar` | ViaVersion | `5.12.3` | `f7ee2e4f5bc9fd3fa93f4f5ae7e8a2292eb8adf8a0fbdbffbf880833bb4d7259` |
