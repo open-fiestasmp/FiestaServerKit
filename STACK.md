@@ -1,6 +1,16 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest runtime, storage and host-route checks are from 2026-12-12, 02:05–02:24 IST. The 32 Oracle game-server JARs were checked at 02:13 IST; proxy/queue and Luna plugin inventories were not rechecked. No enforceable Fiesta-specific Luna storage quota has been verified.
+Time-stamped operating notes; older observations are historical. The latest Oracle runtime, backup, route, and Oracle Paper plugin-inventory checks are from 2026-12-14, 00:30–00:47 IST. Luna plugin inventories and real-client route tests remain outstanding; no enforceable Fiesta-specific Luna storage quota is verified.
+
+## Latest live operational check — 2026-12-14 00:30–00:47 IST
+
+- Paper, Velocity, both queue services, and the Chunky guard timer were active. Paper had zero systemd restarts since its current start on Dec 13 at 09:09 IST. Idle Chunky generation was inactive; Paper reported no running Chunky tasks. Production world eviction and remote offload remain disabled.
+- Paper reported 20 TPS across 5-second to 15-minute windows. Tick durations were 0.3/0.4/0.5/6.3 ms (min/median/95th/max) over 10 seconds and 0.3/0.4/0.5/9.6 ms over one minute. This short sample is not a load test.
+- Oracle-origin Java and Bedrock protocol status probes succeeded. The public Java endpoint reached Velocity; local Paper gameplay and queue endpoints also answered. A Bedrock status display mismatch remains under investigation. These checks do not replace real-client login, queue-admission, reconnect, or latency tests.
+- The weekly world-backup timer is active. The Dec 13 run completed successfully and published snapshots for all four world repositories; the next run is scheduled for Dec 20. Publication does not verify ZIP integrity or capture unsaved in-memory changes.
+- Root storage was about 31 GiB free. The Luna filesystem had about 100 GiB free, but Btrfs quotas are disabled and no Fiesta-specific hard cap is enforced. Do not enable production offload until the shared-host quota/reserve is enforceable.
+- All 31 Oracle Paper plugin JAR filenames and SHA-256 hashes matched this inventory table at 00:47 IST. Hashes verify files on disk, not that each plugin loaded or works in-game.
+
 
 ## Latest live operational check — 2026-12-12 02:05–02:24 IST
 
