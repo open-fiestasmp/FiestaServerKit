@@ -1,6 +1,11 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest live Chunky check is 2026-12-15, 00:00 IST; the latest TPS sample is 2026-12-14, 23:41 IST, and the latest Oracle/Luna Java status probe is 23:55 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest QueueBridge smoke test finished 2026-12-15, 00:02 IST; the live Chunky check was 00:00 IST, TPS sample 2026-12-14 23:41 IST, and Oracle/Luna Java status probe 23:55 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Fresh QueueBridge integration smoke — 2026-12-15 00:02 IST
+
+- Compiled the current FiestaQueueBridge source in a temporary directory against the installed Velocity and AJQueue APIs. All 11 coordinator unit tests and the Java integration smoke passed. The smoke covers shared FIFO/claims, AJQueue wrappers, login grace, duplicate suppression/cancellation, and fail-closed behavior during an injected coordinator outage.
+- This used a temporary local coordinator. It does not verify live Oracle/Luna queue admission, cross-proxy reconnect, or gameplay. QueueBridge PR #2 is open with four passing CI checks; no production change was made.
 
 ## Fresh Paper safety and Chunky check — 2026-12-15 00:00 IST
 
