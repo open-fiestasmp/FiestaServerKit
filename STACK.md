@@ -1,8 +1,19 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Oracle runtime, backup, route, and Oracle Paper plugin-inventory checks are from 2026-12-14, 00:30–00:47 IST. Luna plugin inventories and real-client route tests remain outstanding; no enforceable Fiesta-specific Luna storage quota is verified.
+Time-stamped operating notes; older observations are historical. The latest runtime, route, archive, and PR checks are from 2026-12-14, 15:34–15:50 IST. The latest Oracle plugin-inventory hash check is from 00:47 IST. Real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
 
-## Latest live operational check — 2026-12-14 00:30–00:47 IST
+## Latest live check — 2026-12-14 15:34–15:50 IST
+
+- Paper, Velocity, and both queue services were active with zero recorded systemd restarts. A host-origin Java status probe at 15:43 returned 0 online; the maximum is hidden. No real-client login, queue admission, reconnect, or player-latency test was performed.
+- Three Oracle-origin Java status probes to Luna returned a 733 ms median round trip (718–801 ms). This is host-to-host status timing, not player latency. Luna-origin TCP probes back to Oracle timed out; UDP probes did not complete. The reverse route is not verified, and the U.S. proxy is not ready to serve as an Oracle backend path.
+- Oracle root had about 31 GiB free. Luna's shared filesystem had about 100 GiB free, but no Fiesta-specific hard quota or protected reserve could be verified. Keep world offload and production eviction disabled.
+- The weekly backup timer and Chunky guard timer were active; idle Chunky generation was inactive. The latest recorded backup succeeded on Dec 13 and published `snapshot-2026-12-13-1` to all four world repositories. The next run is scheduled for Dec 20. The ZIPs have not passed full CRC checks; publication is not an integrity check.
+- At 15:50, all four public world repositories still had `snapshot-2026-12-13-1` as their latest release. Retained CRC evidence remains 2/8: snapshot-4 End and maintenance passed; snapshot-4 Overworld is unchecked, snapshot-4 Nether did not pass, and snapshot-5 has no CRC result.
+- FiestaTieredDaemon PR #2 is open/draft with two passing checks. Its focused race suite passed locally on Dec 14. FiestaWorldTierPaper PR #1 is open with two passing checks; the local restore, region-lease, and Chunky guard fixtures passed. Neither PR is deployed, and production eviction/offload remain disabled.
+- FiestaChunky PR #9 is merged. Its progress-window fix passes the 56 common tests and the Bukkit JAR builds locally as 1.5.20. The installed server JAR is still 1.5.16 and does not contain that fix. The candidate has not been installed, and no server restart was made.
+- The tagged Luna SFTP round-trip was not repeated because its test credentials were not present in the current environment. The latest retained synthetic run took about 124.6 seconds for a roughly 37 KB fixture; that is too slow for production cold-load acceptance. It does not establish a Fiesta-specific quota or crash durability.
+
+## Earlier live operational check — 2026-12-14 00:30–00:47 IST
 
 - Paper, Velocity, both queue services, and the Chunky guard timer were active. Paper had zero systemd restarts since its current start on Dec 13 at 09:09 IST. Idle Chunky generation was inactive; Paper reported no running Chunky tasks. Production world eviction and remote offload remain disabled.
 - Paper reported 20 TPS across 5-second to 15-minute windows. Tick durations were 0.3/0.4/0.5/6.3 ms (min/median/95th/max) over 10 seconds and 0.3/0.4/0.5/9.6 ms over one minute. This short sample is not a load test.
