@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+Rechecked at 04:13 IST on 2026-12-15: all 31 Oracle game-server plugin JARs match the table by filename and SHA-256. This verifies files on disk, not whether each plugin loaded or works in-game.
+
 Oracle game-server inventory rechecked at 23:01 IST on 2026-12-14: all 31 JARs and all 13 PlaceholderAPI expansions match the live files by filename and SHA-256. At 00:13 IST on 2026-12-15, all seven Oracle proxy, Oracle queue, Luna proxy, and Luna queue JARs also matched their tables by filename and SHA-256. Luna was checked over a strict host-key-pinned SSH connection. Hashes verify files on disk, not plugin load state or feature behavior. The older 32-JAR table included CoreProtect-25.0.jar, which is no longer installed.
 
 At 01:54 IST on 2026-12-15, Luna's Geyser-Velocity was updated to `2.12.2-b1335` from the official Geyser download. Its SHA-256 matches the publisher metadata; the saved prior JAR and Geyser config were verified before replacement, and the config remained unchanged. Luna's proxy loaded the new version and its Java and RakNet status probes returned zero players afterward. This is not a real Bedrock client login. Oracle's public-facing proxy remains on Geyser `2.12.1-b1284` as of 01:58 IST; its status showed one player, so it was not restarted. The Luna update alone does not update the public endpoint.
