@@ -1,6 +1,18 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Oracle service/storage and PR check is 2026-12-14, 22:42–22:43 IST. The latest route/performance samples remain from 18:00–18:04 IST; they are Oracle-origin status round trips, not player latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest Oracle/Luna runtime and route check is 2026-12-14, 23:23–23:33 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Fresh Oracle/Luna route and runtime check — 2026-12-14 23:23–23:33 IST
+
+- At 23:23, Paper, proxy, queue, and global-queue services were active with zero recorded systemd restarts. At 23:28, Luna's proxy and queue user services were active with zero restarts; its Oracle tunnel was active with 10 lifetime restarts, but no timeout or restart event appeared in its previous 30-minute journal window.
+- At 23:33, Oracle-local Java status returned 0 online at both Velocity (maximum hidden) and Paper (0/20). The queue returned 0/100 at 23:31, with zero established Oracle proxy sessions. The global-queue journal recorded 268 successful HTTP responses and no other HTTP responses in the five minutes before 23:23. These are status/coordinator observations, not real-client queue admission or reconnect tests.
+- Five Oracle-origin Java status exchanges to Luna at about 23:27 measured 478.6–491.8 ms (482.0 ms median). At 23:29, status requests through Luna's gameplay and queue forwarding paths reached Oracle Paper in about 498 ms and 490 ms. These are host-to-host status timings, not player ping. Luna's proxy currently forwards gameplay to the Oracle world, so it cannot remove the cross-region round trip or provide a U.S.-local world.
+- Direct-client connectivity through the Luna edge was not tested. The host-side route checks do not establish the state of Oracle's cloud firewall/security list or prove that a player can complete a login; no firewall, route, or proxy setting was changed.
+- In the 30 minutes before 23:31, Paper had no logged packet-24/decoder, timeout, watchdog, or slow-tick matches. Proxy logs had six disconnect records and no timeout, exception, packet-24, or connection-failure matches. Disconnect records alone do not establish a fault. A four-second process sample averaged about 3.8% CPU for Paper; no live TPS/MSPT query was available because RCON is disabled and the service has no console stdin.
+- At 23:33, Oracle root had about 30 GiB free (85% used), host memory available was about 9.5 GiB, and swap was disabled. Luna's shared filesystem had about 108 GB available, but Btrfs quotas were disabled and no enforceable Fiesta-specific storage cap was verified. Keep offload and eviction disabled.
+- Chunky guard state remained `target`, its admission-hold marker was present, `continue-on-restart` was false, and no active-task lock was held at 23:32. The guard timer is active; a direct `/chunky progress` query remains unavailable. No generation or eviction was started.
+- The latest successful world backup remains the Dec 13 run, which published `snapshot-2026-12-13-1`; the four world repositories still listed that release at 23:33. The next scheduled run is Dec 20. No CRC or restore validation was performed, so publication does not establish archive integrity.
+- No production setting, route, service, queue, world, backup, or player data was changed in this check.
 
 ## Follow-up service, storage, and PR check — 2026-12-14 22:42–22:43 IST
 
