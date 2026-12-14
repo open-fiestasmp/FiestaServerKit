@@ -289,3 +289,9 @@ This was a read-only check from Oracle. It does not include a fresh Luna probe o
 ## Public references and privacy
 
 This repository omits host addresses, credentials, private configuration, live databases, and player data. Examples are templates; review them for your own server before use. Third-party plugins remain subject to their publishers' licenses and redistribution terms.
+
+## Luna Geyser update — 2026-12-15 01:54 IST
+
+- Luna's Geyser-Velocity was upgraded from `2.12.1-b1284` to the official `2.12.2-b1335` build. The downloaded JAR's SHA-256 matched Geyser's publisher metadata. A verified copy of the old JAR was retained, and the live config matched its pre-upgrade backup and was left unchanged.
+- Only Luna's Velocity service was restarted. It came back active and logged Geyser 2.12.2 starting on UDP 19132. Java and RakNet status probes succeeded and showed zero players after the restart. No real Bedrock login was performed.
+- The public hostname still routes to Oracle, where Geyser remains on `2.12.1-b1284`. The public status showed one player at 01:58 IST, so Oracle was not restarted. Updating Luna did not change the public-facing Geyser version.
