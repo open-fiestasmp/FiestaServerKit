@@ -1,6 +1,12 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Oracle/Luna runtime and route check is 2026-12-14, 23:23–23:33 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest TPS/status sample is 2026-12-14, 23:41 IST; the latest Oracle/Luna route check is 23:23–23:33 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Follow-up idle Spark and status sample — 2026-12-14 23:41 IST
+
+- A read-only `spark tps` console query reported 20 TPS across 5-second, 10-second, 1-minute, 5-minute, and 15-minute windows. Tick durations (min/median/95th percentile/max ms) were 0.3/0.4/0.4/5.1 over 10 seconds and 0.3/0.3/0.4/7.0 over one minute. CPU use was 3/3/3% system-wide and 1/1/0% for Paper over 10 seconds, 1 minute, and 15 minutes.
+- At 23:41:43, local status showed 0 online at the public proxy (maximum hidden), 0/20 on Paper, 0/100 in the queue, and no established proxy sessions. This is an idle sample, not evidence of performance under player load or proof that the previous lag report is fixed for all users.
+- The Paper journal had no packet-24/decoder, watchdog, slow-tick, or timeout matches in its preceding 30-minute sample. No setting or service was changed.
 
 ## Fresh Oracle/Luna route and runtime check — 2026-12-14 23:23–23:33 IST
 
