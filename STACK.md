@@ -1,6 +1,16 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest route and performance samples are from 2026-12-14, 18:00–18:04 IST; the latest CI check is 17:58 IST, plugin load check is 17:45 IST, and Luna quota check is 17:42 IST. These remain host-side checks; real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest Oracle service/storage and PR check is 2026-12-14, 22:42–22:43 IST. The latest route/performance samples remain from 18:00–18:04 IST; they are Oracle-origin status round trips, not player latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Follow-up service, storage, and PR check — 2026-12-14 22:42–22:43 IST
+
+- The game, proxy, queue, and global-queue services were running with zero systemd restarts. The game service has been active since 15:57 IST; proxy and queue since Dec 13 at 06:20 IST; global queue since Dec 10 at 06:22 IST.
+- Oracle root had about 30 GiB free (85% used); available memory was about 9.5 GiB and swap was disabled. No watchdog, slow-tick, exception, or error matches appeared in the checked Paper log window. TPS/MSPT and current player count were not queried.
+- The Chunky guard timer was active and its short service run succeeded at 22:43:41. This does not show whether a Chunky task is running; no direct task query was available. The weekly world-backup timer was active, with its next run scheduled for Dec 20 at 04:00:47 IST.
+- No WorldTier service was active and no WorldTier plugin JAR was found in the game plugin directory. Production eviction/offload remains disabled.
+- FiestaTieredDaemon PR #3 is still a draft. Its new read-only Btrfs quota collector (`fb017d1`) passed both hosted checks at 18:20 IST, and the full local race-enabled Go suite plus `go vet` passed. It is prototype code, not installed or connected to eviction. Luna's earlier 18:12 check found quotas disabled and the Fiesta directory was not a Btrfs subvolume; the collector requires an isolated quota subvolume covering all Fiesta-managed files.
+- FiestaWorldTier PR #4 remains a draft with six passing checks; FiestaWorldTierPaper PR #1 remains open with two passing checks. Neither is deployed. Real-client cold-load, Java/Bedrock queue/reconnect, and player latency checks remain outstanding.
+- No server setting, service, route, queue, render, world, or player data was changed.
 
 ## Follow-up route and performance check — 2026-12-14 18:00–18:04 IST
 
