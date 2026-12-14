@@ -1,6 +1,12 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest TPS sample is 2026-12-14, 23:41 IST; the latest Oracle/Luna Java status probe is 23:55 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest live Chunky check is 2026-12-15, 00:00 IST; the latest TPS sample is 2026-12-14, 23:41 IST, and the latest Oracle/Luna Java status probe is 23:55 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Fresh Paper safety and Chunky check — 2026-12-15 00:00 IST
+
+- A read-only `/chunky progress` console query returned `No tasks running.` The WorldTier service is inactive and no WorldTier JAR was found in the live Paper plugin directory. Production eviction/offload remains disabled.
+- The WorldTierPaper marker fixture passed all seven groups on the current open PR head; GitHub reports both checks passing. The PR has no submitted review and has not been merged or deployed. CI and fixture results do not establish production eviction safety or player cold-load performance.
+- Paper, Velocity, and both queue services were active with zero recorded systemd restarts at 23:58 IST. No production setting, service, route, queue, world, or player data changed.
 
 ## Fresh direct Luna Java endpoint check — 2026-12-14 23:55 IST
 
