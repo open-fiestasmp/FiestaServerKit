@@ -1,11 +1,12 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest runtime, route, archive, and PR checks are from 2026-12-14, 15:34–15:50 IST. The latest Oracle plugin-inventory hash check is from 00:47 IST. Real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
+Time-stamped operating notes; older observations are historical. The latest runtime, route, archive, and PR checks are from 2026-12-14, 15:34–15:53 IST. The latest Oracle plugin-inventory hash check is from 00:47 IST. Real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
 
 ## Latest live check — 2026-12-14 15:34–15:50 IST
 
 - Paper, Velocity, and both queue services were active with zero recorded systemd restarts. A host-origin Java status probe at 15:43 returned 0 online; the maximum is hidden. No real-client login, queue admission, reconnect, or player-latency test was performed.
-- Three Oracle-origin Java status probes to Luna returned a 733 ms median round trip (718–801 ms). This is host-to-host status timing, not player latency. Luna-origin TCP probes back to Oracle timed out; UDP probes did not complete. The reverse route is not verified, and the U.S. proxy is not ready to serve as an Oracle backend path.
+- Three Oracle-origin Java status probes to Luna returned a 733 ms median round trip (718–801 ms). This is host-to-host status timing, not player latency. Luna-origin TCP probes back to Oracle timed out; UDP probes did not complete. The direct reverse route is not verified, and the U.S. proxy is not ready to serve as an Oracle backend path.
+- At 15:51, a temporary loopback-only SSH forward from Oracle through Luna reached the local Paper status endpoint successfully. The listener was closed immediately after the probe. This proves a possible transport path, not improved latency; no persistent tunnel or player route was configured.
 - Oracle root had about 31 GiB free. Luna's shared filesystem had about 100 GiB free, but no Fiesta-specific hard quota or protected reserve could be verified. Keep world offload and production eviction disabled.
 - The weekly backup timer and Chunky guard timer were active; idle Chunky generation was inactive. The latest recorded backup succeeded on Dec 13 and published `snapshot-2026-12-13-1` to all four world repositories. The next run is scheduled for Dec 20. The ZIPs have not passed full CRC checks; publication is not an integrity check.
 - At 15:50, all four public world repositories still had `snapshot-2026-12-13-1` as their latest release. Retained CRC evidence remains 2/8: snapshot-4 End and maintenance passed; snapshot-4 Overworld is unchecked, snapshot-4 Nether did not pass, and snapshot-5 has no CRC result.
