@@ -1,6 +1,12 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest TPS/status sample is 2026-12-14, 23:41 IST; the latest Oracle/Luna route check is 23:23–23:33 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest TPS sample is 2026-12-14, 23:41 IST; the latest Oracle/Luna Java status probe is 23:55 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Fresh direct Luna Java endpoint check — 2026-12-14 23:55 IST
+
+- From Oracle, a Java status handshake to Luna's public proxy endpoint completed successfully. TCP connect took 328.5 ms and the full status exchange took 613.6 ms. Velocity replied with 0 online and a 20-player maximum.
+- This confirms the endpoint answered from Oracle. It does not confirm that the endpoint is reachable from a player's network or that a real client can authenticate and join. A `...` status field in a launcher screenshot is not a completed login result.
+- Luna still forwards gameplay to the Oracle world, so this path does not give U.S. players a local world or remove the cross-region game latency. No real-client test or route/configuration change was made.
 
 ## Follow-up idle Spark and status sample — 2026-12-14 23:41 IST
 
