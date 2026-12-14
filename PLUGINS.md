@@ -49,7 +49,7 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `AuthMe-6.0.1-Paper.jar` | AuthMe | `6.0.1-b2770` | `7704335e9e73a634d9d926344f77897f4c74f78f82453a59f5aa0f8d2722450a` |
 | `bluemap-5.31-spigot.jar` | BlueMap | `5.31` | `8a1b6b9a75a626d351f7b867b41575b8182c2d16e6676c91537c58c616bf4536` |
 | `ChatFilter.jar` | ChatFilter | `1.0.0` | `45d2e9f6e93c754a0f5e5c7badf22562276bbac53623f81cb969732f32b8cb4e` |
-| `Chunky-Bukkit-1.5.16.jar` | Chunky | `1.5.16` | `f6bd06d94f9ef9eae72b627bd7f3bc4191c3ee4f4857515f8bc79ca82dd009f1` |
+| `Chunky-Bukkit-1.5.20.jar` | Chunky | `1.5.20` | `195dd9ff9a762e041d9775a492aa9000eab0d8c24f7a1b4cfb9de8cdf45c331d` |
 | `DecentHolograms-2.10.2.jar` | DecentHolograms | `2.10.2` | `99bc2b7b0af7846cc45d5800ea0acfae6846d479e048b8e5995c5afa53df27be` |
 | `DeluxeMenus.jar` | DeluxeMenus | `1.14.1-Release` | `ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20` |
 | `EssentialsX-2.22.0.jar` | Essentials | `2.22.0` | `bda4685105977fca2e209820a9f0ad24275bd103390a03236f38e59bfdac58e6` |
