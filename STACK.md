@@ -2,6 +2,15 @@
 
 Time-stamped operating notes; older observations are historical. The latest Oracle TPS and Luna backend route check was 2026-12-15, 00:19 IST; the Luna storage/plugin check was 00:10–00:13 IST, QueueBridge smoke 00:02 IST, and live Chunky check 00:00 IST. Luna still forwards gameplay to the Oracle-hosted world, and real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
 
+## Fresh safety, queue, and resource check — 2026-12-15 01:22–01:39 IST
+
+- FiestaWorldTierPaper PR #1 has merged to its source repository. Its hosted marker and Paper integration checks passed. This was a source-only merge: the production Paper process was not rebuilt or restarted, the world-tier service remains inactive, and production eviction/offload remains disabled.
+- At 01:35, Paper, Velocity, queue, and global-queue services were active with zero systemd restarts. The 20-player limit, offline-account support, and 32/32 view/simulation distances remain configured. A status handshake showed one player on the game route and none in the waiting queue; this does not verify a real queue admission or reconnect.
+- At 01:22, Spark reported 20 TPS; one-minute tick durations were 15.5/17.6/20.3/72.9 ms (minimum/median/95th/max). A short process sample used about 2.1–2.3 of four CPU cores. A thread dump showed active BlueMap tile rendering. BlueMap is configured with one low-priority render worker; no render or simulation setting was changed.
+- Read-only coordinator database inspection at 01:34 showed both expected edge heartbeats fresh and no queued entries. Luna’s coordinator refresh had 29 timeout warnings in the preceding 24 hours but none in the latest 30 minutes. Three read-only requests through its SSH forward returned in about 0.49 seconds; they did not exercise signed queue claims or player handoff. Real-client queue admission, reconnect, and gameplay remain unverified.
+- Luna’s shared filesystem had about 108 GB free; a Fiesta-specific hard quota was not verified. No world data has been offloaded. Keep eviction/offload disabled until the total-account limit and reserve are enforced and the full safety gates pass.
+- The four public world repositories still list `snapshot-2026-12-13-1` as latest. No full ZIP CRC or restore check was run, so availability is verified but archive integrity is not.
+
 ## Fresh Oracle performance and Luna backend route check — 2026-12-15 00:10–00:19 IST
 
 - From Luna, the Velocity endpoint and its local queue Paper endpoint returned Java status in about 14 and 19 ms. The configured main-game backend also returned Paper status through the Oracle tunnel in about 502 ms. All three status responses showed zero online. These checks confirm host-to-host status paths only; they do not confirm player login, queue transfer, reconnect, or gameplay.
