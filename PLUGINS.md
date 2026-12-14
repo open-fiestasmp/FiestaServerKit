@@ -1,6 +1,6 @@
 # fiesta plugin inventory
 
-Oracle game-server inventory rechecked at 23:01 IST on 2026-12-14: all 31 JARs and all 13 PlaceholderAPI expansions match the live files by filename and SHA-256. Proxy and queue directories were not readable to this check, so their seven-entry Oracle tables remain last verified at 21:19 IST on 2026-12-13; Luna proxy and queue rows retain their earlier check dates. The older 32-JAR table included CoreProtect-25.0.jar, which is no longer installed. Hashes verify files on disk, not plugin load state or feature behavior.
+Oracle game-server inventory rechecked at 23:01 IST on 2026-12-14: all 31 JARs and all 13 PlaceholderAPI expansions match the live files by filename and SHA-256. At 00:13 IST on 2026-12-15, all seven Oracle proxy, Oracle queue, Luna proxy, and Luna queue JARs also matched their tables by filename and SHA-256. Luna was checked over a strict host-key-pinned SSH connection. Hashes verify files on disk, not plugin load state or feature behavior. The older 32-JAR table included CoreProtect-25.0.jar, which is no longer installed.
 
 At 02:13 IST on 2026-12-12, all 32 root-level Oracle game-server plugin JARs matched the table by filename, metadata name/version, and SHA-256. This verifies files on disk, not successful loading or feature behavior. Proxy, queue, and Luna plugin files were not rechecked in this pass.
 

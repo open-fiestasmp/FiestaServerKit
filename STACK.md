@@ -1,6 +1,14 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest QueueBridge smoke test finished 2026-12-15, 00:02 IST; the live Chunky check was 00:00 IST, TPS sample 2026-12-14 23:41 IST, and Oracle/Luna Java status probe 23:55 IST. The measured Luna path still returns to the Oracle-hosted world and has high cross-region status latency. Real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+Time-stamped operating notes; older observations are historical. The latest Luna route/storage/plugin check was 2026-12-15, 00:10–00:13 IST; the latest QueueBridge smoke finished 00:02 IST, live Chunky check 00:00 IST, and TPS sample 2026-12-14 23:41 IST. Luna still forwards gameplay to the Oracle-hosted world, and real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
+
+## Fresh Luna route, storage, and plugin check — 2026-12-15 00:10–00:13 IST
+
+- Luna's active Velocity service is `fiesta-velocity.service`; its queue service and Oracle tunnel were also active. The inactive `fiesta-proxy.service` name is stale and does not represent Luna's current proxy unit. The active Velocity and queue units each had zero recorded restarts; the tunnel had ten lifetime restarts.
+- Luna's shared filesystem was 78% used with about 108 GB available. Btrfs quotas were disabled, and the Fiesta directory had no verified hard quota. Do not offload or enable eviction there.
+- A Java status exchange from Oracle to Luna completed in about 480 ms and returned a Velocity response. This is host-to-host status timing, not player ping or proof of a real login. Luna still routes gameplay to Oracle, so it does not give U.S. players a local world.
+- At 00:13, all seven JARs in each of the Oracle proxy, Oracle queue, Luna proxy, and Luna queue directories matched the public inventory by filename and SHA-256. This checks files on disk, not that every plugin loaded or works. [PLUGINS.md](PLUGINS.md) records the inventory.
+- No route, service, setting, queue, world, or player data changed.
 
 ## Fresh QueueBridge integration smoke — 2026-12-15 00:02 IST
 
