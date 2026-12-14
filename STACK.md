@@ -1,6 +1,14 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest plugin load, Chunky guard, quota, and PR check is from 2026-12-14, 17:42–17:45 IST. Route and service measurements below are from 15:34–16:28 IST and were not refreshed in that check. Real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
+Time-stamped operating notes; older observations are historical. The latest route and performance samples are from 2026-12-14, 18:00–18:04 IST; the latest CI check is 17:58 IST, plugin load check is 17:45 IST, and Luna quota check is 17:42 IST. These remain host-side checks; real-client route tests and an enforceable Fiesta-specific Luna storage quota are outstanding.
+
+## Follow-up route and performance check — 2026-12-14 18:00–18:04 IST
+
+- Five Oracle-origin Java status probes to the public hostname succeeded (2.4 ms median); five to Luna's direct edge also succeeded (507.1 ms median). RakNet status probes succeeded 5/5 to both: 2.0 ms median to the public hostname and 245.1 ms to the Luna edge. These measure Oracle-to-endpoint status round trips, not player latency or gameplay. The public hostname did not resolve to Luna's host.
+- At 18:03, the public status response reported two online; Luna's direct edge reported zero. The maximum remains hidden. These are proxy status counts, not real-client validation.
+- Proxy and queue logs from the previous two hours had no packet-24, decoder, connection-reset, timeout, retry, or coordinator-timeout matches. Paper's latest log had no watchdog, slow-tick, exception, or error matches in the previous ten minutes.
+- Short process samples around 18:00–18:03 measured Paper at roughly 2.5 CPU cores. The BlueMap render thread was the busiest individual thread. TPS/MSPT could not be queried through a verified read-only console, so this does not establish a tick-rate problem or prove BlueMap is its cause.
+- No route, queue, service, render, or world setting was changed. Production eviction/offload remains disabled.
 
 ## Follow-up live and CI check — 2026-12-14 17:42–17:45 IST
 
