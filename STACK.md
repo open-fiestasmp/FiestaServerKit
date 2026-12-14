@@ -1,6 +1,12 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Luna route/storage/plugin check was 2026-12-15, 00:10–00:13 IST; the latest QueueBridge smoke finished 00:02 IST, live Chunky check 00:00 IST, and TPS sample 2026-12-14 23:41 IST. Luna still forwards gameplay to the Oracle-hosted world, and real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
+Time-stamped operating notes; older observations are historical. The latest Oracle TPS and Luna backend route check was 2026-12-15, 00:19 IST; the Luna storage/plugin check was 00:10–00:13 IST, QueueBridge smoke 00:02 IST, and live Chunky check 00:00 IST. Luna still forwards gameplay to the Oracle-hosted world, and real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
+
+## Fresh Oracle performance and Luna backend route check — 2026-12-15 00:10–00:19 IST
+
+- From Luna, the Velocity endpoint and its local queue Paper endpoint returned Java status in about 14 and 19 ms. The configured main-game backend also returned Paper status through the Oracle tunnel in about 502 ms. All three status responses showed zero online. These checks confirm host-to-host status paths only; they do not confirm player login, queue transfer, reconnect, or gameplay.
+- Oracle's read-only Spark sample at 00:19:55 reported 20 TPS. Tick durations (min/median/95th/max ms) were 0.2/0.3/0.4/8.1 over 10 seconds and 0.2/0.3/0.4/8.1 over one minute. CPU was 2% system-wide and 0% for Paper over the reported windows. The status probes earlier in this check showed zero players; no load benchmark was performed.
+- At 00:19:57, Paper, proxy, queue, and global queue were active with zero recorded systemd restarts. No production change was made.
 
 ## Fresh Luna route, storage, and plugin check — 2026-12-15 00:10–00:13 IST
 
