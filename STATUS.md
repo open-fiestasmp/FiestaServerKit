@@ -1,6 +1,6 @@
 # FiestaSMP status
 
-Checked 15 December 2026, 19:22 IST. Public Java status checked at 19:22 IST.
+Checked 15 December 2026, 19:31 IST. Public Java status checked at 19:22 IST.
 
 ## Live server
 
@@ -16,9 +16,10 @@ Checked 15 December 2026, 19:22 IST. Public Java status checked at 19:22 IST.
   that the shared host still has no enforced Fiesta quota. The prototype uses a
   30 GB cap, with a 28 GB high-water mark, and rejects transfers without quota
   evidence.
-- The refreshed inventory at 19:21 found existing Fiesta storage on the host
-  already exceeds the proposed cap. A storage plan and the host owner's
-  approval are needed before a small pilot. No live chunks were transferred.
+- The refreshed inventory at 19:24 found existing Fiesta storage on the host
+  already exceeds the proposed cap. Most of it is existing backups. A storage
+  plan and the host owner's approval are needed before a small pilot. No live
+  chunks were transferred and no backups were deleted.
 - Chunky reported no active tasks at 17:41. No chunks were trimmed or offloaded during these checks.
 - All four public world repositories list the 13 December snapshot. The next scheduled backup is 20 December. Only two of eight historical full ZIP integrity checks have retained passing results. The latest snapshot has no full integrity check.
 
@@ -27,7 +28,7 @@ Checked 15 December 2026, 19:22 IST. Public Java status checked at 19:22 IST.
 - Isolated tests passed for remote-only file handling, Chunky locking, Paper
   admission, OpenSSH transfer and Btrfs quota checks. A combined disposable
   Paper/FUSE, SFTP and real 30 GB Btrfs quota test passed with an outage and
-  six concurrent recalls. A loopback client received the restored chunk 3.758
+  six concurrent reads after recovery. A loopback client received the restored chunk 3.758
   seconds after login. This is a local test and excludes internet latency.
   The prototype now indexes
   existing regions offline and requires continuous Paper access tracking before
