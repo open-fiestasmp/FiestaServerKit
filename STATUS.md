@@ -1,11 +1,13 @@
 # FiestaSMP status
 
-Live services last checked 15 December 2026, 17:50 IST. Development checks updated at 17:59 IST.
+Live services checked 15 December 2026, 18:28 IST. Public Java status checked at
+18:31 IST. Development checks updated at 18:32 IST.
 
 ## Live server
 
 - The game, proxy and waiting services are running. The main server has 20 slots and the waiting server has 100. The public listing hides the maximum.
-- The public status showed one player and the waiting server showed zero at 17:50. Counts can change.
+- Public Java status showed zero players at 18:31. The waiting server last
+  showed zero at 17:50. Counts can change.
 - Spark reported 20 TPS at 17:41. The one-minute 95th-percentile tick time was 30.8 ms. This was a low-occupancy sample.
 - A Java client completed a queue-to-game round trip at 17:20. Both Bedrock status endpoints responded at 17:44. Full Bedrock gameplay remains unverified.
 
@@ -18,7 +20,12 @@ Live services last checked 15 December 2026, 17:50 IST. Development checks updat
 
 ## Development
 
-- Isolated tests passed for remote-only file handling, Chunky locking, Paper admission, OpenSSH transfer and Btrfs quota enforcement. The Paper test used a locally available earlier build. The current storage-daemon draft passed both hosted checks at 17:59.
+- Isolated tests passed for remote-only file handling, Chunky locking, Paper
+  admission, OpenSSH transfer and Btrfs quota checks. The prototype now indexes
+  existing regions offline and requires continuous Paper access tracking before
+  eviction. The Go race suite, vet, Java fixtures and a disposable Paper/FUSE
+  test passed. At 18:32 the daemon checks had passed and the Paper integration
+  build was still running.
 - The storage prototype now verifies the pinned SSH host-key type as well as its fingerprint. A read-only check reached the host but could not verify a dedicated quota. No live transfer was started.
 - The WorldTier, Paper safety and storage-daemon changes remain in open pull requests. They are not deployed for production eviction.
 - Luna still forwards gameplay to the main server. Host-to-host status checks succeeded, but they do not measure a player's gameplay latency. Real-client latency and cold-load checks remain open.
