@@ -1,18 +1,18 @@
 # FiestaSMP status
 
-Checked 15 December 2026, 19:31 IST. Public Java status checked at 19:22 IST.
+Checked 15 December 2026, 20:05 IST. Public Java status checked at 20:02 IST.
 
 ## Live server
 
 - The game, proxy and waiting services are running. The main server has 20 slots and the waiting server has 100. The public listing hides the maximum.
-- Public Java status showed zero players at 19:22. The waiting server last
+- Public Java status showed one player at 20:02. The waiting server last
   showed zero at 17:50. Counts can change.
 - Spark reported 20 TPS at 17:41. The one-minute 95th-percentile tick time was 30.8 ms. This was a low-occupancy sample.
 - A Java client completed a queue-to-game round trip at 17:20. Both Bedrock status endpoints responded at 17:44. Full Bedrock gameplay remains unverified.
 
 ## Storage and backups
 
-- World offload and eviction are disabled. A read-only check at 19:21 confirmed
+- World offload and eviction are disabled. A read-only check at 19:59 confirmed
   that the shared host still has no enforced Fiesta quota. The prototype uses a
   30 GB cap, with a 28 GB high-water mark, and rejects transfers without quota
   evidence.
@@ -41,3 +41,7 @@ Checked 15 December 2026, 19:31 IST. Public Java status checked at 19:22 IST.
 - The last routing check found Luna forwarding gameplay to the main server.
   Host-to-host status checks do not measure a player's gameplay latency. Remote
   cold-load and real-client route latency checks remain open.
+
+## Current service check
+
+At 19:59 IST the game, proxy and both queue services were active, with systemd restart counters of 1, 0, 0 and 0. The backup and Chunky guard timers were active. The next scheduled world backup is 20 December. Root had 26 GiB available. No live offload was started.
