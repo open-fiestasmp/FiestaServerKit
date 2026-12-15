@@ -1,6 +1,9 @@
 # fiesta plugin inventory
 
-Rechecked at 04:13 IST on 2026-12-15: all 31 Oracle game-server plugin JARs match the table by filename and SHA-256. This verifies files on disk, not whether each plugin loaded or works in-game.
+Rechecked at 10:29 IST on 2026-12-15: all 31 Oracle game-server plugin JARs match the table by filename and SHA-256. This verifies files on disk, not whether each plugin loaded or works in-game.
+
+At 10:29 IST, the Oracle proxy and queue JARs also matched the tables by filename and SHA-256. The proxy uses SkinsRestorer 15.12.6 and the queue retry fix is included in FiestaGlobalQueue. Luna’s 14 JARs matched the private Dec 13 inventory plus the Dec 15 Geyser change record.
+
 
 Oracle game-server inventory rechecked at 23:01 IST on 2026-12-14: all 31 JARs and all 13 PlaceholderAPI expansions match the live files by filename and SHA-256. At 00:13 IST on 2026-12-15, all seven Oracle proxy, Oracle queue, Luna proxy, and Luna queue JARs also matched their tables by filename and SHA-256. Luna was checked over a strict host-key-pinned SSH connection. Hashes verify files on disk, not plugin load state or feature behavior. The older 32-JAR table included CoreProtect-25.0.jar, which is no longer installed.
 
@@ -91,7 +94,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
 | `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.2-b1336 (git-master-418025b)` | `2627f361bad28da3f8cc6e6c8a96afc11be979c9ce3898714ec8c48bc5261a64` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
-| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `77e0d6611d9409d26c76e708518b64bd3e27ffe012c9d709ccb647239bbc61ee` |
+| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `fb2a876b6bf410e4ec516963c9c76b3e95f780ede8955853b2b9a7555d857596` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
 | `minimotd-velocity.jar` | MiniMOTD | `2.2.5` | `b5d01ae7596b951f842d105d8a70552bf75761ced2bd413739d627c59b058ed5` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
