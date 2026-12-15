@@ -1,22 +1,23 @@
 # FiestaSMP status
 
-Live services checked 15 December 2026, 18:39 IST. Public Java status checked at
-18:31 IST. Development checks updated at 18:40 IST.
+Checked 15 December 2026, 19:04 IST. Public Java status checked at 19:01 IST.
 
 ## Live server
 
 - The game, proxy and waiting services are running. The main server has 20 slots and the waiting server has 100. The public listing hides the maximum.
-- Public Java status showed zero players at 18:31. The waiting server last
+- Public Java status showed zero players at 19:01. The waiting server last
   showed zero at 17:50. Counts can change.
 - Spark reported 20 TPS at 17:41. The one-minute 95th-percentile tick time was 30.8 ms. This was a low-occupancy sample.
 - A Java client completed a queue-to-game round trip at 17:20. Both Bedrock status endpoints responded at 17:44. Full Bedrock gameplay remains unverified.
 
 ## Storage and backups
 
-- World offload and eviction are disabled. A read-only check at 18:39 could not
+- World offload and eviction are disabled. A read-only check at 18:58 could not
   verify a hard quota on the shared offload host. The prototype uses a 30 GB
   cap, with a 28 GB high-water mark, and rejects transfers without quota evidence.
-- Existing Fiesta storage on that host already exceeds the proposed cap. A storage plan and the host owner's approval are needed before a small pilot.
+- The earlier inventory at 17:42–17:46 found existing Fiesta storage on that
+  host already exceeded the proposed cap. It was not remeasured. A storage plan
+  and the host owner's approval are needed before a small pilot.
 - Chunky reported no active tasks at 17:41. No chunks were trimmed or offloaded during these checks.
 - All four public world repositories list the 13 December snapshot. The next scheduled backup is 20 December. Only two of eight historical full ZIP integrity checks have retained passing results. The latest snapshot has no full integrity check.
 
@@ -25,9 +26,12 @@ Live services checked 15 December 2026, 18:39 IST. Public Java status checked at
 - Isolated tests passed for remote-only file handling, Chunky locking, Paper
   admission, OpenSSH transfer and Btrfs quota checks. The prototype now indexes
   existing regions offline and requires continuous Paper access tracking before
-  eviction. The Go race suite, vet, Java fixtures and a disposable Paper/FUSE
-  test passed. At 18:40 the daemon checks had passed and the Paper integration
-  build was still running.
+  eviction. The Go race suite, vet, Java fixtures and disposable Paper/FUSE
+  tests passed. A loopback client received a moved and restored chunk 3.899
+  seconds after login in a local test. This excludes Luna and internet latency.
+  Both hosted daemon checks and both Paper checks passed by 19:04.
 - The storage prototype now verifies the pinned SSH host-key type as well as its fingerprint. A read-only check reached the host but could not verify a dedicated quota. No live transfer was started.
 - The WorldTier, Paper safety and storage-daemon changes remain in open pull requests. They are not deployed for production eviction.
-- Luna still forwards gameplay to the main server. Host-to-host status checks succeeded, but they do not measure a player's gameplay latency. Real-client latency and cold-load checks remain open.
+- The last routing check found Luna forwarding gameplay to the main server.
+  Host-to-host status checks do not measure a player's gameplay latency. Remote
+  cold-load and real-client route latency checks remain open.
