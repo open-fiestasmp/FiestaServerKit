@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+At 17:38 IST on 2026-12-15, all 31 Oracle game, 7 Oracle proxy, 7 Oracle queue, 7 Luna proxy and 7 Luna queue JARs matched the tables by filename and SHA-256. This checks files on disk, not every feature in-game.
+
 Rechecked at 10:29 IST on 2026-12-15: all 31 Oracle game-server plugin JARs match the table by filename and SHA-256. This verifies files on disk, not whether each plugin loaded or works in-game.
 
 At 10:29 IST, the Oracle proxy and queue JARs also matched the tables by filename and SHA-256. The proxy uses SkinsRestorer 15.12.6 and the queue retry fix is included in FiestaGlobalQueue. Luna’s 14 JARs matched the private Dec 13 inventory plus the Dec 15 Geyser change record.

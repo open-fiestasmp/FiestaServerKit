@@ -1,6 +1,18 @@
 # FiestaSMP stack snapshot
 
-Time-stamped operating notes; older observations are historical. The latest Oracle TPS check was 2026-12-15, 01:22 IST; the latest Oracle-to-Luna status timing was 01:22 IST; Luna queue/tunnel health was checked 01:34–01:39 IST. The plugin inventory was checked at 00:13 IST. Luna still forwards gameplay to the Oracle-hosted world, and real-client route tests and an enforceable Fiesta-specific Luna storage quota remain outstanding.
+## Live checks and isolated storage safety — 2026-12-15 17:17–17:44 IST
+
+- The main game and queue admission threshold were set to 20. The waiting server remains at 100, the public listing hides the maximum, and view and simulation distances remain 32. A guarded restart completed with no players connected at the final check. The game recorded one automatic restart during the stop race. A graceful-stop helper was installed and tested with a disposable service. The live helper has not yet been exercised by a later restart.
+- At 17:20, a Java protocol client completed a queue-to-game round trip. Earlier authenticated Java checks also passed. At 17:44, both Bedrock status endpoints answered with protocol 2259. A full Bedrock gameplay login was not verified.
+- At 17:41, Spark reported 20 TPS and one-minute tick durations of 15.9/22.9/30.8/63.4 ms (minimum/median/95th percentile/maximum). This is a short sample with low occupancy. At 17:40, the public status showed one player and the waiting server showed zero.
+- At 17:44, three public Java status requests completed in 2.8–6.9 ms from Oracle and three direct Luna requests in 486–496 ms. These are host-to-host status timings. Luna still forwards gameplay to Oracle, so real-client latency and a full load test remain open.
+- At 17:41, Chunky reported no tasks. The guard timer was active. Production world eviction and offload remain disabled. No chunks were generated, trimmed or offloaded during these checks.
+- At 17:42, the disposable Paper/FUSE admission test, remote-only unlink and Chunky-lock regressions, OpenSSH transfer test, Btrfs quota test, Go race suite and vet had passed. The Paper fixture used an earlier local bundler, while the current draft's hosted integration checks passed separately. These tests do not establish production safety or player-facing cold-load latency.
+- The shared Luna filesystem still reported quotas disabled at 17:42. The prototype enforces a 30 GB application limit with 28 GB high water, but a dedicated, enforceable total-account quota is not provisioned. Existing Fiesta data already exceeds the requested cap. Owner approval and a storage plan are needed before any pilot.
+- All four public world repositories still list the Dec 13 snapshot. The backup timer remains active for Dec 20. Retained full CRC evidence remains 2 of 8 checks from the earlier snapshot. No new CRC scan ran. Availability alone does not establish integrity.
+- At 17:39, the Paper, WorldTier and daemon draft PR checks passed, as did the open queue-bridge checks. The Chunky backport PR is merged. No draft was deployed as a production world-tier service.
+
+These notes are ordered by check time. Older entries describe the state at that time. Luna still forwards gameplay to the Oracle-hosted world. Real-client latency checks and an enforceable Fiesta-specific Luna storage quota remain outstanding.
 
 ## Fresh safety, queue, and resource check — 2026-12-15 01:22–01:39 IST
 
