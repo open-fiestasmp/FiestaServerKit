@@ -1,7 +1,7 @@
 # FiestaSMP status
 
-Live services checked 15 December 2026, 18:28 IST. Public Java status checked at
-18:31 IST. Development checks updated at 18:32 IST.
+Live services checked 15 December 2026, 18:39 IST. Public Java status checked at
+18:31 IST. Development checks updated at 18:40 IST.
 
 ## Live server
 
@@ -13,7 +13,9 @@ Live services checked 15 December 2026, 18:28 IST. Public Java status checked at
 
 ## Storage and backups
 
-- World offload and eviction are disabled. The shared offload host has no verified hard quota for Fiesta. The prototype uses a 30 GB cap, with a 28 GB high-water mark, and rejects transfers without quota evidence.
+- World offload and eviction are disabled. A read-only check at 18:39 could not
+  verify a hard quota on the shared offload host. The prototype uses a 30 GB
+  cap, with a 28 GB high-water mark, and rejects transfers without quota evidence.
 - Existing Fiesta storage on that host already exceeds the proposed cap. A storage plan and the host owner's approval are needed before a small pilot.
 - Chunky reported no active tasks at 17:41. No chunks were trimmed or offloaded during these checks.
 - All four public world repositories list the 13 December snapshot. The next scheduled backup is 20 December. Only two of eight historical full ZIP integrity checks have retained passing results. The latest snapshot has no full integrity check.
@@ -24,7 +26,7 @@ Live services checked 15 December 2026, 18:28 IST. Public Java status checked at
   admission, OpenSSH transfer and Btrfs quota checks. The prototype now indexes
   existing regions offline and requires continuous Paper access tracking before
   eviction. The Go race suite, vet, Java fixtures and a disposable Paper/FUSE
-  test passed. At 18:32 the daemon checks had passed and the Paper integration
+  test passed. At 18:40 the daemon checks had passed and the Paper integration
   build was still running.
 - The storage prototype now verifies the pinned SSH host-key type as well as its fingerprint. A read-only check reached the host but could not verify a dedicated quota. No live transfer was started.
 - The WorldTier, Paper safety and storage-daemon changes remain in open pull requests. They are not deployed for production eviction.
