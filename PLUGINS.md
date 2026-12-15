@@ -6,6 +6,8 @@ Oracle game-server inventory rechecked at 23:01 IST on 2026-12-14: all 31 JARs a
 
 At 01:54 IST on 2026-12-15, Luna's Geyser-Velocity was updated to `2.12.2-b1335` from the official Geyser download. Its SHA-256 matches the publisher metadata; the saved prior JAR and Geyser config were verified before replacement, and the config remained unchanged. Luna's proxy loaded the new version and its Java and RakNet status probes returned zero players afterward. This is not a real Bedrock client login. Oracle's public-facing proxy remains on Geyser `2.12.1-b1284` as of 01:58 IST; its status showed one player, so it was not restarted. The Luna update alone does not update the public endpoint.
 
+At 07:37 IST on 2026-12-15, Oracle proxy Geyser-Velocity was updated to the official `2.12.2-b1336` build. Its SHA-256 matches publisher metadata. Only the Geyser JAR changed; Floodgate and the transport configuration were left intact. Status probes after restart showed zero Java and Bedrock players. No real client login or gameplay was tested.
+
 At 02:13 IST on 2026-12-12, all 32 root-level Oracle game-server plugin JARs matched the table by filename, metadata name/version, and SHA-256. This verifies files on disk, not successful loading or feature behavior. Proxy, queue, and Luna plugin files were not rechecked in this pass.
 
 At 22:51 IST on 2026-12-11, all 32 root-level Oracle game-server plugin JARs matched this inventory by filename and SHA-256. The Paper startup log at 21:43 IST records LandClaimPlugin 4.0.0, FiestaFlightGuard 1.1.0, LuckPerms 5.5.95, TAB 6.2.1, VaultUnlocked 2.21.0, ViaRewind 4.2.0, and WorldEdit 7.4.6 loading. Hashes verify files on disk; they do not prove every plugin feature works in-game. Oracle proxy/queue and Luna proxy/queue JARs were not rechecked in this pass.
@@ -87,7 +89,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | Jar | Plugin | Version | SHA-256 |
 | --- | --- | --- | --- |
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
-| `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.1-b1284 (git-master-da836ca)` | `df0e646deb0b62d3092d0f9467ea192ffcdde342401d02c9c2e45ea351ef68dd` |
+| `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.2-b1336 (git-master-418025b)` | `2627f361bad28da3f8cc6e6c8a96afc11be979c9ce3898714ec8c48bc5261a64` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
 | `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `77e0d6611d9409d26c76e708518b64bd3e27ffe012c9d709ccb647239bbc61ee` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
