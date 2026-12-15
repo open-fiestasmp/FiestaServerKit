@@ -1,35 +1,40 @@
 # FiestaSMP status
 
-Checked 15 December 2026, 19:04 IST. Public Java status checked at 19:01 IST.
+Checked 15 December 2026, 19:22 IST. Public Java status checked at 19:22 IST.
 
 ## Live server
 
 - The game, proxy and waiting services are running. The main server has 20 slots and the waiting server has 100. The public listing hides the maximum.
-- Public Java status showed zero players at 19:01. The waiting server last
+- Public Java status showed zero players at 19:22. The waiting server last
   showed zero at 17:50. Counts can change.
 - Spark reported 20 TPS at 17:41. The one-minute 95th-percentile tick time was 30.8 ms. This was a low-occupancy sample.
 - A Java client completed a queue-to-game round trip at 17:20. Both Bedrock status endpoints responded at 17:44. Full Bedrock gameplay remains unverified.
 
 ## Storage and backups
 
-- World offload and eviction are disabled. A read-only check at 18:58 could not
-  verify a hard quota on the shared offload host. The prototype uses a 30 GB
-  cap, with a 28 GB high-water mark, and rejects transfers without quota evidence.
-- The earlier inventory at 17:42–17:46 found existing Fiesta storage on that
-  host already exceeded the proposed cap. It was not remeasured. A storage plan
-  and the host owner's approval are needed before a small pilot.
+- World offload and eviction are disabled. A read-only check at 19:21 confirmed
+  that the shared host still has no enforced Fiesta quota. The prototype uses a
+  30 GB cap, with a 28 GB high-water mark, and rejects transfers without quota
+  evidence.
+- The refreshed inventory at 19:21 found existing Fiesta storage on the host
+  already exceeds the proposed cap. A storage plan and the host owner's
+  approval are needed before a small pilot. No live chunks were transferred.
 - Chunky reported no active tasks at 17:41. No chunks were trimmed or offloaded during these checks.
 - All four public world repositories list the 13 December snapshot. The next scheduled backup is 20 December. Only two of eight historical full ZIP integrity checks have retained passing results. The latest snapshot has no full integrity check.
 
 ## Development
 
 - Isolated tests passed for remote-only file handling, Chunky locking, Paper
-  admission, OpenSSH transfer and Btrfs quota checks. The prototype now indexes
+  admission, OpenSSH transfer and Btrfs quota checks. A combined disposable
+  Paper/FUSE, SFTP and real 30 GB Btrfs quota test passed with an outage and
+  six concurrent recalls. A loopback client received the restored chunk 3.758
+  seconds after login. This is a local test and excludes internet latency.
+  The prototype now indexes
   existing regions offline and requires continuous Paper access tracking before
   eviction. The Go race suite, vet, Java fixtures and disposable Paper/FUSE
   tests passed. A loopback client received a moved and restored chunk 3.899
   seconds after login in a local test. This excludes Luna and internet latency.
-  Both hosted daemon checks and both Paper checks passed by 19:04.
+  Both hosted daemon checks and both Paper checks passed by 19:22.
 - The storage prototype now verifies the pinned SSH host-key type as well as its fingerprint. A read-only check reached the host but could not verify a dedicated quota. No live transfer was started.
 - The WorldTier, Paper safety and storage-daemon changes remain in open pull requests. They are not deployed for production eviction.
 - The last routing check found Luna forwarding gameplay to the main server.
