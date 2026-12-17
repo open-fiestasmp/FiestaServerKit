@@ -1,5 +1,9 @@
 # fiesta plugin inventory
 
+On 2026-12-17 at 10:34 IST, all 72 installed plugin and expansion JARs
+across the game, proxy, and queue hosts matched the tables below by filename
+and SHA-256. This checks the files on disk, not the behavior of every plugin.
+
 Rechecked on 2026-12-17 at 05:35 IST. All 31 Oracle game, 7 Oracle proxy,
 7 Oracle queue, 7 Luna proxy and 7 Luna queue JARs were inventoried by filename,
 embedded version and SHA-256. The game and Oracle queue now use
@@ -45,7 +49,7 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `Expansion-chunkexplore.jar` | ChunkExplore | not declared | `c0bc57aaba0c8ce3b8cd373a5d2bddb1191145c5737bef717abc5d5b260c4510` |
 | `Expansion-currency.jar` | Currency | not declared | `18b56a5fbfb6ceba7c45a3a4346373ac2917e82e6135c60aceeb9d639f8dc8bc` |
 | `Expansion-fiestaemerald.jar` | FiestaEmerald | not declared | `5441186de8a01681f670a0e47f6cdcfeb2f7d14e85b875556fb57f7d0b9db8a5` |
-| `Expansion-fiestaphysical.jar` | FiestaPhysical | not declared | `585d750be2f24ca73a0b0bca682fc835c039e39ae28d86341cd468b886090242` |
+| `Expansion-fiestaphysical.jar` | FiestaPhysical | not declared | `bfa6d3026c21364849e61f0024426f54cdba90f199a3bb049c68dd61d29b46ad` |
 | `Expansion-fiestasell.jar` | FiestaSell | not declared | `101294616e9ee226c4b78567904b1dac8b03adf3744d6db6729ee5b0c420c795` |
 | `Expansion-fiestaworldinfo.jar` | FiestaWorldInfo | not declared | `1e1cc106088d2f4c063f19c6c3c4d3e24c4e823b6a2fc5fd85bf022bc7cafbc6` |
 | `Expansion-fixexplosions.jar` | FixExplosions | not declared | `dfa3a1c6ce8ec21364e153c0732f48dd2c73acad3d92d23872c181ffde6f11d9` |
