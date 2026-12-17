@@ -1,5 +1,10 @@
 # fiesta plugin inventory
 
+Rechecked on 2026-12-17 at 05:35 IST. All 31 Oracle game, 7 Oracle proxy,
+7 Oracle queue, 7 Luna proxy and 7 Luna queue JARs were inventoried by filename,
+embedded version and SHA-256. The game and Oracle queue now use
+FiestaChatArchive 2.0.0. The game also uses FiestaPhysicalMarket 0.3.1.
+
 At 17:38 IST on 2026-12-15, all 31 Oracle game, 7 Oracle proxy, 7 Oracle queue, 7 Luna proxy and 7 Luna queue JARs matched the tables by filename and SHA-256. This checks files on disk, not every feature in-game.
 
 Rechecked at 10:29 IST on 2026-12-15: all 31 Oracle game-server plugin JARs match the table by filename and SHA-256. This verifies files on disk, not whether each plugin loaded or works in-game.
@@ -66,9 +71,9 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `EssentialsX-2.22.0.jar` | Essentials | `2.22.0` | `bda4685105977fca2e209820a9f0ad24275bd103390a03236f38e59bfdac58e6` |
 | `EssentialsXChat-2.22.0.jar` | EssentialsChat | `2.22.0` | `e5b0211f98af1eaba712d9294997639a39209db1fc842394a0923820073ec65a` |
 | `EssentialsXSpawn-2.22.0.jar` | EssentialsSpawn | `2.22.0` | `dd5377c4c921b9b67814209f4f6646ffbb959729003e721ec5e63c47c7c010b8` |
-| `FiestaChatArchive.jar` | FiestaChatArchive | `1.2.0` | `57e6e2c0749bfdf0894fcc9f6ae3dcd1af7882764372199bab214af511b34e36` |
+| `FiestaChatArchive.jar` | FiestaChatArchive | `2.0.0` | `707c4def2894a83740166946051079a4129330d1f46ecb8547a8a800e6315c3d` |
 | `FiestaFlightGuard.jar` | FiestaFlightGuard | `1.2.0` | `7c34c94c1e08f3e6e9fc720dc12d543d87ec0d2fd5609f3cbcb6649e4a8a2706` |
-| `FiestaPhysicalMarket.jar` | FiestaPhysicalMarket | `0.3.0` | `d861d977fef8b09f16893df081fa715d9c6f8fab2f3113be3112b8077c73cc91` |
+| `FiestaPhysicalMarket.jar` | FiestaPhysicalMarket | `0.3.1` | `4bf502eea08cde1021eb6ef87de96891b2561bca9d8e5bec8d3e545ae5d0f4db` |
 | `FiestaPlantTop.jar` | FiestaPlantTop | `1.1.0` | `c0e571a341b9ad31442c69f86c55c506d1e762911ced445e1ca124d88274b533` |
 | `FiestaSpawnGuard.jar` | FiestaSpawnGuard | `1.0.7` | `9974f07e366ceba76623658f6cd281d45dad65cdcc0e6ed38b5c65c548154021` |
 | `floodgate-spigot.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e` |
@@ -105,7 +110,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 
 | Jar | Plugin | Version | SHA-256 |
 | --- | --- | --- | --- |
-| `FiestaChatArchive.jar` | FiestaChatArchive | `1.2.0` | `57e6e2c0749bfdf0894fcc9f6ae3dcd1af7882764372199bab214af511b34e36` |
+| `FiestaChatArchive.jar` | FiestaChatArchive | `2.0.0` | `707c4def2894a83740166946051079a4129330d1f46ecb8547a8a800e6315c3d` |
 | `FiestaQueueHold.jar` | FiestaQueueHold | `1.1.1` | `e3f9c07eb8424d43aec195fe38fa3d053b37c000be147a60d1e5a0bc9f99cee6` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.7` | `d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3` |
 | `ViaBackwards-5.12.3.jar` | ViaBackwards | `5.12.3` | `181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83` |

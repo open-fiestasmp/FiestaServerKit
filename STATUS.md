@@ -1,5 +1,14 @@
 # FiestaSMP status
 
+## Recheck — 2026-12-17 05:35–05:40 IST
+
+- The game, proxy and queue services were running. Spark reported 20 TPS and a 0.4 ms one-minute 95th-percentile tick duration in this low-load sample. Chunky reported no active tasks.
+- Independent TCP checks reached Java on both hosts and reached Bedrock signaling on the Luna host. Three checks to Oracle’s Bedrock signaling port timed out. Geyser answered status probes on both hosts. Full Bedrock gameplay remains unverified. Check the Oracle cloud ingress rule for TCP 19132.
+- Production world-tier offload remains disabled. The Paper marker, admission and Chunky guard fixtures passed. The daemon race suite and vet passed. The Paper safety PR remains open and in draft. The shared-host quota and real-client latency checks remain outstanding.
+- The game and Oracle queue now have FiestaChatArchive 2.0.0. The game has FiestaPhysicalMarket 0.3.1. See the plugin inventory for the checked hashes.
+
+## Earlier check — 2026-12-15
+
 Checked 15 December 2026, 20:06 IST. Public Java status checked at 20:02 IST.
 
 ## Live server
