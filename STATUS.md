@@ -1,5 +1,20 @@
 # FiestaSMP status
 
+## Queue and Bedrock follow-up — 2026-12-17 07:10–07:38 IST
+
+- Public and Luna Java probes completed game → queue → game. The temporary
+  accounts and their generated player files were removed. The dedicated Luna
+  control tunnel stayed healthy during a 60-second sample, with 31 heartbeat
+  observations per edge and no observed age above 2.5 seconds.
+- Independent TCP checks reached Java on both routes. Oracle's Bedrock signaling
+  port timed out from three external check locations, while Luna's signaling
+  port passed three checks. A short host capture saw the external Java attempts
+  and no matching Bedrock TCP attempts. Oracle's local signaling listener and
+  host firewall rules were present. Cloud ingress still needs an owner-side
+  check. A RakNet UDP status response does not verify NetherNet gameplay.
+- Full Bedrock gameplay and real-player latency remain unverified. No game,
+  proxy, queue or world-tier settings were changed during these network checks.
+
 ## Recheck — 2026-12-17 07:10–07:16 IST
 
 - Java clients completed the game → queue → game handoff through both the
