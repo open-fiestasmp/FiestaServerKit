@@ -1,6 +1,6 @@
 # FiestaSMP status
 
-## Network and chat recheck — 2026-12-17 09:06–09:14 IST
+## Network and chat recheck — 2026-12-17 09:06–09:33 IST
 
 - Public Java TCP checks passed from three external locations. Bedrock status
   responded on both routes, but the primary Bedrock signaling TCP port timed
@@ -16,6 +16,8 @@
   and is not end-to-end encrypted. A disposable Paper test confirmed public
   capture and private-message exclusion. The live archive had no entries at
   this check, so live public-message capture was not confirmed.
+- A separate loopback test confirmed that ordinary offline Java connections
+  did not negotiate a client cipher. Private-chat encryption remains open.
 - A repeat signaling check at 09:20 IST had zero successful external TCP
   connections out of three and observed no incoming connection attempts on
   the host. The cloud ingress configuration could not be read with the current
