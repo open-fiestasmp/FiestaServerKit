@@ -1,5 +1,15 @@
 # FiestaSMP status
 
+## Queue admission — 2026-12-18 00:40 IST
+
+- Both proxy edges and the coordinator loaded the queue update. The game and
+  waiting backend were left running. Java login and reconnect passed on both
+  routes, and server-side logs confirmed game → queue → game on both.
+- A delayed-response capacity test and a real isolated Paper/Velocity test
+  passed. The [Queue Bridge PR](https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2)
+  passed its four coordinator CI jobs. Real-player latency and Bedrock gameplay
+  remain unverified. World-tier offload and eviction remain disabled.
+
 ## Bedrock support recheck — 2026-12-17 10:43–11:00 IST
 
 - Five external TCP checks reached Java on the main route. All five timed out

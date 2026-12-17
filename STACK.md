@@ -1,5 +1,26 @@
 # FiestaSMP stack snapshot
 
+## Queue admission and live checks — 2026-12-18 00:40 IST
+
+- Both proxy edges and the shared coordinator loaded the updated queue bridge.
+  The game and waiting backend did not need a restart. Rollback copies were kept.
+- Java protocol clients completed login and reconnect through both routes.
+  A separate Luna check verified game → queue → game from backend join logs.
+  The same transition was checked through the public route. Temporary test
+  accounts and their generated files were removed.
+- The bridge distinguishes high network round trips from fresh backend tick
+  health. An empty backend can admit its first player without a player-carried
+  health report. Occupied backends with missing or unhealthy metrics retain
+  the slower guard. Capacity and shared head-of-queue checks still apply.
+- Isolated Paper/Velocity and delayed-response capacity tests passed. The
+  [Queue Bridge PR](https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2)
+  passed its four coordinator CI jobs. These checks do not measure real-player
+  latency or establish Bedrock gameplay.
+- At 00:40, the game, both local proxy/queue services and the coordinator were
+  active with zero recorded automatic restarts. World-tier eviction and offload
+  remain disabled and Chunky generation remains paused. The shared storage
+  quota is still unverified.
+
 ## Runtime and queue checks — 2026-12-17 22:22–22:40 IST
 
 - The live /about command showed the confirmed May 4, 2023 server start date.
