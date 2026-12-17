@@ -7,10 +7,10 @@
   across reconnects. A delayed-coordinator regression, coordinator unit tests,
   and an isolated two-admission capacity test passed locally.
 - A temporary Java protocol client completed a game-to-queue-to-game round trip
-  through each route after rollout. The temporary account and its generated
-  files were removed. This checks the tested Java path, including a single
-  account on each route. It does not establish player latency under load or
-  authenticated Bedrock gameplay.
+  through Oracle after rollout. Through Luna it reached the game and returned
+  to the queue, but a later re-admission attempt timed out. The temporary
+  accounts and their generated files were removed. These checks do not
+  establish player latency under load or authenticated Bedrock gameplay.
 - The [Queue Bridge source PR](https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2)
   remains open. Its four hosted Python checks passed. The Java and capacity
   checks were run locally.
