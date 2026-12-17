@@ -1,5 +1,20 @@
 # FiestaSMP status
 
+## Safety and route recheck — 2026-12-18 02:43–02:54 IST
+
+- A Java protocol client completed login and game → queue → game on both
+  routes. The test accounts and their generated files were removed. This
+  does not measure a player's network latency or verify Bedrock gameplay.
+- The Paper marker and admission fixtures, Go race tests and vet passed.
+  A disposable Paper/FUSE and loopback SFTP test passed with a simulated
+  outage. Its loopback client received the restored target chunk 5.2 seconds
+  after login. The full isolated runtime recall also passed.
+- Production world offload and eviction remain disabled. Chunky reported no
+  active tasks and its admission hold remained active. The shared host has no
+  verified enforceable Fiesta quota. The prototype requires an approved,
+  enforceable allocation before any offload.
+
+
 ## Queue admission — 2026-12-18 00:40 IST
 
 - Both proxy edges and the coordinator loaded the queue update. The game and
