@@ -1,5 +1,24 @@
 # FiestaSMP status
 
+## Recheck — 2026-12-17 07:10–07:16 IST
+
+- Java clients completed the game → queue → game handoff through both the
+  public and Luna routes. The Luna check also recorded the proxy connecting
+  back to the game backend. Temporary accounts and their generated player
+  files were removed afterward.
+- A shared SSH connection had intermittently delayed queue heartbeats. Luna
+  now uses a separate supervised control tunnel. The initial 17 signed
+  coordinator checks succeeded, and the tunnel and proxy were active with
+  zero recorded restarts at the follow-up check. The older tunnel remains
+  available for rollback.
+- The game, proxy, queue and coordinator were active with zero recorded
+  restarts. Production world offload and eviction remain disabled. Full
+  Bedrock gameplay and real-player latency are still unverified. The earlier
+  external Oracle Bedrock signaling checks timed out, while the local
+  listeners and host firewall rules were present.
+- Queue Bridge PR #2 passed all four coordinator CI jobs. The private Luna
+  vault has a draft update for the live tunnel configuration.
+
 ## Recheck — 2026-12-17 06:10 IST
 
 - Java login and reconnect passed through the public route and on the Luna
