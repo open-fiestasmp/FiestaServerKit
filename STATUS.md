@@ -1,5 +1,24 @@
 # FiestaSMP status
 
+## Guarded storage and Bedrock follow-up — 2026-12-17 10:05–10:13 IST
+
+- The isolated Paper and tier runtime passed a disposable guarded move and
+  recall using a loopback SFTP server and a 30 GB test quota. The test also
+  confirmed a busy Chunky guard refused the move before staging. The new
+  scheduler is opt-in, limited to one 64 MiB bundle per interval, and stops on
+  uncertain transfers. Production eviction and offload remain disabled.
+- At 10:13, three external Java TCP checks passed and three primary Bedrock
+  signaling TCP checks timed out. Both Bedrock RakNet status endpoints
+  responded with version 26.70, protocol 2259. Status replies do not verify
+  gameplay. Synthetic signaling offers received HTTP 401 locally and through
+  the public route, so they did not establish an authenticated session.
+- An authorized cloud administrator still needs to verify the primary
+  signaling ingress. The local listener and host firewall were present at
+  the earlier 09:20 check. Full Bedrock gameplay and player latency remain
+  unverified. No live network settings were changed for these checks.
+- At 10:10, the game, proxy, queue and global queue were active with zero
+  recorded systemd restarts. These are point-in-time service checks.
+
 ## Network and chat recheck — 2026-12-17 09:06–09:33 IST
 
 - Public Java TCP checks passed from three external locations. Bedrock status
