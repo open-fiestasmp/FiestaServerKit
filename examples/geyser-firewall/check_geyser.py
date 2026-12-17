@@ -46,9 +46,12 @@ def raknet(host, port, timeout):
         try:
             with socket.socket(family, kind, protocol) as sock:
                 sock.settimeout(timeout)
-                sock.connect(address)
-                sock.send(packet)
-                reply = sock.recv(4096)
+                sock.sendto(packet, address)
+                reply, sender = sock.recvfrom(4096)
+                if sender[:2] != address[:2]:
+                    return False, "reply from a different endpoint; check from an external network"
+                if len(reply) >= 9 and reply[1:9] != packet[1:9]:
+                    return False, "reply does not match the request"
                 if len(reply) >= 35 and reply[0] == 0x1C and reply[17:33] == MAGIC:
                     return True, "RakNet status responded"
                 last_error = "unexpected response"

@@ -48,3 +48,8 @@ on the separate UDP port, account authentication or gameplay. Verify a join
 with a supported Bedrock client from another network. Geyser's
 [NetherNet guide](https://geysermc.org/blog/preparing-for-nethernet/) explains
 the signaling and gameplay transports.
+
+When testing from the server itself, local NAT can return a UDP reply from a
+different address. The checker reports that separately because it cannot
+confirm public reachability. Repeat the check from another network before
+changing firewall rules.
