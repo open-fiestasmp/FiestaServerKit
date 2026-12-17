@@ -1,5 +1,20 @@
 # FiestaSMP stack snapshot
 
+## Runtime and queue checks — 2026-12-17 22:22–22:40 IST
+
+- The live /about command showed the confirmed May 4, 2023 server start date.
+  Its age is calculated from that date.
+- The game, proxy, queue and global queue services were active with zero
+  recorded systemd restarts. An idle Spark sample reported 20 TPS and a
+  4.3 ms one-minute p95 tick duration. This is not a load test.
+- The [Queue Bridge PR](https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2)
+  added isolated capacity and delayed-coordinator reconnect checks. Local
+  unit, Java integration and reconnect tests passed; the four hosted checks
+  passed. This test-only change was not deployed.
+- Production world-tier eviction and offload remain disabled. The shared
+  storage host still has no verified enforceable Fiesta-specific quota.
+  Chunky generation remains paused.
+
 ## Queue bridge rollout — 2026-12-17 18:51–19:02 IST
 
 - Both proxies loaded the same FiestaGlobalQueue build. The update moves

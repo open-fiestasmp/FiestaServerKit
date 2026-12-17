@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+At 22:40 IST on 2026-12-17, the installed Currency expansion was checked against the private source and its JAR hash. The table below records the updated hash.
+
 On 2026-12-17 at 19:00 IST, all 72 installed plugin and expansion JARs
 across the game, proxy, and queue hosts matched the tables below by filename
 and SHA-256. This checks the files on disk, not the behavior of every plugin.
@@ -42,12 +44,12 @@ Get third-party plugins from their official publishers and check licenses and co
 
 ## PlaceholderAPI expansions
 
-These 13 expansion JARs are listed separately from the server, proxy, and queue plugin JARs below. Their JAR metadata does not declare a version, so the table records the installed filename and SHA-256. The repository does not include expansion JARs or their configuration.
+These 13 expansion JARs are listed separately from the server, proxy, and queue plugin JARs below. Versions are shown when declared by the expansion; the Currency version is read from its source. Other entries record the installed filename and SHA-256. The repository does not include expansion JARs or their configuration.
 
 | Jar | Expansion | Version | SHA-256 |
 | --- | --- | --- | --- |
 | `Expansion-chunkexplore.jar` | ChunkExplore | not declared | `c0bc57aaba0c8ce3b8cd373a5d2bddb1191145c5737bef717abc5d5b260c4510` |
-| `Expansion-currency.jar` | Currency | not declared | `18b56a5fbfb6ceba7c45a3a4346373ac2917e82e6135c60aceeb9d639f8dc8bc` |
+| `Expansion-currency.jar` | Currency | `1.0.2` (source) | `12082320bd4202b24e94aa1c7e437e609de14433be04c5c60e12f0d2c8e78fe6` |
 | `Expansion-fiestaemerald.jar` | FiestaEmerald | not declared | `5441186de8a01681f670a0e47f6cdcfeb2f7d14e85b875556fb57f7d0b9db8a5` |
 | `Expansion-fiestaphysical.jar` | FiestaPhysical | not declared | `bfa6d3026c21364849e61f0024426f54cdba90f199a3bb049c68dd61d29b46ad` |
 | `Expansion-fiestasell.jar` | FiestaSell | not declared | `101294616e9ee226c4b78567904b1dac8b03adf3744d6db6729ee5b0c420c795` |
