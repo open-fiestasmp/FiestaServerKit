@@ -1,5 +1,26 @@
 # FiestaSMP status
 
+## Bedrock support recheck — 2026-12-17 10:43–11:00 IST
+
+- Five external TCP checks reached Java on the main route. All five timed out
+  on its Bedrock signaling port, while five reached the secondary route's
+  signaling port. The main host has a listener and a matching host firewall
+  rule. The effective cloud rules could not be read with the available access.
+- At 11:02, a second sample reached Java from five locations. Four returned
+  signaling timeouts and one result was unavailable. A short host observation
+  saw Java connection attempts and no signaling attempts during that sample.
+- Geyser's external checker reported a successful status ping for both routes
+  near 11:00. That check covers status, not authenticated NetherNet gameplay.
+  A local NAT response can also come from a different address, so the included
+  checker now reports that case separately. Full Bedrock joins remain unverified.
+- The reported client could not join any server. Testing the current unmodified
+  Bedrock client on another network can help narrow it down. No matching
+  username appeared in the inspected logs, and the built-in ban lists were
+  empty with the whitelist disabled. The player's network and account state
+  remain unknown.
+- All four local game and queue services were active with zero recorded
+  restarts at 10:57. No live settings were changed during these checks.
+
 ## Guarded storage and Bedrock follow-up — 2026-12-17 10:05–10:24 IST
 
 - The isolated Paper and tier runtime passed a disposable guarded move and
