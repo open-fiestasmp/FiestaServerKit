@@ -3,8 +3,9 @@
 ## Recheck — 2026-12-17 06:10 IST
 
 - Java login and reconnect passed through the public route and on the Luna
-  route. A Java queue-to-game round trip also passed. Only temporary test
-  accounts were created and then removed.
+  route. A Java client entered the waiting backend, but the live probe did
+  not verify a return to the game. The isolated capacity regression is
+  still the evidence for admission. Temporary test accounts were removed.
 - Independent checks reached Java on both routes. Luna's Bedrock signaling
   port passed 3/3 checks. Oracle's signaling port timed out 3/3. A short
   host-side capture saw Java connection attempts and no Bedrock signaling
