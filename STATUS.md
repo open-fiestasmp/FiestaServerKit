@@ -1,5 +1,24 @@
 # FiestaSMP status
 
+## Recheck — 2026-12-17 06:10 IST
+
+- Java login and reconnect passed through the public route and on the Luna
+  route. A Java queue-to-game round trip also passed. Only temporary test
+  accounts were created and then removed.
+- Independent checks reached Java on both routes. Luna's Bedrock signaling
+  port passed 3/3 checks. Oracle's signaling port timed out 3/3. A short
+  host-side capture saw Java connection attempts and no Bedrock signaling
+  attempts from those checks. The local Bedrock listener and host firewall
+  rules are present. Cloud ingress needs an owner-side check. Full Bedrock
+  gameplay and real-player latency remain unverified.
+- The game, proxy and queue services remain active with zero recorded
+  restarts at this check. No production world offload or eviction was enabled.
+- The proposed shared storage ceiling in the draft daemon is now 80 GB with
+  a 75 GB high-water mark and a 15 GiB filesystem reserve. The race suite,
+  vet, and isolated Paper/SFTP recovery tests passed. The draft's CI passed.
+  The host owner's quota approval and provisioning remain outstanding.
+  These local tests do not establish live remote storage capacity.
+
 ## Recheck — 2026-12-17 05:35–05:40 IST
 
 - The game, proxy and queue services were running. Spark reported 20 TPS and a 0.4 ms one-minute 95th-percentile tick duration in this low-load sample. Chunky reported no active tasks.
