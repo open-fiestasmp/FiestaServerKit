@@ -1,6 +1,6 @@
 # FiestaSMP status
 
-## Guarded storage and Bedrock follow-up — 2026-12-17 10:05–10:13 IST
+## Guarded storage and Bedrock follow-up — 2026-12-17 10:05–10:24 IST
 
 - The isolated Paper and tier runtime passed a disposable guarded move and
   recall using a loopback SFTP server and a 30 GB test quota. The test also
@@ -12,6 +12,11 @@
   responded with version 26.70, protocol 2259. Status replies do not verify
   gameplay. Synthetic signaling offers received HTTP 401 locally and through
   the public route, so they did not establish an authenticated session.
+  External checks varied by sample. At 10:19–10:22 some Java checks also
+  timed out, including checks from the secondary host. A separate 10:21
+  sample reached Java 3/3 while signaling timed out 3/3. A short host capture
+  saw Java SYNs and no signaling SYNs during its sample. These observations
+  do not establish a universal outage or its cause.
 - An authorized cloud administrator still needs to verify the primary
   signaling ingress. The local listener and host firewall were present at
   the earlier 09:20 check. Full Bedrock gameplay and player latency remain
