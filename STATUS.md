@@ -1,5 +1,24 @@
 # FiestaSMP status
 
+## Network and chat recheck — 2026-12-17 09:06–09:14 IST
+
+- Public Java TCP checks passed from three external locations. Bedrock status
+  responded on both routes, but the primary Bedrock signaling TCP port timed
+  out from three external locations. The secondary signaling route passed
+  three checks. No incoming signaling SYNs were observed during the primary
+  check. The host listener and firewall rule are present. Cloud ingress still
+  needs an authorized owner-side check.
+- Bedrock status is a RakNet ping. A full authenticated Bedrock session and
+  real-player latency remain unverified. A standalone WebRTC attempt did not
+  establish a session on either route.
+- The chat notice plugin is loaded on the game and queue. It describes public
+  chat review and possible MOTD use. Private chat is excluded from its archive
+  and is not end-to-end encrypted. The public archive had no entries at this
+  check, so live public-message capture was not confirmed.
+- The game, proxy, queue and global queue were active with zero recorded
+  systemd restarts. Backup and Chunky guard timers were active. Production
+  world offload and eviction remain disabled.
+
 ## Queue and Bedrock follow-up — 2026-12-17 07:10–07:38 IST
 
 - Public and Luna Java probes completed game → queue → game. The temporary
