@@ -1,5 +1,24 @@
 # FiestaSMP stack snapshot
 
+## Queue bridge rollout — 2026-12-17 18:51–19:02 IST
+
+- Both proxies loaded the same FiestaGlobalQueue build. The update moves
+  arrival and departure writes off proxy callbacks and preserves their order
+  across reconnects. A delayed-coordinator regression, coordinator unit tests,
+  and an isolated two-admission capacity test passed locally.
+- A temporary Java protocol client completed a game-to-queue-to-game round trip
+  through each route after rollout. The temporary account and its generated
+  files were removed. This checks the tested Java path, including a single
+  account on each route. It does not establish player latency under load or
+  authenticated Bedrock gameplay.
+- The [Queue Bridge source PR](https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2)
+  remains open. Its four hosted Python checks passed. The Java and capacity
+  checks were run locally.
+- At 19:01, Spark reported 20 TPS and 0.4 ms one-minute p95 tick duration
+  during an idle sample. Chunky reported no tasks. Production world-tier
+  eviction and offload remain disabled. The shared Luna quota and real-client
+  Bedrock checks remain open.
+
 ## Live checks and isolated storage safety — 2026-12-15 17:17–17:44 IST
 
 - The main game and queue admission threshold were set to 20. The waiting server remains at 100, the public listing hides the maximum, and view and simulation distances remain 32. A guarded restart completed with no players connected at the final check. The game recorded one automatic restart during the stop race. A graceful-stop helper was installed and tested with a disposable service. The live helper has not yet been exercised by a later restart.
