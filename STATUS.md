@@ -13,8 +13,14 @@
   establish a session on either route.
 - The chat notice plugin is loaded on the game and queue. It describes public
   chat review and possible MOTD use. Private chat is excluded from its archive
-  and is not end-to-end encrypted. The public archive had no entries at this
-  check, so live public-message capture was not confirmed.
+  and is not end-to-end encrypted. A disposable Paper test confirmed public
+  capture and private-message exclusion. The live archive had no entries at
+  this check, so live public-message capture was not confirmed.
+- A repeat signaling check at 09:20 IST had zero successful external TCP
+  connections out of three and observed no incoming connection attempts on
+  the host. The cloud ingress configuration could not be read with the current
+  account. An authorized cloud administrator needs to check the attached
+  network rules.
 - The game, proxy, queue and global queue were active with zero recorded
   systemd restarts. Backup and Chunky guard timers were active. Production
   world offload and eviction remain disabled.
