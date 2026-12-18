@@ -11,21 +11,27 @@ from pathlib import Path
 ACCESS_MARKER = re.compile(r"r\.-?\d+\.-?\d+\.touch")
 
 
-def mount_paths(mountinfo: str) -> set[Path]:
+def mount_paths(mountinfo: str) -> dict[Path, str]:
     def unescape(value: str) -> str:
         return re.sub(r"\\([0-7]{3})", lambda match: chr(int(match[1], 8)), value)
 
-    return {Path(unescape(line.split()[4])) for line in mountinfo.splitlines() if line}
+    paths = {}
+    for line in mountinfo.splitlines():
+        fields, filesystem = line.split(" - ", 1)
+        paths[Path(unescape(fields.split()[4]))] = filesystem.split()[0]
+    return paths
 
 
-def check_worlds(roots: list[Path], mounts: set[Path]) -> None:
+def check_worlds(roots: list[Path], mounts: dict[Path, str]) -> None:
     def failed(error: OSError) -> None:
         raise error
 
     for root in roots:
         if not root.is_absolute() or root.resolve(strict=True) != root or not root.is_dir():
             raise ValueError("world root is missing or linked")
-        if any(mount == root or root in mount.parents for mount in mounts):
+        if any(mount == root or root in mount.parents or
+               (mount in root.parents and (kind == "fuse" or kind.startswith("fuse.")))
+               for mount, kind in mounts.items()):
             raise ValueError("world contains a mount; a tier-aware export is required")
         for directory, dirs, files in os.walk(root, onerror=failed, followlinks=False):
             directory = Path(directory)
