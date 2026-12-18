@@ -1,5 +1,23 @@
 # FiestaSMP status
 
+## Dedicated offload storage — 2026-12-18 09:27–09:45 IST
+
+- A dedicated 30 GB filesystem now caps the offload folder. The shared host's
+  account-wide and system-wide quotas were left unchanged. The cap covers the
+  dedicated folder only. Existing proxy and backup files are outside it.
+- A synthetic bundle was uploaded, verified and recalled through the dedicated
+  volume. A disposable Paper client test passed. This measures a local test
+  client and leaves real-player latency unverified.
+- The isolated runtime now discovers new regions under writer guards and stops
+  scheduling when guard handling is uncertain. The Go race suite, vet and both
+  hosted checks passed for the latest draft by 09:48.
+- Production offload and eviction remain disabled. The live server still needs
+  the reviewed Paper build, a safe world-layout migration and a verified
+  recovery plan before a monitored pilot. No live world files were moved.
+- At 09:45, the game, proxy and both queue services were active with zero
+  recorded systemd restarts. The backup checkpoint at 07:18 was published;
+  independent full-archive integrity and restore validation remain open.
+
 ## Safety and route recheck — 2026-12-18 02:43–02:54 IST
 
 - A Java protocol client completed login and game → queue → game on both
