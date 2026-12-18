@@ -2,7 +2,7 @@
 
 The inventory records jars found on Fiesta. These links point to project source or publisher pages, not to Fiesta's private configuration. Download each plugin from its publisher and check its license and version compatibility. No third-party jars are included in this repository.
 
-Links were checked on 2026-11-24. Where the jar declares a website, the link follows that metadata. A similar name alone is not enough to identify a plugin.
+Existing links were checked on 2026-11-24. The FiestaPlantTop source link was verified on 2026-12-14. Where the jar declares a website, the link follows that metadata. A similar name alone is not enough to identify a plugin.
 
 | Plugin | Project source or publisher |
 | --- | --- |
@@ -19,6 +19,7 @@ Links were checked on 2026-11-24. Where the jar declares a website, the link fol
 | FiestaGlobalQueue | [FiestaQueueBridge](https://github.com/open-fiestasmp/FiestaQueueBridge) |
 | FiestaQueueHold | [FiestaQueueHold source](https://github.com/open-fiestasmp/FiestaQueueHold) |
 | FiestaPhysicalMarket | [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket) |
+| FiestaPlantTop | [FiestaPlantTop source](https://github.com/open-fiestasmp/FiestaPlantTop) |
 | FiestaSpawnGuard | [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard) |
 | Geyser-Velocity | [Geyser](https://github.com/GeyserMC/Geyser) |
 | floodgate | [Floodgate](https://github.com/GeyserMC/Floodgate) |

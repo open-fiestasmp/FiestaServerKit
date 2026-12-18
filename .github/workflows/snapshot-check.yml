@@ -1,0 +1,30 @@
+name: Snapshot verifier tests
+
+on:
+  pull_request:
+    paths:
+      - examples/world-snapshot-check/**
+      - examples/systemd-backup/*world*tier*.py
+      - .github/workflows/snapshot-check.yml
+  push:
+    branches: [main]
+    paths:
+      - examples/world-snapshot-check/**
+      - examples/systemd-backup/*world*tier*.py
+      - .github/workflows/snapshot-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v
+        working-directory: examples/world-snapshot-check
+      - run: python3 -B -m unittest -v test_world_tier_backup.py
+        working-directory: examples/systemd-backup
