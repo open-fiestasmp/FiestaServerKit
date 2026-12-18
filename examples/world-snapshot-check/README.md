@@ -24,3 +24,18 @@ This proves the downloaded ZIP matches the tagged Git objects. It does not
 prove that a snapshot contains every live-world change, that Minecraft can
 load every chunk, or that an entire restore was rehearsed. Test restoration in
 a separate server directory before relying on a snapshot for recovery.
+
+## Check a later snapshot's changed files
+
+Once a base snapshot has passed the full ZIP check, use its recorded commit
+to verify the changed Git blobs in a later snapshot without downloading the
+whole world again.
+
+```sh
+python3 -B check_delta.py open-fiestasmp/world BASE_TAG NEW_TAG --base-commit BASE_COMMIT
+```
+
+The tool checks both tags again after downloading the changed blobs. Keep the
+base verification result and its commit. This checks Git content, including
+which files were removed, and does not verify the new ZIP's CRC or prove that
+the snapshot can be restored.

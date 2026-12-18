@@ -240,7 +240,15 @@ def verify(source, manifest):
 
 
 def github(path):
-    result = subprocess.run(["gh", "api", "--method", "GET", path], capture_output=True, text=True, check=True)
+    for attempt in range(3):
+        try:
+            result = subprocess.run(["gh", "api", "--method", "GET", path], capture_output=True,
+                                    text=True, check=True, timeout=60)
+            break
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
     return json.loads(result.stdout)
 
 
