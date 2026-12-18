@@ -1,5 +1,21 @@
 # FiestaSMP status
 
+## Snapshot verification — 2026-12-18 11:45 IST
+
+- All four `snapshot-2026-12-18-1` source ZIPs passed a complete streamed
+  CRC and Git blob comparison. Maintenance, End, Nether and Overworld each
+  finished by 11:45 IST. ZIP directory records and the tagged Git trees were
+  checked as well. No world archive was extracted on the production disk.
+- A disposable Paper instance loaded a known saved Overworld chunk from the
+  snapshot and returned the expected block. A full-world restore and actual
+  player recovery have not been verified.
+- The backup preflight now refuses mounted worlds, remote markers and
+  unrecognized tier state. This prevents an ordinary local snapshot from
+  silently omitting remote-only regions. A coordinated tier-aware export is
+  still needed before enabling offload in production.
+- Production offload and eviction remain disabled. The dedicated shared-host
+  folder remains capped at 30 GB.
+
 ## Guarded layout rehearsal — 2026-12-18 10:37 IST
 
 - The dedicated offload folder has a verified 30 GB cap. Other shared-host

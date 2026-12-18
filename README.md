@@ -11,6 +11,7 @@ A starting point for a Java Paper server, plus an inventory of what Fiesta was r
 - [Chunky admission hold](examples/chunky-admission/README.md): use a file lock to hold new tasks in the Fiesta Chunky fork.
 - [DeluxeMenus pages](examples/deluxemenus/README.md): register a `/shop` menu and link it to a second page.
 - [systemd world-backup units](examples/systemd-backup/README.md): a timer and a sandboxed one-shot service for a backup script.
+- [World snapshot verification](examples/world-snapshot-check/README.md): check a GitHub source ZIP against its tagged Git tree without extracting it.
 - [Fiesta stack](STACK.md): what the hosts were running when checked.
 - [Performance notes](PERFORMANCE.md): a few things to watch when tuning.
 
