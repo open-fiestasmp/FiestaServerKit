@@ -1,14 +1,15 @@
 # FiestaSMP status
 
-## Backup and guarded offload — 2026-12-18 13:52 IST
+## Backup and guarded offload — 2026-12-18 14:05 IST
 
 - The guarded incremental backup published `snapshot-2026-12-18-2` to all
   four world repositories. Automatic saving was confirmed enabled before
   publication began. The backup service exited successfully.
 - The new tags match their repository heads. All 93 changed Git blobs were
   downloaded and verified against their Git hashes. Unchanged entries match
-  the previous snapshot's Git tree. The new ZIPs have not had a full CRC
-  check or a full restore rehearsal.
+  the previous snapshot's Git tree. A disposable Paper server loaded a known
+  saved chunk from the new snapshot and verified its expected block. The new
+  ZIPs have not had a full CRC check or a full-world restore rehearsal.
 - The dedicated offload folder remains capped at 30 GB. The isolated daemon
   passed its tests, a Paper snapshot restore and a synthetic remote-storage
   round trip. The [daemon draft](https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3)
