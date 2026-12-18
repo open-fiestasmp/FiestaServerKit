@@ -13,16 +13,16 @@
   against the earlier checked base; the new ZIPs have no full CRC check.
 - The [daemon draft](https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3)
   and [Paper draft](https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/2)
-  remain open. The earlier daemon revision and the current Paper revision
-  passed hosted checks. The newest daemon revision was pushed at 21:40 IST
-  and its hosted checks were still running when last checked.
+  remain open. Both revisions passed their hosted checks at 21:59 IST.
+  Neither draft has an independent review or production deployment.
 - A disposable Paper/FUSE/SFTP round trip through the dedicated volume
   passed at 21:05 IST. A separate restored Paper fixture verified blocks,
   entities, POI and oversized chunks at 20:50 IST. Isolated service startup,
   shutdown, restart and disabled-pilot refusal also passed.
-- A candidate offline incremental exporter and Python staging integration
-  passed disposable checks at 21:37 IST. The Go race suite, vet and Python
-  tests passed. This path is not installed in the live backup timer.
+- A candidate offline incremental exporter and Python capture, publication
+  handoff and cleanup passed a disposable rehearsal at 21:57 IST. Publication
+  was mocked in the rehearsal. The Go race suite, vet and Python tests passed.
+  This path is not installed in the live backup timer.
   A coordinated backup workflow and independent recovery rehearsal remain
   necessary before mounting production worlds.
 - Production offload and eviction remain disabled. The live Paper process
@@ -30,8 +30,11 @@
   mounted worlds. No live world regions were moved. A reviewed deployment,
   stopped-writer migration, recovery plan and monitored pilot remain.
   Real-player cold-load latency is unverified.
-- At 21:37 IST the game, proxy and both queue services were active with zero
+- At 21:58 IST the game, proxy and both queue services were active with zero
   recorded systemd restarts. The world-tier service was inactive.
+- Old isolated test fixtures were preserved as verified archives to recover
+  space. Root free space returned above the 15 GiB reserve at 21:55 IST.
+  The remaining margin is small and needs monitoring.
 
 ## Backup and guarded offload — 2026-12-18 14:05 IST
 
