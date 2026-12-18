@@ -1,5 +1,23 @@
 # FiestaSMP status
 
+## Guarded layout rehearsal — 2026-12-18 10:37 IST
+
+- The dedicated offload folder has a verified 30 GB cap. Other shared-host
+  files and quotas remain unchanged.
+- A copied world bundle passed a verified round trip through the dedicated
+  volume. The full Go race suite, vet and disposable Paper/FUSE/SFTP test passed.
+  The layout test exercised forward moves and rollback before guarded recall.
+- The [daemon draft](https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3)
+  now includes resumable offline directory moves and avoids hashing all
+  unindexed regions at startup. Both hosted checks passed for the latest
+  revision at 10:37 IST.
+- Production eviction and offload remain disabled. No live world directories
+  were moved. A reviewed Paper deployment, independently verified recovery
+  backup and monitored pilot are still required. Real-player recall latency
+  remains unverified.
+- At 10:35 IST the game, proxy, queue and coordinator services were active
+  with zero recorded systemd restarts. The world-tier service was inactive.
+
 ## Dedicated offload storage — 2026-12-18 09:27–09:45 IST
 
 - A dedicated 30 GB filesystem now caps the offload folder. The shared host's
