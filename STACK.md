@@ -1,5 +1,21 @@
 # FiestaSMP stack snapshot
 
+## Isolated offload verification — 2026-12-21 04:06 IST
+
+- The disposable Paper/FUSE test passed a guarded move and cold recall
+  through the dedicated SFTP volume. The recall took about 10 seconds in this
+  synthetic test. It does not measure real-player latency.
+- The standalone SFTP round trip and the Go race suite also passed. An earlier
+  quota check failed once, and two earlier runtime attempts were blocked by
+  test-environment restrictions. The cause of the intermittent quota check
+  failure remains unverified.
+- Production offload and eviction remain disabled. Draft review, a validated
+  recovery point, a stopped-writer migration and a monitored pilot remain
+  outstanding. The world snapshot is still staging and has not been published.
+- The game, proxy and both queues were active with zero recorded systemd
+  restarts at 04:05 IST. The local status checks reported no players at that
+  time. Root storage was at 92% used, with about 17 GiB available.
+
 ## Main capacity, storage and backups — 2026-12-21 03:22 IST
 
 - The main server now has 5 slots. Both queue edges and the shared coordinator
