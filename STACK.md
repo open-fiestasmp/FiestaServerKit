@@ -1,5 +1,26 @@
 # FiestaSMP stack snapshot
 
+## Main capacity, storage and backups — 2026-12-21 03:22 IST
+
+- The main server now has 5 slots. Both queue edges and the shared coordinator
+  use the same limit. The waiting server remains at 100 and the public listing
+  hides the maximum. The game and proxy services were active after the change.
+- The old spawn-trust plugin and its commands have been retired. LandClaim
+  remains installed. Unclaimed areas do not inherit the old spawn protection.
+- A guarded incremental world snapshot is staging. It has not yet been
+  published or independently restore-tested. The scheduled backup previously
+  timed out waiting for a quiet window. Autosave recovery remains guarded.
+- The dedicated offload volume has a verified 100 GB cap. Files outside the
+  volume are included in application-level accounting but do not share that
+  filesystem cap. Production offload and eviction remain disabled.
+- The WorldTier and Paper safety changes are still in draft reviews. Hosted
+  checks passed for the checked revisions. A validated recovery point,
+  reviewed deployment, stopped-writer layout migration and monitored pilot
+  remain necessary. Chunky generation is held.
+- Regenerable build caches and unused Codex runtime copies were cleared.
+  Active runtimes, conversation history, live world data, and recovery
+  databases were preserved.
+
 ## Queue and retired spawn guard — 2026-12-21 01:30 IST
 
 Both proxies and the shared coordinator run the queue capacity update. Java
