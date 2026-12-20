@@ -20,7 +20,6 @@ Existing links were checked on 2026-11-24. The FiestaPlantTop source link was ve
 | FiestaQueueHold | [FiestaQueueHold source](https://github.com/open-fiestasmp/FiestaQueueHold) |
 | FiestaPhysicalMarket | [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket) |
 | FiestaPlantTop | [FiestaPlantTop source](https://github.com/open-fiestasmp/FiestaPlantTop) |
-| FiestaSpawnGuard | [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard) |
 | Geyser-Velocity | [Geyser](https://github.com/GeyserMC/Geyser) |
 | floodgate | [Floodgate](https://github.com/GeyserMC/Floodgate) |
 | GrimAC | [Grim](https://github.com/GrimAnticheat/Grim) |

@@ -1,5 +1,18 @@
 # FiestaSMP stack snapshot
 
+## Queue and retired spawn guard — 2026-12-21 01:30 IST
+
+Both proxies and the shared coordinator run the queue capacity update. Java
+protocol clients completed registration, queue transfer and reconnect through
+both routes. The four local game and proxy/queue services were active with
+zero recorded restarts. Real Bedrock gameplay and player cold-load latency
+remain unverified.
+
+FiestaSpawnGuard is no longer installed. Its namespaced commands do not
+resolve, and LuckPerms has no entries for its three permission nodes. LandClaim
+remains installed. The old guard's source and rollback files were retained.
+Production world-tier eviction and offload remain disabled.
+
 ## Land claims and runtime — 2026-12-20 23:02 IST
 
 The game server restarted after the legacy spawn guard was archived. Paper logged that LandClaim loaded the saved claims. The old guard radius no longer applies, so unclaimed areas are outside LandClaim protection. An isolated test verified claim ownership and trust permissions. A live player trust test remains unverified.

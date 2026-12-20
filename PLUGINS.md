@@ -42,7 +42,7 @@ At 06:12 IST on 2026-12-11, all seven Oracle proxy JARs and all seven Oracle que
 
 At 08:53 IST on 2026-12-11, all seven Luna proxy and seven Luna queue plugin JARs matched the live files by filename and SHA-256 over a strict host-key-pinned, read-only connection. The Luna queue inventory includes SkinsRestorer 15.12.7. This verifies files on disk, not plugin health.
 
-Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaPlantTop](https://github.com/open-fiestasmp/FiestaPlantTop), [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold), and [FiestaSpawnGuard](https://github.com/open-fiestasmp/FiestaSpawnGuard). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
+Get third-party plugins from their official publishers and check licenses and compatibility before using them. The following custom projects are available separately: [AgyBridge](https://github.com/open-fiestasmp/AgyBridge), [FiestaChatArchive](https://github.com/open-fiestasmp/FiestaChatArchive), [FiestaFlightGuard](https://github.com/open-fiestasmp/FiestaFlightGuard), [FiestaGlobalQueue](https://github.com/open-fiestasmp/FiestaQueueBridge), [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket), [FiestaPlantTop](https://github.com/open-fiestasmp/FiestaPlantTop), and [FiestaQueueHold](https://github.com/open-fiestasmp/FiestaQueueHold). The AgyBridge and FiestaChatArchive repositories omit Fiesta-specific locations or paths; their published builds therefore differ from the installed jars. This inventory includes no plugin binaries, configs, or player databases.
 
 ## PlaceholderAPI expansions
 
@@ -107,7 +107,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
 | `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.2-b1336 (git-master-418025b)` | `2627f361bad28da3f8cc6e6c8a96afc11be979c9ce3898714ec8c48bc5261a64` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
-| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `654cfa478a441a3365381d555fbb20cfd1671074646554ba3f0680c06fe1ab0f` |
+| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `93dfdcf76cd87851650f9d185545d8997a877fda8922d141ffa65c65dade7d22` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
 | `minimotd-velocity.jar` | MiniMOTD | `2.2.5` | `b5d01ae7596b951f842d105d8a70552bf75761ced2bd413739d627c59b058ed5` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
@@ -131,7 +131,7 @@ SpearAttributeSwapFixer is a third-party server-side plugin. Its upstream source
 | `AuthMe-6.0.1-Velocity.jar` | AuthMe Velocity | `6.0.1-b2770` | `d2e511398e4a8bbecd38e9434a98610cc8fa081462df687efb04682e24939e6e` |
 | `Geyser-Velocity.jar` | Geyser-Velocity | `2.12.2-b1335 (git-master-fcf0915)` | `6036d2cd6325f48b97a7a33dc0edadd150b862750f4c0202082578183f908401` |
 | `ajQueue.jar` | ajQueue | `2.9.1-b276` | `0e90e946b98ba9bd9aea0dbf97c2b8b9599e96ae8821e559b253f0c59a54a8c7` |
-| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `654cfa478a441a3365381d555fbb20cfd1671074646554ba3f0680c06fe1ab0f` |
+| `fiesta-global-queue.jar` | FiestaGlobalQueue | `0.1.0-dev` | `93dfdcf76cd87851650f9d185545d8997a877fda8922d141ffa65c65dade7d22` |
 | `floodgate-velocity.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `649835022de37ff09255fc626d4bfe7bc2a3b926d07b0dfaf1f51e12bf37001d` |
 | `minimotd-velocity.jar` | MiniMOTD | `2.2.5` | `b5d01ae7596b951f842d105d8a70552bf75761ced2bd413739d627c59b058ed5` |
 | `SkinsRestorer.jar` | SkinsRestorer | `15.12.6` | `a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c` |
