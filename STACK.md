@@ -1,5 +1,11 @@
 # FiestaSMP stack snapshot
 
+## Land claims and runtime — 2026-12-20 23:02 IST
+
+The game server restarted after the legacy spawn guard was archived. Paper logged that LandClaim loaded the saved claims. The old guard radius no longer applies, so unclaimed areas are outside LandClaim protection. An isolated test verified claim ownership and trust permissions. A live player trust test remains unverified.
+
+The game, proxy and queue services were running at the check. Production world offload and eviction remain disabled. The scheduled backup was waiting for a quiet window. See [the inventory](PLUGINS.md) for current plugin hashes.
+
 ## Guarded layout rehearsal — 2026-12-18 10:37 IST
 
 - The dedicated offload folder has a verified 30 GB cap without changing

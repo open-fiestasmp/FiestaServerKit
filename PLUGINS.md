@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+Inventory checked on 2026-12-20 23:02 IST. The tables match 29 Oracle game, 7 Oracle proxy, 7 Oracle queue, 13 expansion and 14 Luna proxy/queue JARs by filename and SHA-256. Paper separately logged that LandClaim loaded the saved claims after the old spawn guard was removed. FiestaPlantTop is also absent from the game plugin directory.
+
 At 22:40 IST on 2026-12-17, the installed Currency expansion was checked against the private source and its JAR hash. The table below records the updated hash.
 
 On 2026-12-17 at 19:00 IST, all 72 installed plugin and expansion JARs
@@ -80,8 +82,6 @@ These 13 expansion JARs are listed separately from the server, proxy, and queue 
 | `FiestaChatArchive.jar` | FiestaChatArchive | `2.0.0` | `707c4def2894a83740166946051079a4129330d1f46ecb8547a8a800e6315c3d` |
 | `FiestaFlightGuard.jar` | FiestaFlightGuard | `1.2.0` | `7c34c94c1e08f3e6e9fc720dc12d543d87ec0d2fd5609f3cbcb6649e4a8a2706` |
 | `FiestaPhysicalMarket.jar` | FiestaPhysicalMarket | `0.3.1` | `4bf502eea08cde1021eb6ef87de96891b2561bca9d8e5bec8d3e545ae5d0f4db` |
-| `FiestaPlantTop.jar` | FiestaPlantTop | `1.1.0` | `c0e571a341b9ad31442c69f86c55c506d1e762911ced445e1ca124d88274b533` |
-| `FiestaSpawnGuard.jar` | FiestaSpawnGuard | `1.0.7` | `9974f07e366ceba76623658f6cd281d45dad65cdcc0e6ed38b5c65c548154021` |
 | `floodgate-spigot.jar` | floodgate | `2.2.5-SNAPSHOT (b141-81b65cc)` | `21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e` |
 | `GrimAC.jar` | GrimAC | `2.3.74` | `3ac71c0b6ef8ab586c1dd3ab4c0b3254394ef39d048e4985efb2898b9fef628c` |
 | `LandClaimPlugin-4.0.0.jar` | LandClaimPlugin | `4.0.0` | `1c08a178d8d1170615fe1f3de6a2add6a000af66435b3392cdedcb679eec6969` |
