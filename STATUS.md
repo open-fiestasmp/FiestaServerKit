@@ -1,14 +1,15 @@
 # FiestaSMP status
 
-## Snapshot verification — 2026-12-21 15:53 IST
+## Snapshot verification — 2026-12-21 16:15 IST
 
 - The four `snapshot-2026-12-21-1` tags were checked against the pinned,
   fully verified `snapshot-2026-12-18-2` Git trees. All 1,481 changed Git
   blobs matched their declared sizes and hashes. The tags were rechecked
   after verification. Removed paths were accounted for in the tree comparison.
-- The maintenance ZIP passed its full integrity check at 15:06. The other
-  three ZIPs have not passed full ZIP checks. A sampled Overworld chunk loaded
-  in an isolated Paper restore at 14:58. A full-world restore remains untested.
+- The maintenance and End ZIPs passed full streamed integrity checks at 15:06
+  and 16:15 respectively. Nether and Overworld remain unverified by full ZIP
+  checks. The guarded checker is working through them one at a time. A
+  sampled Overworld chunk loaded in an isolated Paper restore at 14:58. A full-world restore remains untested.
 - The game, proxy and both queues were active at 15:53. Their recorded
   restart counts were 2, 0, 1 and 0 respectively. The local status check
   reported no players at 15:53.
