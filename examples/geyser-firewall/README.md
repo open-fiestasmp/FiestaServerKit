@@ -53,3 +53,17 @@ When testing from the server itself, local NAT can return a UDP reply from a
 different address. The checker reports that separately because it cannot
 confirm public reachability. Repeat the check from another network before
 changing firewall rules.
+
+To check Java status, Geyser signaling and RakNet together, run
+
+```sh
+python3 -B check_public_routes.py play.example.com
+```
+
+The check makes three attempts per endpoint and reports each result separately.
+Its elapsed times include the full status exchange. They do not measure gameplay
+latency. The GitHub Actions **Public route check** runs from an external runner
+for changes in this directory and can be run manually from the default branch.
+It reports a failure if any attempt fails. The runner's network may restrict
+UDP, so confirm failures from another network before changing production.
+WebRTC and authenticated gameplay still need a real Bedrock client.

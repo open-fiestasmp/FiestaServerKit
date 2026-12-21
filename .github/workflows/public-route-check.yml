@@ -1,0 +1,39 @@
+name: Public route check
+
+on:
+  pull_request:
+    paths:
+      - examples/geyser-firewall/**
+      - .github/workflows/public-route-check.yml
+  push:
+    branches: [main]
+    paths:
+      - examples/geyser-firewall/**
+      - .github/workflows/public-route-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v
+        working-directory: examples/geyser-firewall
+
+  public-status:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B check_public_routes.py fiesta.debarkak.xyz
+        working-directory: examples/geyser-firewall
