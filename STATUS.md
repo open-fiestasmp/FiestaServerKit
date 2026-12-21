@@ -1,5 +1,23 @@
 # FiestaSMP status
 
+## Cold recall and connection checkpoint — 2026-12-22 00:03 IST
+
+- The isolated Paper/FUSE test passed with the dedicated remote volume.
+  With a pre-generated seven-by-seven chunk area, a loopback Java client
+  received the target chunk 7.7 seconds after the teleport request. Paper's
+  send event preceded receipt by 10 ms. This synthetic test excludes a
+  player's internet connection and does not establish production latency.
+- The daemon's Go race suite and vet passed. Production offload and eviction
+  remain disabled. Independent review, a verified recovery plan, a
+  stopped-writer migration and a monitored pilot remain.
+- A Java test client completed login, queue transfer, return and reconnect at
+  23:49 IST. The temporary account and generated files were removed. Bedrock
+  status responses have been observed, but authenticated Bedrock gameplay
+  remains unverified.
+- Full archive integrity checks passed for the End, Nether and maintenance.
+  The guarded Overworld check is still running. A sampled restore passed.
+  A full-world restore remains unverified.
+
 ## Guarded recall and archive checkpoint — 2026-12-21 22:11 IST
 
 - The daemon's draft recall change passed the Go race suite and vet. A
