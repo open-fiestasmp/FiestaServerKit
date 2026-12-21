@@ -1,5 +1,30 @@
 # FiestaSMP status
 
+## Guarded backup and route checks — 2026-12-21 14:34 IST
+
+- Public snapshot staging finished at 13:57. The new snapshot has yet to
+  be captured and published. Staged data alone does not constitute a
+  consistent restore point. Full ZIP integrity and restore checks remain.
+- Backend status pings repeatedly prevented a quiet capture window.
+  A revised guard passed its tests and now tolerates loopback-only backend
+  status traffic while retaining player and ingress checks. Capture still
+  requires a stable quiet window and automatically restores saving.
+- The game, proxy and both queue services were active at 14:30. Their
+  recorded restart counts were 2, 0, 1 and 0 respectively. A disk reserve
+  guard is active. The game service had an earlier memory-related restart.
+- Java login, queue transfer and reconnect passed through both routes at
+  13:39–13:40 using test clients. Host-to-host status round trips were
+  roughly 240–250 ms. These checks do not establish player gameplay ping.
+  External Java checks passed; external Bedrock signaling checks timed out.
+  Authenticated Bedrock gameplay and its route remain unverified.
+- Production world offload and eviction remain disabled. Isolated
+  Paper, storage and recovery tests passed. Reviewed deployment, a verified
+  recovery point, a stopped-writer migration and a monitored pilot remain.
+  Chunky generation is held.
+- The dedicated shared-host volume has a 100 GB cap. Other shared-host
+  files remain outside that volume. Local disk space remains under pressure
+  and is monitored by the reserve guard.
+
 ## Isolated offload verification — 2026-12-21 04:06 IST
 
 - The disposable Paper/FUSE test passed a guarded move and cold recall
