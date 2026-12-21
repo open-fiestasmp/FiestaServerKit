@@ -1,5 +1,26 @@
 # FiestaSMP stack snapshot
 
+## Storage safeguards and backup staging — 2026-12-21 11:50 IST
+
+The game, proxy and both queue services were active. Their recorded automatic
+restart counts were 2, 0, 1 and 0 respectively. The new disk guard is active
+with no recorded restarts. It requests a clean game stop below its emergency
+reserve and blocks game starts until the start reserve is available. Its
+stop path was checked with a disposable service.
+
+The guarded snapshot pipeline is staging public changes. It has not published
+a new release or captured a new recovery point. Capture waits for sufficient
+free space, available memory and an empty server. The most recent public
+releases remain the December 18 snapshots. The pipeline keeps its staging
+journal for recovery after an interruption.
+
+Production world offload and eviction remain disabled. The dedicated remote
+volume has a verified cap. The [daemon draft](https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3)
+and [Paper draft](https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/2)
+have passing checks for their reviewed revisions. Deployment, a verified
+recovery point, an offline layout migration and a monitored pilot remain
+outstanding. Low local free space continues to block rollout.
+
 ## Runtime and storage checkpoint — 2026-12-21 10:20 IST
 
 The game, proxy and both queue services were active at the check. Their recorded automatic restart counts were 2, 0, 1 and 0 respectively. The game reported 20 TPS in the 10:00 IST sample. This was a low-load sample.

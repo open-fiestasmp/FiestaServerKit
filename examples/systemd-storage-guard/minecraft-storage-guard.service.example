@@ -1,0 +1,19 @@
+[Unit]
+Description=Protect Minecraft world saves when storage runs low
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B /opt/minecraft/backup/check-space.py --path / --service minecraft.service --stop-mib 1536 --start-mib 3072 --interval 5
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=64M
+CPUQuota=5%
+
+[Install]
+WantedBy=multi-user.target
