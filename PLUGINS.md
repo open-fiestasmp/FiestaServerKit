@@ -1,5 +1,7 @@
 # fiesta plugin inventory
 
+The 2026-12-21 10:20 IST read-only check matched all 70 installed plugin and expansion JARs to the tables by filename and SHA-256. This checks files on disk.
+
 Inventory checked on 2026-12-20 23:02 IST. The tables match 29 Oracle game, 7 Oracle proxy, 7 Oracle queue, 13 expansion and 14 Luna proxy/queue JARs by filename and SHA-256. Paper separately logged that LandClaim loaded the saved claims after the old spawn guard was removed. FiestaPlantTop is also absent from the game plugin directory.
 
 At 22:40 IST on 2026-12-17, the installed Currency expansion was checked against the private source and its JAR hash. The table below records the updated hash.

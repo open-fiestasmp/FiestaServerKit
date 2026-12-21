@@ -1,5 +1,13 @@
 # FiestaSMP stack snapshot
 
+## Runtime and storage checkpoint — 2026-12-21 10:20 IST
+
+The game, proxy and both queue services were active at the check. Their recorded automatic restart counts were 2, 0, 1 and 0 respectively. The game reported 20 TPS in the 10:00 IST sample. This was a low-load sample.
+
+Production world offload and eviction remain disabled. Chunky reported no tasks running. The dedicated remote allocation passed its quota check. The local free-space reserve remains below the rollout threshold. The latest public world releases are still the December 18 snapshots; a guarded staging job is in progress, with publication and a fresh recovery capture still pending.
+
+The guarded daemon and Paper changes remain in draft review. Their checked CI runs passed. A reviewed build, verified recovery point, stopped-writer layout migration and monitored pilot remain necessary. Full client latency and Bedrock gameplay remain unverified.
+
 ## Isolated offload verification — 2026-12-21 04:06 IST
 
 - The disposable Paper/FUSE test passed a guarded move and cold recall
