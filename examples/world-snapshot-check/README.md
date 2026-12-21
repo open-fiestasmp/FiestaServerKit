@@ -25,6 +25,11 @@ prove that a snapshot contains every live-world change, that Minecraft can
 load every chunk, or that an entire restore was rehearsed. Test restoration in
 a separate server directory before relying on a snapshot for recovery.
 
+When restoring the maintenance world, check its enabled datapacks in
+`level.dat`. A pack used by that world may be stored in the matching Overworld
+snapshot. Restore the required pack into the maintenance world's `datapacks`
+directory and check the startup log for missing-pack warnings.
+
 For unstable connections, add `--reconnect` to the full check. The reader
 reconnects with bounded retries, pins the response ETag and verifies the SHA-256
 of the already-read prefix before continuing. GitHub may ignore range requests,

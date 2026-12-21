@@ -1,5 +1,19 @@
 # FiestaSMP status
 
+## Snapshot integrity and maintenance restore — 2026-12-22 00:57 IST
+
+- All four ZIPs for `snapshot-2026-12-21-1` passed full streaming CRC and
+  Git-blob verification. End, Nether and maintenance passed on December 21.
+  Overworld passed at 00:47 IST on December 22.
+- The complete maintenance snapshot started and stopped cleanly in an isolated
+  Paper 1.21.11 server at 00:57 IST. Its level metadata referenced a datapack
+  included in the matching Overworld snapshot. Restoring that pack alongside
+  the maintenance files removed the missing-pack warning. The original level
+  metadata was retained.
+- The maintenance check did not test every chunk in play. A full isolated
+  restore of the main world and both dimensions remains unverified. Production
+  offload and eviction remain disabled.
+
 ## Cold recall and connection checkpoint — 2026-12-22 00:03 IST
 
 - The isolated Paper/FUSE test passed with the dedicated remote volume.
