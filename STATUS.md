@@ -1,10 +1,12 @@
 # FiestaSMP status
 
-## Guarded backup and route checks — 2026-12-21 14:34 IST
+## Guarded backup and route checks — 2026-12-21 14:52 IST
 
-- Public snapshot staging finished at 13:57. The new snapshot has yet to
-  be captured and published. Staged data alone does not constitute a
-  consistent restore point. Full ZIP integrity and restore checks remain.
+- The guarded capture published `snapshot-2026-12-21-1` for all four
+  worlds at 14:46. Automatic saving was confirmed enabled at 14:44 before
+  publication. The release tags and sample Git blobs were verified.
+  Sample region headers and compressed chunk payloads passed checks.
+  Full ZIP integrity and full-world restore checks remain open.
 - Backend status pings repeatedly prevented a quiet capture window.
   A revised guard passed its tests and now tolerates loopback-only backend
   status traffic while retaining player and ingress checks. Capture still
