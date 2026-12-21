@@ -1,5 +1,28 @@
 # FiestaSMP status
 
+## Snapshot and route checks — 2026-12-22 01:38 IST
+
+- All four source ZIPs for `snapshot-2026-12-21-1` passed full streamed CRC
+  and tagged Git blob checks. The Overworld finished at 00:47. An isolated
+  Paper server started and stopped with the complete maintenance snapshot
+  after restoring its companion datapack from the matching Overworld. One
+  saved chunk in each survival dimension also loaded with its expected block.
+  A full survival-world restore remains unverified.
+- The [external route check](https://github.com/open-fiestasmp/FiestaServerKit/actions/runs/50887124447)
+  ran twice, with the second attempt finishing at 01:37. Both runs passed
+  Java status and Bedrock RakNet status 3/3. Bedrock TCP signaling timed out
+  3/3 on each run. The unit tests passed, and the external check failed.
+  A short host capture saw the UDP probes and no matching signaling TCP
+  attempts during the second run. The local signaling listener responds.
+- Check the cloud ingress rules attached to the public instance, including
+  TCP 19132. The instance identity could not read those rules, so the exact
+  cloud-side cause remains unconfirmed. WebRTC and authenticated Bedrock
+  gameplay still need a client on another network.
+- The game, proxy and both queue services were active at 01:33, with restart
+  counters of 2, 0, 1 and 0 respectively. Production world offload and eviction
+  remain disabled. The isolated guarded transfer tests passed, and a reviewed
+  stopped-writer migration and monitored pilot remain outstanding.
+
 ## Snapshot integrity and maintenance restore — 2026-12-22 00:57 IST
 
 - All four ZIPs for `snapshot-2026-12-21-1` passed full streaming CRC and
