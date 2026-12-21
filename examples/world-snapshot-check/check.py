@@ -126,7 +126,7 @@ def check_payload(reader, method, compressed, expected_size, expected_sha):
     return crc
 
 
-def verify(source, manifest):
+def verify(source, manifest, end_of_stream=None):
     reader = Reader(source)
     entries, found = {}, set()
     paths = {}
@@ -222,7 +222,8 @@ def verify(source, manifest):
         raise Invalid("ZIP end record is missing")
     disk, central_disk, disk_count, count, size, offset, comment_len = reader.unpack("<4H2LH")
     reader.read(comment_len)
-    if source.read(1):
+    trailing = end_of_stream() if end_of_stream else source.read(1)
+    if trailing:
         raise Invalid("trailing ZIP data")
     if disk or central_disk or (disk_count != count and disk_count != 0xffff and count != 0xffff):
         raise Invalid("invalid ZIP disk or entry count")
@@ -285,6 +286,7 @@ def main():
     parser.add_argument("repo", help="GitHub owner/repository")
     parser.add_argument("tag", help="snapshot tag")
     parser.add_argument("--rate-mib", type=int, default=8, help="maximum download rate in MiB/s (default 8)")
+    parser.add_argument("--reconnect", action="store_true", help="replay and authenticate the stream after a network interruption")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repo):
         parser.error("expected owner/repository")
@@ -292,6 +294,15 @@ def main():
         parser.error("invalid tag or rate")
     commit, manifest = get_manifest(args.repo, args.tag)
     url = f"https://codeload.github.com/{args.repo}/zip/refs/tags/{args.tag}"
+    if args.reconnect:
+        from http_stream import ReconnectingStream
+        with ReconnectingStream(url, args.rate_mib * 1024**2) as source:
+            result = verify(source, manifest, source.finish)
+        current_commit, _ = get_manifest(args.repo, args.tag)
+        if current_commit != commit:
+            raise Invalid("tag changed during verification")
+        print(json.dumps({"repo": args.repo, "tag": args.tag, "commit": commit, **result}, sort_keys=True))
+        return
     process = subprocess.Popen(
         ["curl", "--fail", "--location", "--silent", "--show-error", "--limit-rate",
          f"{args.rate_mib}M", url], stdout=subprocess.PIPE,
@@ -314,6 +325,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (Invalid, OSError, subprocess.SubprocessError, UnicodeError, struct.error, zlib.error) as exc:
+    except (ValueError, OSError, subprocess.SubprocessError, struct.error, zlib.error) as exc:
         print(f"Verification failed: {exc}", file=sys.stderr)
         sys.exit(1)

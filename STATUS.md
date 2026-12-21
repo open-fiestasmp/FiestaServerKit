@@ -1,3 +1,21 @@
+## Guarded recovery and offload verification — 2026-12-21 18:42 IST
+
+- A disposable Paper runtime passed the guarded offload, cold recall and
+  retained-copy retirement test. The corrected daemon fixture and Go race
+  suite and vet passed. The daemon draft's two hosted checks passed.
+- Production offload and eviction remain disabled. The live Paper build
+  lacks the candidate controls. Independent review, a stopped-writer layout
+  migration and a monitored pilot are still needed.
+- The private encrypted historical database copy passed an independent
+  full-stream SHA-256 reconstruction check. Its verified duplicate was removed
+  from local storage. This does not validate a full-world restore.
+- The full ZIP checker is still processing the Nether and Overworld snapshots
+  in sequence. It pauses when the resource guard fails. Completed End and
+  maintenance checks remain the only retained full ZIP results.
+- The verifier now supports bounded reconnects with verified prefix replay.
+  Its unit tests and a small public archive check passed. A process restart
+  still starts the full check again.
+
 # FiestaSMP status
 
 ## Snapshot verification — 2026-12-21 16:15 IST

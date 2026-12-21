@@ -25,6 +25,17 @@ prove that a snapshot contains every live-world change, that Minecraft can
 load every chunk, or that an entire restore was rehearsed. Test restoration in
 a separate server directory before relying on a snapshot for recovery.
 
+For unstable connections, add `--reconnect` to the full check. The reader
+reconnects with bounded retries, pins the response ETag and verifies the SHA-256
+of the already-read prefix before continuing. GitHub may ignore range requests,
+so a reconnect can download the entire prefix again. The rate limit also applies
+to replayed bytes. A changed response or prefix stops verification. This only
+recovers within the running process. Restarting the command begins a new check.
+
+```sh
+python3 -B check.py open-fiestasmp/world snapshot-2026-12-18-1 --rate-mib 4 --reconnect
+```
+
 ## Check a later snapshot's changed files
 
 Once a base snapshot has passed a full archive and Git-tree check, use its
