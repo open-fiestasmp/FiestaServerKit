@@ -1,3 +1,27 @@
+# FiestaSMP status
+
+## Route and recovery checkpoint — 2026-12-21 19:06 IST
+
+- Java 26.2 login, game-to-queue-to-game transfer and reconnect passed
+  through both routes with disposable clients at 18:59–19:00. Test accounts
+  and their generated files were removed. These tests do not measure
+  external player latency. Bedrock status responded at 18:51, but full
+  authenticated Bedrock gameplay remains unverified.
+- At 19:05, Paper reported 20 TPS and 17.7 ms average tick time over one
+  minute. One player was online at the local check. The game, proxy and both
+  queue services were active, with recorded restart counts of 2, 0, 1 and 0.
+- The guarded offload and retained-copy retirement rehearsal passed on a
+  disposable Paper runtime. Daemon, WorldTier and Paper draft checks passed
+  at 19:05. Production offload and eviction remain disabled. Review, a
+  stopped-writer migration and a monitored pilot are still needed.
+- Full ZIP checks remain in progress. End and maintenance passed earlier;
+  Nether and Overworld have no completed full ZIP results yet. The guarded
+  checker replays a verified prefix after interruptions. A sampled restore
+  passed, while a full-world restore remains unverified.
+- An encrypted historical database copy passed independent reconstruction
+  and hash verification before its local duplicate was removed. The live
+  database was left intact.
+
 ## Guarded recovery and offload verification — 2026-12-21 18:42 IST
 
 - A disposable Paper runtime passed the guarded offload, cold recall and
@@ -16,7 +40,6 @@
   Its unit tests and a small public archive check passed. A process restart
   still starts the full check again.
 
-# FiestaSMP status
 
 ## Snapshot verification — 2026-12-21 16:15 IST
 
