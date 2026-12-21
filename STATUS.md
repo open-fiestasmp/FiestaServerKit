@@ -1,5 +1,21 @@
 # FiestaSMP status
 
+## Snapshot verification — 2026-12-21 15:53 IST
+
+- The four `snapshot-2026-12-21-1` tags were checked against the pinned,
+  fully verified `snapshot-2026-12-18-2` Git trees. All 1,481 changed Git
+  blobs matched their declared sizes and hashes. The tags were rechecked
+  after verification. Removed paths were accounted for in the tree comparison.
+- The maintenance ZIP passed its full integrity check at 15:06. The other
+  three ZIPs have not passed full ZIP checks. A sampled Overworld chunk loaded
+  in an isolated Paper restore at 14:58. A full-world restore remains untested.
+- The game, proxy and both queues were active at 15:53. Their recorded
+  restart counts were 2, 0, 1 and 0 respectively. The local status check
+  reported no players at 15:53.
+- The dedicated offload quota passed a fresh check at 15:31. Local free
+  space remains below the rollout reserve. Production offload and eviction
+  remain disabled, and Chunky generation remains held.
+
 ## Guarded backup and route checks — 2026-12-21 14:52 IST
 
 - The guarded capture published `snapshot-2026-12-21-1` for all four

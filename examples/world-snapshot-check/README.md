@@ -27,15 +27,21 @@ a separate server directory before relying on a snapshot for recovery.
 
 ## Check a later snapshot's changed files
 
-Once a base snapshot has passed the full ZIP check, use its recorded commit
-to verify the changed Git blobs in a later snapshot without downloading the
-whole world again.
+Once a base snapshot has passed a full archive and Git-tree check, use its
+recorded commit to verify changed Git blobs without downloading the whole
+world again.
 
 ```sh
 python3 -B check_delta.py open-fiestasmp/world BASE_TAG NEW_TAG --base-commit BASE_COMMIT
+python3 -B check_delta.py open-fiestasmp/world BASE_TAG NEW_TAG --base-commit BASE_COMMIT --checkpoint progress.json --rate-mib 8
 ```
 
 The tool checks both tags again after downloading the changed blobs. Keep the
 base verification result and its commit. This checks Git content, including
 which files were removed, and does not verify the new ZIP's CRC or prove that
 the snapshot can be restored.
+
+The optional checkpoint lets an interrupted run resume. Keep it in a trusted
+local directory because completed hashes are reused. It is bound to both
+resolved commits and tags. The rate limits aggregate download throughput
+across workers. Stop the check if live server load makes it unsafe.

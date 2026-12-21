@@ -1,5 +1,7 @@
 import hashlib
 import io
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -41,7 +43,8 @@ class DeltaTests(unittest.TestCase):
              patch.object(delta, "verify_blob") as verify, \
              patch.object(delta, "resolve", side_effect=["old", "new"]):
             result = delta.verify_delta("owner/repo", "base", "old", "next", 2)
-        verify.assert_called_once_with("owner/repo", 2, "b")
+        verify.assert_called_once()
+        self.assertEqual(verify.call_args.args[:3], ("owner/repo", 2, "b"))
         self.assertEqual(result["changed_files"], 2)
         self.assertFalse(result["zip_crc_checked"])
 
@@ -50,6 +53,34 @@ class DeltaTests(unittest.TestCase):
              patch.object(delta, "resolve", side_effect=["old", "changed"]):
             with self.assertRaisesRegex(delta.check.Invalid, "tag changed"):
                 delta.verify_delta("owner/repo", "base", "old", "next", 1)
+
+    def test_checkpoint_resumes_only_matching_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / "progress.json"
+            identity = {"repo": "owner/repo", "commit": "new"}
+            delta.write_checkpoint(checkpoint, identity, {"a"})
+            self.assertEqual(delta.read_checkpoint(checkpoint, identity, {"a", "b"}), {"a"})
+            with self.assertRaisesRegex(delta.check.Invalid, "different snapshot"):
+                delta.read_checkpoint(checkpoint, {"commit": "other"}, {"a"})
+            with self.assertRaisesRegex(delta.check.Invalid, "unknown blobs"):
+                delta.read_checkpoint(checkpoint, identity, {"b"})
+
+    def test_resume_skips_verified_blobs(self):
+        manifests = [("old", {"same": (1, "a")}),
+                     ("new", {"same": (1, "a"), "one": (2, "b"), "two": (3, "c")})]
+        identity = {"repo": "owner/repo", "base_tag": "base", "base_commit": "old",
+                    "tag": "next", "commit": "new"}
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / "progress.json"
+            delta.write_checkpoint(checkpoint, identity, {"b"})
+            with patch.object(delta.check, "get_manifest", side_effect=manifests), \
+                 patch.object(delta, "verify_blob") as verify, \
+                 patch.object(delta, "resolve", side_effect=["old", "new"]):
+                result = delta.verify_delta("owner/repo", "base", "old", "next", 2, checkpoint)
+            verify.assert_called_once()
+            self.assertEqual(verify.call_args.args[:3], ("owner/repo", 3, "c"))
+            self.assertEqual(delta.read_checkpoint(checkpoint, identity, {"b", "c"}), {"b", "c"})
+            self.assertEqual(result["verified_blobs"], 2)
 
 
 if __name__ == "__main__":
