@@ -1,5 +1,27 @@
 # FiestaSMP status
 
+## Guarded recall and archive checkpoint — 2026-12-21 22:11 IST
+
+- The daemon's draft recall change passed the Go race suite and vet. A
+  disposable Paper/FUSE test using the shared storage passed, including a
+  loopback Java client loading the expected block. The client received the
+  target chunk 22.5 seconds after login in this synthetic run. This does not
+  establish external player latency. The draft's two hosted checks passed.
+- Production offload and eviction remain disabled. The live Paper build lacks
+  the candidate controls. Independent review, a verified recovery plan, a
+  stopped-writer layout migration and a monitored pilot remain necessary.
+- The maintenance ZIP passed a fresh full check at 22:09. The End and Nether
+  ZIPs passed at 16:15 and 19:37 respectively. The Overworld check is running
+  with a resource guard. A sampled restore passed earlier. A full-world restore
+  remains unverified.
+- At 22:09 the game, proxy and both queue services were active with recorded
+  restart counts of 2, 0, 1 and 0. Paper reported 20 TPS and 0.4 ms average
+  tick time over one minute in that sample. The local status reported no
+  players at 22:08. These observations do not measure peak-load performance.
+- The archive reader now supports pausing without deliberately closing the
+  connection. A network failure still requires verified prefix replay.
+  The reader's 22 unit tests passed. Chunky generation remains held.
+
 ## Route and recovery checkpoint — 2026-12-21 19:06 IST
 
 - Java 26.2 login, game-to-queue-to-game transfer and reconnect passed

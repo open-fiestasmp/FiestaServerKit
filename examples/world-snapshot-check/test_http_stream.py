@@ -60,6 +60,36 @@ class StreamTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lacks an ETag"):
             self.verify([Response(self.raw, etag=None)])
 
+    def test_guard_pauses_without_restarting_replay(self):
+        class ShortResponse(Response):
+            def read(self, size):
+                return super().read(min(size, 5))
+
+        first = Response(self.raw, fail_at=30)
+        replay = ShortResponse(self.raw)
+        paused = False
+
+        def ready():
+            nonlocal paused
+            if replay.tell() >= 10 and not paused:
+                paused = True
+                return False
+            return True
+
+        with patch("http_stream.urllib.request.urlopen", side_effect=[first, replay]) as connect:
+            with ReconnectingStream("https://example.test/archive", 1024, ready, 0) as source:
+                self.assertEqual(check.verify(source, self.manifest, source.finish)["files"], 1)
+        self.assertTrue(paused)
+        self.assertEqual(connect.call_count, 2)
+
+    def test_guard_rechecks_before_reading(self):
+        response = Response(self.raw)
+        ready = iter([False, True, True])
+        with patch("http_stream.urllib.request.urlopen", return_value=response) as connect:
+            with ReconnectingStream("https://example.test/archive", 1024, lambda: next(ready), 30) as source:
+                self.assertEqual(source.read(1), self.raw[:1])
+        self.assertEqual(connect.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

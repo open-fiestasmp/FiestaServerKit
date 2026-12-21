@@ -11,11 +11,16 @@ ATTEMPTS = 6
 
 
 class ReconnectingStream:
-    def __init__(self, url, rate):
+    def __init__(self, url, rate, ready=None, guard_interval=30):
         if rate <= 0:
             raise ValueError("rate must be positive")
+        if guard_interval < 0:
+            raise ValueError("guard interval must not be negative")
         self.url = url
         self.rate = rate
+        self.ready = ready
+        self.guard_interval = guard_interval
+        self.next_check = 0
         self.response = None
         self.etag = None
         self.offset = 0
@@ -32,7 +37,17 @@ class ReconnectingStream:
             self.response.close()
             self.response = None
 
+    def _wait_ready(self):
+        if self.ready is None or time.monotonic() < self.next_check:
+            return
+        # Keep the response open while paused so a resource guard does not
+        # force a full prefix replay. Network failures still trigger replay.
+        while not self.ready():
+            time.sleep(30)
+        self.next_check = time.monotonic() + self.guard_interval
+
     def _connect(self):
+        self._wait_ready()
         request = urllib.request.Request(self.url, headers={"Accept-Encoding": "identity"})
         response = urllib.request.urlopen(request, timeout=60)
         etag = response.headers.get("ETag")
@@ -48,6 +63,7 @@ class ReconnectingStream:
         replay = hashlib.sha256()
         remaining = self.offset
         while remaining:
+            self._wait_ready()
             block = response.read(min(BLOCK, remaining))
             if not block:
                 raise OSError("truncated archive replay")
@@ -61,6 +77,7 @@ class ReconnectingStream:
     def _read(self, size, allow_eof):
         for attempt in range(ATTEMPTS):
             try:
+                self._wait_ready()
                 if self.response is None:
                     self._connect()
                 block = self.response.read(min(size, BLOCK))

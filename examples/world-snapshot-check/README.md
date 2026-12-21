@@ -31,6 +31,9 @@ of the already-read prefix before continuing. GitHub may ignore range requests,
 so a reconnect can download the entire prefix again. The rate limit also applies
 to replayed bytes. A changed response or prefix stops verification. This only
 recovers within the running process. Restarting the command begins a new check.
+The stream reader also accepts an optional resource-check callback when used
+from Python. A pause leaves the connection open, so it does not force another
+prefix replay. A network timeout still reconnects and verifies the prefix.
 
 ```sh
 python3 -B check.py open-fiestasmp/world snapshot-2026-12-18-1 --rate-mib 4 --reconnect
