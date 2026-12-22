@@ -1,5 +1,25 @@
 # FiestaSMP status
 
+## Runtime and recovery checkpoint — 2026-12-22 17:48 IST
+
+- The operations backup published and verified at 17:29. An isolated
+  six-file restore passed at 17:47. This is a sample restore.
+- The incremental world backup captured a save barrier and confirmed
+  automatic saving enabled at 17:31. Transfer was still running at 17:47.
+  The previous published snapshot remains available until publication
+  completes and is verified.
+- CoreProtect history is still importing into the remote database.
+  The production plugin remains disabled pending the verified import,
+  logical backup, full isolated restore and a quiet activation window.
+  The isolated plugin and rollback fixtures passed. Some damaged source
+  records were excluded from the import and the original archive is retained.
+- At 17:47, the game reported 20 TPS and a one-minute 95th-percentile tick
+  duration of 28.8 ms. Local status returned two players at that instant.
+  This sample does not establish player latency or performance under load.
+- Production world offload and eviction remain disabled, and Chunky
+  generation remains held. Guarded candidate tests passed. Review and a
+  monitored rollout remain outstanding.
+
 ## Recovery and backup checkpoint — 2026-12-22 16:49 IST
 
 - The private operations backup completed at 16:41. An isolated restore of
