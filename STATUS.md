@@ -1,5 +1,23 @@
 # FiestaSMP status
 
+## Recovery and backup checkpoint — 2026-12-22 16:49 IST
+
+- The private operations backup completed at 16:41. An isolated restore of
+  six sampled files passed at 16:48. This does not establish a full-world
+  restore.
+- The CoreProtect history import is running on the backup host. At 16:48,
+  the final large table had passed 96 million imported rows. Each batch is
+  checked before its progress is committed. The original archive is retained
+  for recovery because some source records were damaged.
+- The production plugin remains disabled. Activation requires the complete
+  import, a verified logical backup and isolated restore, and a quiet game
+  window. The guarded activation and rollback fixtures passed. A modified
+  plugin file was rejected.
+- Production world offload and eviction remain disabled. The guarded world
+  migration still needs review and a monitored rollout. Chunk generation
+  remains held.
+
+
 ## Service and route recheck — 2026-12-22 16:03–16:07 IST
 
 - The game, proxy and both queue services were active. Their recorded
