@@ -1,5 +1,24 @@
 # FiestaSMP status
 
+## Service and route recheck — 2026-12-22 16:03–16:07 IST
+
+- The game, proxy and both queue services were active. Their recorded
+  restart counters were 2, 0, 1 and 0. Paper reported 20 TPS over 1, 5
+  and 15 minutes, with 0.4 ms average tick time over one minute. The
+  local and proxy status counts were zero during the check.
+- The [hosted route rerun](https://github.com/open-fiestasmp/FiestaServerKit/actions/runs/50888630218)
+  finished at 15:55 IST. Java and Bedrock RakNet status each passed 3/3.
+  Bedrock TCP signaling timed out 3/3. Local listeners respond and the
+  host firewall permits the ports. The effective cloud ingress rules
+  remain unverified.
+- A Luna-host probe also timed out on the public TCP routes. Its UDP
+  attempt was denied locally, so it cannot verify public UDP reachability.
+  These are host-to-host checks. Authenticated Bedrock play and player
+  latency still need a real client on another network.
+- Production world offload and eviction remain disabled. Chunk generation
+  remains held. The guarded candidates still require review and a monitored
+  rollout.
+
 ## Snapshot and route checks — 2026-12-22 01:38 IST
 
 - All four source ZIPs for `snapshot-2026-12-21-1` passed full streamed CRC
