@@ -1,5 +1,23 @@
 # FiestaSMP status
 
+## Runtime and connection checks — 2026-12-23 15:04 IST
+
+- Game, proxy and queue services were active. The game limit is 20, the
+  waiting-server limit is 100, and the public listing hides the maximum.
+- Fresh Java protocol-client checks completed registration, queue transfer
+  and reconnect through both entry points. These checks used automated clients
+  and do not measure the experience of players on other networks.
+- The hosted Java and Bedrock UDP status probes passed. Bedrock TCP signaling
+  timed out externally despite a local listener. Cloud ingress could not be
+  inspected with the instance's current permissions. Real Bedrock gameplay
+  and latency remain unverified.
+- Production world offload and eviction remain disabled. Chunk generation
+  is held by the storage guard. The daemon and Paper safety candidates
+  passed local race, vet and marker checks. Review and a monitored rollout
+  remain outstanding.
+- The [plugin inventory](PLUGINS.md) reflects the installed files at this
+  check. The old spawn guard and plant leaderboard JARs are absent.
+
 ## Runtime and recovery checkpoint — 2026-12-22 17:48 IST
 
 - The operations backup published and verified at 17:29. An isolated

@@ -19,7 +19,7 @@ Existing links were checked on 2026-11-24. The FiestaPlantTop source link was ve
 | FiestaGlobalQueue | [FiestaQueueBridge](https://github.com/open-fiestasmp/FiestaQueueBridge) |
 | FiestaQueueHold | [FiestaQueueHold source](https://github.com/open-fiestasmp/FiestaQueueHold) |
 | FiestaPhysicalMarket | [FiestaPhysicalMarket](https://github.com/open-fiestasmp/FiestaPhysicalMarket) |
-| FiestaPlantTop | [FiestaPlantTop source](https://github.com/open-fiestasmp/FiestaPlantTop) |
+| FiestaPlantTop (historical, not installed) | [FiestaPlantTop source](https://github.com/open-fiestasmp/FiestaPlantTop) |
 | Geyser-Velocity | [Geyser](https://github.com/GeyserMC/Geyser) |
 | floodgate | [Floodgate](https://github.com/GeyserMC/Floodgate) |
 | GrimAC | [Grim](https://github.com/GrimAnticheat/Grim) |
@@ -29,6 +29,7 @@ Existing links were checked on 2026-11-24. The FiestaPlantTop source link was ve
 | packetevents | [PacketEvents](https://github.com/retrooper/packetevents) |
 | PlaceholderAPI | [PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI) |
 | SkinsRestorer | [SkinsRestorer](https://github.com/SkinsRestorer/SkinsRestorer) |
+| SpearAttributeSwapFixer | [Publisher source](https://github.com/Natzxdev/spearattributeswapfixer), [Spigot release page](https://www.spigotmc.org/resources/spearattributeswapfixer.140701/) |
 | TAB | [TAB](https://github.com/NEZNAMY/TAB) |
 | VaultUnlocked | [VaultUnlocked](https://github.com/TheNewEconomy/VaultUnlocked) |
 | ViaBackwards | [ViaBackwards](https://github.com/ViaVersion/ViaBackwards) |
